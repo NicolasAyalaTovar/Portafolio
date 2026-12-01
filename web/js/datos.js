@@ -9,40 +9,44 @@
    Campos: titulo, resumen, fuente, url, fecha (opcional, "AAAA-MM-DD"), etiqueta */
 window.NOTICIAS = [
   {
-    titulo: "Nuevo escarabajo joya del noroeste de Colombia",
-    resumen: "Se describe Conognatha rhombofasciata (Buprestidae), un escarabajo metálico hallado por investigadores de universidades colombianas. Una excelente excusa para hablar de coloración estructural.",
-    fuente: "Papéis Avulsos de Zoologia (USP)",
-    url: "https://revistas.usp.br/paz/article/view/244352",
-    fecha: "2026-05-01",
+    titulo: "Dos escarabajos nuevos del género <em>Bolax</em>",
+    resumen: "Biólogos colombianos y un investigador panameño describieron dos especies nuevas de <em>Bolax</em> (Scarabaeidae), de menos de dos centímetros, halladas en Huila y en Yarumal, Antioquia. Una de ellas tiene élitros de un vistoso verde azulado.",
+    fuente: "Prensa Latina",
+    url: "https://www.prensa-latina.cu/2026/11/27/descubren-dos-muevas-especies-de-escarabajos-en-colombia/",
+    fecha: "2026-11-27",
     etiqueta: "Nueva especie"
   },
   {
-    titulo: "Un escarabajo diminuto en honor a Bachué",
-    resumen: "Monstrophennium bachue mide apenas 1,5 mm y fue descrito por investigadores de la Pontificia Universidad Javeriana. Pequeño tamaño, gran diversidad oculta.",
-    fuente: "Pesquisa Javeriana",
-    url: "https://www.javeriana.edu.co/pesquisa/un-escarabajo-en-honor-a-bachue/",
+    titulo: "Un chinche zancón de 3 mm, nuevo para la ciencia",
+    resumen: "Una investigadora de la Universidad Nacional en Medellín describió <em>Pronotacantha maculata</em> (Berytidae), del bosque seco tropical del Caribe y Antioquia, e incluso su etapa de ninfa. En el mismo estudio se registró por primera vez en Colombia el gorgojo <em>Philonis inermis</em>.",
+    fuente: "El Nuevo Siglo",
+    url: "https://www.elnuevosiglo.com.co/bienestar/descubren-para-la-ciencia-en-colombia-un-diminuto-chinche",
+    fecha: "2026-11-01",
     etiqueta: "Nueva especie"
   },
   {
-    titulo: "La polilla avispa más grande del país",
-    resumen: "La Universidad de Antioquia describió Tigridania magdalenae, una polilla que imita a una avispa: un caso de mimetismo para explicar en clase.",
-    fuente: "El Espectador",
-    url: "https://www.elespectador.com/ciencia/descubren-la-polilla-avispa-mas-grande-del-pais-y-un-lagarto-espinoso-semiacuatico/",
-    etiqueta: "Mimetismo"
+    titulo: "Colombia ya tiene 738 especies de abejas confirmadas",
+    resumen: "El primer inventario anotado de las abejas del país, publicado en PeerJ con participación del Instituto Humboldt, reúne 738 especies, 140 de ellas endémicas. Los autores estiman que faltan unas 300 por registrar o describir.",
+    fuente: "Vanguardia",
+    url: "https://www.vanguardia.com/santander/ola-verde/2026/11/01/santander-entre-los-departamentos-con-mayor-riqueza-de-abejas-segun-reciente-inventario-nacional/",
+    fecha: "2026-11-01",
+    etiqueta: "Polinizadores"
   },
   {
-    titulo: "Nuevo escarabajo en la Serranía de Chiribiquete",
-    resumen: "Investigadores del Instituto Humboldt describieron Aegidinus elbae tras tres años de estudio en uno de los parques naturales más biodiversos de Colombia.",
-    fuente: "El Tiempo",
-    url: "https://www.eltiempo.com/vida/medio-ambiente/descubren-nueva-especie-de-escarabajo-en-colombia-796561",
-    etiqueta: "Biodiversidad"
+    titulo: "Abejas: una pregunta que llega hasta nuestra mesa",
+    resumen: "Más allá de la abeja melífera, especies nativas como <em>Melipona nigrescens</em> o <em>Geotrigona kaba</em> polinizan cultivos. Agrosavia ha estudiado su papel en el aguacate, la fresa, la mora, la naranja y el mango.",
+    fuente: "Radio Nacional de Colombia",
+    url: "https://www.radionacional.co/actualidad/abejas-nuevas-especies",
+    fecha: "2026-10-30",
+    etiqueta: "Polinización"
   },
   {
-    titulo: "Hallazgos que retan lo que sabemos sobre distribución de insectos",
-    resumen: "Entre ellos, una cigarra nueva para la ciencia encontrada en las estribaciones andinas por entomólogos de la Universidad de Antioquia.",
-    fuente: "Noticias Ambientales",
-    url: "https://noticiasambientales.com/science/in-colombia-an-unidentified-insect-has-been-discovered-along-with-another-one-that-challenges-current-theories-about-its-distribution/",
-    etiqueta: "Biogeografía"
+    titulo: "Colombia gana la primera Semana Global de las Mariposas",
+    resumen: "Casi 200 participantes registraron 509 especies de mariposas en eButterfly, más que cualquiera de los 17 países participantes, e incluso un registro nuevo para el país: <em>Amphidecta clio</em>. Ciencia ciudadana que cualquier colegio puede practicar.",
+    fuente: "ColombiaOne",
+    url: "https://colombiaone.com/2026/06/20/colombia-global-butterfly-week-2026/",
+    fecha: "2026-06-20",
+    etiqueta: "Ciencia ciudadana"
   }
 ];
 
