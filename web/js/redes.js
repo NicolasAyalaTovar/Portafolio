@@ -157,6 +157,7 @@
   }
 
   function final() {
+    window.registrarEvento?.("juego-red-trofica-humedal-terminado", "Juego terminado: La red trófica del humedal");
     timers.forEach(clearTimeout);
     $("titulo").textContent = `Resolviste ${aciertos} de ${RETOS.length} retos`;
     $("texto").textContent = "";

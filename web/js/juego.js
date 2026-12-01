@@ -53,6 +53,7 @@
     i++;
     if (i < orden.length) return mostrar();
     $("emoji").textContent = aciertos === orden.length ? "🏆" : "🍯";
+    window.registrarEvento?.("juego-es-un-insecto-terminado", "Juego terminado: ¿Es un insecto?");
     $("pregunta").textContent = `¡Llenaste ${aciertos} de ${orden.length} celdas del panal!`;
     $("opciones").innerHTML = "";
     $("explicacion").textContent = "Recuerda: un insecto tiene 6 patas, antenas y el cuerpo dividido en cabeza, tórax y abdomen.";

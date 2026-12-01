@@ -116,6 +116,7 @@
   }
 
   function final() {
+    window.registrarEvento?.("juego-detective-humedal-terminado", "Juego terminado: Detective del humedal");
     $("titulo").textContent = `Resolviste ${aciertos} de ${CASOS.length} casos`;
     $("contexto").textContent = "";
     $("muestra").innerHTML = ""; $("indice").textContent = ""; $("opciones").innerHTML = "";

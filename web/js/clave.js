@@ -103,6 +103,7 @@
   }
 
   function mostrarOrden(o, ejemplo) {
+    window.registrarEvento?.("clave-resultado-" + o.toLowerCase(), "Clave dicotómica: " + o);
     const d = ORDENES[o], ej = (window.ESPECIES || []).filter(e => e.orden === o);
     const emoji = window.simboloOrden ? simboloOrden(o) : "🐛";
     const foto = ej.find(e => e.cientifico === (ejemplo || d.ejemplo)) || ej[0];

@@ -59,6 +59,7 @@ window.Importador = (function () {
   }
 
   function descargar(nombre, texto) {
+    window.registrarEvento?.("descarga-csv-" + nombre.replace(/\.csv$/, ""), "Descarga: " + nombre);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["﻿" + texto], { type: "text/csv;charset=utf-8" }));
     a.download = nombre; a.click();

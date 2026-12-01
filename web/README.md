@@ -38,6 +38,8 @@ Sitio web didáctico de Nicolás Ayala Tovar. HTML, CSS y JavaScript puros: sin 
 - **La red trófica del humedal:** `js/redes.js` (`NODOS`, `ENLACES` y `RETOS` con sus efectos paso a paso).
 - **Científicos de hormigas:** `js/metodo.js` (`RETOS` del método científico y `VARIABLES` del experimento).
 - **Redes tróficas y árboles filogenéticos:** `js/red-trofica.js` y `js/filogenia.js`; las dos descargan el diagrama con `js/exportar-svg.js` (el SVG usa colores escritos directamente para que la imagen salga igual).
+- **Estadísticas (GoatCounter):** el contador está en `js/layout.js`. Para contar una acción nueva usa `window.registrarEvento?.("nombre-del-evento", "Descripción")`; aparece en el panel de GoatCounter como evento.
+- **Vistas previas al compartir:** cada página tiene metadatos Open Graph con una imagen de `img/compartir/` (1200 × 630).
 - **¿De qué orden soy?:** `js/orden.js` (usa las fotos de `ESPECIES`; `RASGOS` explica cada orden).
 - **Carrusel de herramientas, juegos y proyectos:** `js/selector.js`. Cada juego o proyecto es un `.selector-panel` con `id` y atributos `data-sel-titulo`, `data-sel-resumen`, `data-sel-etiqueta` y `data-sel-foto` (opcional). La dirección `juegos.html#orden` o `proyectos.html#jardin-abejas` abre ese panel.
 - **Plantas del jardín para abejas:** arreglo `PLANTAS` en `js/plantas.js`.

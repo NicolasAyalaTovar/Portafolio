@@ -147,6 +147,7 @@
   }
 
   function final() {
+    window.registrarEvento?.("juego-cientificos-hormigas-terminado", "Juego terminado: Científicos de hormigas");
     $("paso").textContent = `Resolviste ${aciertos} de ${RETOS.length} pasos`;
     ["texto", "extra", "opciones"].forEach(k => $(k).innerHTML = "");
     $("pregunta").textContent = "El método científico es un ciclo, no una receta";

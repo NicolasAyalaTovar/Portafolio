@@ -240,6 +240,7 @@
   }
 
   function final() {
+    window.registrarEvento?.("juego-laboratorio-polillas-terminado", "Juego terminado: El laboratorio de las polillas");
     $("titulo").textContent = `Identificaste ${aciertos} de 4 procesos`;
     ["contexto", "escena", "grafica", "estado", "acciones", "opciones"].forEach(k => $(k).innerHTML = "");
     $("explicacion").innerHTML = `<ul class="evo-resumen">

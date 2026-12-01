@@ -105,6 +105,7 @@
 
   function terminar() {
     terminado = true;
+    window.registrarEvento?.("juego-ruta-del-polen-terminado", "Juego terminado: La ruta del polen");
     const estrellas = vuelos <= MINIMO ? 3 : vuelos <= MINIMO + 4 ? 2 : 1;
     explicacion.innerHTML = `<strong>¡Jardín polinizado en ${vuelos} vuelos! ${"⭐".repeat(estrellas)}</strong>
       ${estrellas === 3 ? "¡Recorrido perfecto! " : `El recorrido perfecto usa ${MINIMO} vuelos. `}

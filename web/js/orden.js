@@ -84,6 +84,7 @@
   }
 
   function final() {
+    window.registrarEvento?.("juego-de-que-orden-soy-terminado", "Juego terminado: ¿De qué orden soy?");
     $("pregunta").textContent = `Identificaste ${aciertos} de ${rondas.length} insectos`;
     $("figura").hidden = true;
     $("opciones").innerHTML = "";

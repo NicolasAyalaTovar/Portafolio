@@ -81,6 +81,7 @@
     const fallo = puestos.findIndex((id, i) => siguiente(id) !== puestos[(i + 1) % N]);
     if (fallo < 0) {
       terminado = true; pintar();
+      window.registrarEvento?.("juego-ciclo-de-vida-terminado", "Juego terminado: Arma el ciclo de vida");
       huecos.forEach(h => h.classList.add("correcta"));
       explicacion.innerHTML = `<strong>¡Muy bien!</strong> Así es la <strong>metamorfosis completa</strong>. Los insectos que la tienen se llaman <em>holometábolos</em>.
         <ol class="ciclo-resumen">${ETAPAS.map(e => `<li><strong>${e.nombre}:</strong> ${e.por}</li>`).join("")}</ol>`;

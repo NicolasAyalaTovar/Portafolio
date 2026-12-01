@@ -78,6 +78,15 @@
     document.head.append(gc);
   }
 
+  // Eventos para GoatCounter (juegos terminados, descargas, resultados de la clave…).
+  // En el panel aparecen como «eventos», separados de las visitas a páginas.
+  // Sin conexión o en localhost, simplemente no hace nada.
+  window.registrarEvento = function (nombre, titulo) {
+    try {
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: nombre, title: titulo || nombre, event: true });
+    } catch (e) {}
+  };
+
   // Menú desplegable
   const btn = header.querySelector(".menu-btn");
   const nav = header.querySelector(".nav");

@@ -86,7 +86,7 @@
     if (a === "ejemplo") cargar(EJEMPLO);
     if (a === "vaciar") { caracteres = ["Carácter 1", "Carácter 2"]; taxones = [1, 2, 3, 4].map(n => ({ nombre: n === 1 ? "Grupo externo" : `Taxón ${n}`, estados: ["0", "0"] })); titulo = ""; $("#filo-titulo").value = ""; pintarMatriz(); svg.innerHTML = ""; $("[data-info]").innerHTML = ""; avisar("", true); }
     if (a === "construir") construir();
-    if (a === "png" || a === "jpg") { if (!svg.innerHTML) construir(); ExportarSVG(svg, nombreArchivo(titulo || "arbol_filogenetico"), a); }
+    if (a === "png" || a === "jpg") { if (!svg.innerHTML) construir(); ExportarSVG(svg, nombreArchivo(titulo || "arbol_filogenetico"), a); window.registrarEvento?.("descarga-arbol-filogenetico-" + a, "Descarga: árbol filogenético (" + a.toUpperCase() + ")"); }
   });
 
   // ---------- Parsimonia ----------

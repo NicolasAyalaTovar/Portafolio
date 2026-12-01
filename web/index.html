@@ -5,16 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La Colmena · Entomología para todos</title>
   <meta name="description" content="Descubre el maravilloso mundo de los insectos que te rodean: insectos de Bogotá, noticias de entomología en Colombia, herramientas de análisis de datos y productos de la colmena.">
-  <meta name="author" content="Nicolás Ayala Tovar">
   <link rel="canonical" href="https://lacolmena.site/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="La Colmena">
   <meta property="og:locale" content="es_CO">
   <meta property="og:title" content="La Colmena · Entomología para todos">
-  <meta property="og:description" content="Descubre el maravilloso mundo de los insectos que te rodean.">
+  <meta property="og:description" content="Insectos de Bogotá, herramientas para datos, juegos y proyectos para aprender biología con los insectos.">
   <meta property="og:url" content="https://lacolmena.site/">
-  <meta property="og:image" content="https://lacolmena.site/img/Bombus%20atratus.jpeg">
+  <meta property="og:image" content="https://lacolmena.site/img/compartir/inicio.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La Colmena · Entomología para todos">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Nicolás Ayala Tovar">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
@@ -211,8 +214,15 @@
           <span class="meta">${n.etiqueta}${n.fecha ? " · " + fmt(n.fecha) : ""}</span>
           <h3>${n.titulo}</h3>
           <p>${n.resumen}</p>
-          <a class="fuente" href="${n.url}" target="_blank" rel="noopener">Leer en ${n.fuente} →</a>
+          <a class="fuente" href="${n.url}" target="_blank" rel="noopener" data-noticia="${i}">Leer en ${n.fuente} →</a>
         </article>`), 7000);
+
+    // Contar qué noticias se abren (GoatCounter)
+    document.getElementById("noticias").addEventListener("click", ev => {
+      const a = ev.target.closest("[data-noticia]"); if (!a) return;
+      const n = NOTICIAS[+a.dataset.noticia];
+      window.registrarEvento?.("noticia-" + n.titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").slice(0, 60), "Noticia: " + n.titulo.replace(/<[^>]+>/g, ""));
+    });
 
     carrusel(document.getElementById("proyectos").closest("section"), PROYECTOS.map((p, i) => `
         <article class="tarjeta noticia proyecto-diapositiva diapositiva" aria-roledescription="diapositiva" aria-label="${i + 1} de ${PROYECTOS.length}">

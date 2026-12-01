@@ -184,7 +184,7 @@
     if (qo) { const id = +qo.dataset.quitarOrg; org = org.filter(o => o.id !== id); rel = rel.filter(r => r.de !== id && r.a !== id); delete pos[id]; actualizar(); }
     if (qr) { rel.splice(+qr.dataset.quitarRel, 1); actualizar(); }
     const acc = ev.target.closest("[data-accion]")?.dataset.accion;
-    if (acc === "png" || acc === "jpg") ExportarSVG(svg, nombreArchivo(titulo || "red_trofica"), acc);
+    if (acc === "png" || acc === "jpg") { ExportarSVG(svg, nombreArchivo(titulo || "red_trofica"), acc); window.registrarEvento?.("descarga-red-trofica-" + acc, "Descarga: red trófica (" + acc.toUpperCase() + ")"); }
     if (acc === "ordenar") { ordenar(); dibujar(); }
     if (acc === "ejemplo") cargar(EJEMPLO);
     if (acc === "limpiar") { org = []; rel = []; pos = {}; titulo = ""; $("#red-titulo").value = ""; actualizar(); }
