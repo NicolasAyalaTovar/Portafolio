@@ -1062,3 +1062,6 @@ figure.foto-hex { margin: 0; padding: 6px; }
 .abejas-galeria a { display: block; }
 .docentes ol, .docentes ul { padding-left: 1.3em; }
 .docentes li { margin-bottom: 6px; }
+
+/* Las imágenes con width/height declarados conservan su proporción */
+:where(img[width][height]) { height: auto; }   /* especificidad 0: cualquier regla con clase manda */
