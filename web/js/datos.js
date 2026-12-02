@@ -81,5 +81,12 @@ window.PROYECTOS = [
     foto: "img/compostera2.jpg",
     url: "proyectos.html#compostera",
     etiqueta: "Proyecto 04 · Descomponedores"
+  },
+  {
+    titulo: "Un lombricultivo",
+    resumen: "Cría lombrices rojas californianas y convierte los restos de cocina en humus y lixiviado para tus plantas.",
+    foto: "img/lombricultivo1.jpg",
+    url: "proyectos.html#lombricultivo",
+    etiqueta: "Proyecto 05 · Lombricultura"
   }
 ];

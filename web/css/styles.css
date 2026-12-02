@@ -1032,3 +1032,33 @@ figure.foto-hex { margin: 0; padding: 6px; }
 .filo-titulo { grid-template-columns: 1fr; max-width: 520px; }
 .filo-datos { margin: 14px 0 4px; }
 .filo-lienzo { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border); margin-top: 10px; }
+
+/* ---------- Referencias desplegables ---------- */
+.desplegable-ref[open] > .lista-referencias { margin-top: 18px; }
+
+/* ---------- Página: abejas de Colombia ---------- */
+.cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .cifras { grid-template-columns: 1fr; } }
+.cifra { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+.cifra strong { display: block; font-family: var(--font-title); font-size: 2.3rem; line-height: 1.05; color: var(--miel-osc); }
+:root[data-theme="dark"] .cifra strong { color: var(--polen); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cifra strong { color: var(--polen); } }
+.cifra span { color: var(--text-muted); font-weight: 700; }
+.familias-abejas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.familia h3 { margin: 0; }
+.familia-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.familia-n { font-weight: 800; color: var(--miel-osc); white-space: nowrap; }
+:root[data-theme="dark"] .familia-n { color: var(--polen); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .familia-n { color: var(--polen); } }
+.barra-abeja { height: 10px; background: var(--surface-2); border-radius: 6px; margin: 10px 0 12px; overflow: hidden; }
+.barra-abeja i { display: block; height: 100%; min-width: 4px; background: repeating-linear-gradient(90deg, var(--miel) 0 14px, var(--abeja) 14px 20px); }
+.familia p { margin: 0; font-size: .97rem; }
+.barras-h { display: grid; gap: 8px; margin: 8px 0 14px; }
+.barras-h div { display: grid; grid-template-columns: 130px 1fr 52px; align-items: center; gap: 10px; font-weight: 700; font-size: .92rem; }
+.barras-h i { height: 16px; border-radius: 8px; background: var(--miel); min-width: 3px; }
+.barras-h b { text-align: right; }
+@media (max-width: 480px) { .barras-h div { grid-template-columns: 96px 1fr 44px; font-size: .85rem; } }
+.abejas-galeria a { display: block; }
+.docentes ol, .docentes ul { padding-left: 1.3em; }
+.docentes li { margin-bottom: 6px; }

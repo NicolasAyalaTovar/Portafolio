@@ -4,6 +4,7 @@
   const PAGINAS = [
     { href: "index.html", texto: "Inicio" },
     { href: "entomofauna.html", texto: "Entomofauna bogotana" },
+    { href: "abejas.html", texto: "Abejas de Colombia" },
     { href: "herramientas.html", texto: "Herramientas" },
     { href: "clave.html", texto: "Clave dicotómica" },
     { href: "juegos.html", texto: "Juegos" },
