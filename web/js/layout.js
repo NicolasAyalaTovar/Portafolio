@@ -13,6 +13,21 @@
     { href: "tienda.html", texto: "Tienda", oculta: true }   // oculta por ahora: quita "oculta" para mostrarla
   ];
 
+  // Preferencias de accesibilidad guardadas: se aplican de inmediato (el panel está en accesibilidad.js)
+  window.cargarFuenteLegible = function () {
+    if (document.getElementById("fuente-legible")) return;
+    const l = document.createElement("link");
+    l.id = "fuente-legible"; l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap";
+    document.head.append(l);
+  };
+  try {
+    const acc = JSON.parse(localStorage.getItem("accesibilidad")) || {};
+    if (acc.letra) document.documentElement.dataset.letra = acc.letra;
+    ["contraste", "lectura", "movimiento"].forEach(k => { if (acc[k]) document.documentElement.dataset[k] = "si"; });
+    if (acc.lectura) window.cargarFuenteLegible();
+  } catch (e) {}
+
   const VISIBLES = PAGINAS.filter(p => !p.oculta);
   const actual = (location.pathname.split("/").pop() || "index.html").toLowerCase();
 
@@ -30,10 +45,26 @@
       <div class="buscador-header" id="buscador"></div>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav-principal">Menú</button>
       <nav class="nav" id="nav-principal" aria-label="Principal">${enlaces}</nav>
+      <button class="acc-btn" title="Accesibilidad" aria-label="Opciones de accesibilidad" aria-expanded="false" aria-controls="panel-accesibilidad"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5c2.7.8 5.3 1.2 8 1.2s5.3-.4 8-1.2M12 9.7v4.3m0 0-3.2 7m3.2-7 3.2 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="tema-btn" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro u oscuro">◐</button>
     </div>
     <div class="franja"></div>`;
   document.body.prepend(header);
+
+  // Enlace para saltar directo al contenido (teclado y lectores de pantalla)
+  const main = document.querySelector("main");
+  if (main) {
+    if (!main.id) main.id = "contenido";
+    main.tabIndex = -1;
+    const saltar = document.createElement("a");
+    saltar.className = "saltar"; saltar.href = "#" + main.id; saltar.textContent = "Saltar al contenido";
+    document.body.prepend(saltar);
+  }
+
+  // Panel de accesibilidad
+  const accJs = document.createElement("script");
+  accJs.src = "js/accesibilidad.js"; accJs.defer = true;
+  document.head.append(accJs);
 
   const footer = document.createElement("footer");
   footer.className = "site-footer";

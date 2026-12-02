@@ -204,7 +204,7 @@
         const caja = seccion.querySelector(".carrusel");
         ["mouseenter", "focusin", "touchstart"].forEach(e => caja.addEventListener(e, () => pausa = true, { passive: true }));
         ["mouseleave", "focusout"].forEach(e => caja.addEventListener(e, () => pausa = false));
-        setInterval(() => { if (!pausa && !document.hidden && ultimo() > 0) paso(1); }, autoplay);
+        setInterval(() => { if (!pausa && !document.hidden && !document.documentElement.dataset.movimiento && ultimo() > 0) paso(1); }, autoplay);
       }
     }
 
