@@ -88,7 +88,7 @@
     const r = RETOS[reto];
     $("escena").innerHTML = `<svg class="evo-escena" viewBox="0 0 ${W} ${H}" role="img" aria-label="Población de polillas sobre la corteza. Toca las polillas para atraparlas.">
       ${fondoSVG(r)}
-      ${pobl.filter(p => p.viva).map(p => `<g class="evo-polilla" data-i="${p.i}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(p.i * 47) % 360})">
+      ${pobl.filter(p => p.viva).map(p => `<g class="evo-polilla" data-i="${p.i}" tabindex="0" role="button" aria-label="Polilla ${p.t < .34 ? "clara" : p.t < .67 ? "de tono medio" : "oscura"}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(p.i * 47) % 360})">
         <circle r="20" fill="transparent"/>${POLILLA(p.t)}</g>`).join("")}
     </svg>`;
   }
@@ -261,6 +261,10 @@
   }
 
   $("escena").addEventListener("click", ev => { const g = ev.target.closest(".evo-polilla"); if (g) cazar(+g.dataset.i); });
+  $("escena").addEventListener("keydown", ev => {
+    const g = ev.target.closest(".evo-polilla");
+    if (g && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); cazar(+g.dataset.i); }
+  });
   $("acciones").addEventListener("click", ev => {
     const b = ev.target.closest("[data-accion]"); if (!b) return;
     if (b.dataset.accion === "auto") cazaAutomatica();

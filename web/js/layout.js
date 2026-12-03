@@ -84,7 +84,7 @@
       </ul></div>
       <div class="legal">
         <span>© ${new Date().getFullYear()} Nicolás Ayala Tovar. Contenido educativo de libre consulta.</span>
-        <nav aria-label="Información legal"><a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos y condiciones</a></nav>
+        <nav aria-label="Información legal"><a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="accesibilidad.html">Declaración de accesibilidad</a></nav>
       </div>
     </div>`;
   document.body.append(footer);

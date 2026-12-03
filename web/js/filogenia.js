@@ -210,6 +210,9 @@
     const leyenda = caracteres.map((c, j) => `<text x="${IZQ + (j < col ? 0 : 370)}" y="${yLey + 24 + (j % col) * 18}" font-size="12" fill="#3a2e22" font-family="Nunito Sans, Arial, sans-serif"><tspan font-weight="800" fill="#c27c00">${j + 1}.</tspan> ${esc(c)}</text>`).join("");
     const alto = yLey + 30 + col * 18;
     svg.setAttribute("viewBox", `0 0 ${W} ${alto}`);
+    // Texto equivalente: el árbol con paréntesis (cada par de paréntesis es un grupo)
+    const texto = v => v.hoja !== undefined ? nombres[v.hoja] : "(" + v.hijos.map(texto).join(", ") + ")";
+    svg.setAttribute("aria-label", `Árbol filogenético${titulo ? ": " + titulo : ""}. Grupo externo: ${nombres[0]}. Agrupaciones: ${texto(arbol.hijos[1])}.`);
     svg.innerHTML = `<rect width="100%" height="100%" fill="#fffaf0"/>
       ${titulo ? `<text x="${W / 2}" y="26" text-anchor="middle" font-size="17" font-weight="800" fill="#1d1712" font-family="Fraunces, Georgia, serif">${esc(titulo)}</text>` : ""}
       <g stroke="#1d1712" stroke-width="2.4" stroke-linecap="round">${lineas.join("")}</g>${ticks.join("")}${textos.join("")}

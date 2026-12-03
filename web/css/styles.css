@@ -1186,3 +1186,13 @@ main:focus { outline: none; }
   .marca strong { font-size: 1.05rem; }
   .marca img { width: 36px; height: 36px; }
 }
+
+/* Botones de quitar (×): contraste suficiente también en el tema oscuro */
+:root[data-theme="dark"] .quitar, :root[data-theme="dark"] .red-quitar { color: #ff8a65; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .quitar, :root:not([data-theme="light"]) .red-quitar { color: #ff8a65; } }
+.evo-polilla:focus-visible { outline: none; }
+.evo-polilla:focus-visible path { stroke: #ffd23f; stroke-width: 3; }
+
+/* Sección para docentes desplegable (abejas.html) */
+.docentes .ref-desplegable[open] > summary { margin-bottom: 10px; }
+.docentes .ref-desplegable > summary h2 { font-size: 1.4rem; }

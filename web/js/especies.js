@@ -37,10 +37,10 @@ window.LEYENDA = {
   },
   /* Estado de conservación: estimación didáctica (la mayoría de insectos no tiene evaluación oficial de la UICN) */
   conservacion: {
-    LC: { color: "#2e9e4f", nombre: "Preocupación menor", desc: "común o con poblaciones estables" },
-    VU: { color: "#ef7d00", nombre: "Vulnerable", desc: "sus poblaciones están disminuyendo" },
+    LC: { color: "#1f7a3a", nombre: "Preocupación menor", desc: "común o con poblaciones estables" },
+    VU: { color: "#b35a00", nombre: "Vulnerable", desc: "sus poblaciones están disminuyendo" },
     EN: { color: "#d62828", nombre: "En peligro", desc: "en riesgo alto de desaparecer" },
-    DD: { color: "#8a8a8a", nombre: "Datos insuficientes", desc: "no hay suficiente información para evaluarla" }
+    DD: { color: "#6b6b6b", nombre: "Datos insuficientes", desc: "no hay suficiente información para evaluarla" }
   },
   desarrollo: {
     holo:  { simbolo: "Ho", nombre: "Holometábolo", desc: "metamorfosis completa: huevo, larva, pupa y adulto" },
