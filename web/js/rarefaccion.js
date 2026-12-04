@@ -135,6 +135,7 @@
         const obs = s.pts.find(p => p[0] === s.e.n);
         return `<g style="--c:${s.color}">
           <path d="${linea(inter)}" class="raref-linea"/><path d="${linea(extra)}" class="raref-linea extra"/>
+          <text x="${(X(s.pts[s.pts.length - 1][0]) - 4).toFixed(1)}" y="${(Y(s.pts[s.pts.length - 1][1]) - 7).toFixed(1)}" text-anchor="end" class="raref-etq">${esc(s.sitio)}</text>
           <circle cx="${X(obs[0])}" cy="${Y(obs[1])}" r="5.5" class="raref-punto"><title>${esc(s.sitio)}: n = ${s.e.n}, ${fmt(obs[1], 2)}</title></circle>
         </g>`;
       }).join("")}`;

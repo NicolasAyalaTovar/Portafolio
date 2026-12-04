@@ -8,11 +8,12 @@
   if (!raiz) return;
 
   const NIVELES = {
-    terciario:     { nombre: "Consumidor terciario", color: "#2f6fae", fila: 0 },
-    secundario:    { nombre: "Consumidor secundario", color: "#c25a1b", fila: 1 },
-    primario:      { nombre: "Consumidor primario", color: "#c99700", fila: 2 },
-    productor:     { nombre: "Productor", color: "#3f7d3a", fila: 3 },
-    descomponedor: { nombre: "Descomponedor", color: "#7a5230", fila: 4 }
+    // Paleta apta para daltonismo (Okabe-Ito) y una sigla en cada caja: el nivel no depende solo del color
+    terciario:     { nombre: "Consumidor terciario", sigla: "C3", color: "#0072B2", texto: "#ffffff", fila: 0 },
+    secundario:    { nombre: "Consumidor secundario", sigla: "C2", color: "#D55E00", texto: "#ffffff", fila: 1 },
+    primario:      { nombre: "Consumidor primario", sigla: "C1", color: "#E69F00", texto: "#1d1712", fila: 2 },
+    productor:     { nombre: "Productor", sigla: "P", color: "#009E73", texto: "#ffffff", fila: 3 },
+    descomponedor: { nombre: "Descomponedor", sigla: "D", color: "#7a5230", texto: "#ffffff", fila: 4 }
   };
   const W = 760, FILA = 96, ARRIBA = 72, CAJA = { w: 128, h: 46 };   // ARRIBA: espacio para el título
 
@@ -37,7 +38,7 @@
         <h3>1. Agrega organismos</h3>
         <form class="red-form" data-form="org">
           <div><label for="red-nombre">Nombre</label><input id="red-nombre" type="text" maxlength="28" placeholder="Ej.: Mariquita" required></div>
-          <div><label for="red-nivel">Nivel trófico</label><select id="red-nivel">${Object.entries(NIVELES).map(([k, v]) => `<option value="${k}">${v.nombre}</option>`).join("")}</select></div>
+          <div><label for="red-nivel">Nivel trófico</label><select id="red-nivel">${Object.entries(NIVELES).map(([k, v]) => `<option value="${k}">${v.sigla} · ${v.nombre}</option>`).join("")}</select></div>
           <button class="btn chico" type="submit">Agregar</button>
         </form>
         <ul class="red-lista" data-lista="org"></ul>
@@ -108,11 +109,13 @@
       return `<g class="red-caja" data-id="${o.id}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})">
         <rect x="${-CAJA.w / 2}" y="${-CAJA.h / 2}" width="${CAJA.w}" height="${CAJA.h}" rx="10" fill="#ffffff" stroke="${c}" stroke-width="3"/>
         <rect x="${-CAJA.w / 2}" y="${-CAJA.h / 2}" width="8" height="${CAJA.h}" rx="3" fill="${c}"/>
+        <circle cx="${-CAJA.w / 2 + 2}" cy="${-CAJA.h / 2 + 2}" r="12" fill="${c}" stroke="#ffffff" stroke-width="2"/>
+        <text x="${-CAJA.w / 2 + 2}" y="${-CAJA.h / 2 + 6}" text-anchor="middle" font-size="10" font-weight="800" fill="${NIVELES[o.nivel].texto}" font-family="Nunito Sans, Arial, sans-serif">${NIVELES[o.nivel].sigla}</text>
         ${l.map((t, i) => `<text x="4" y="${(i - (l.length - 1) / 2) * 15 + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#1d1712" font-family="Nunito Sans, Arial, sans-serif">${esc(t)}</text>`).join("")}
       </g>`;
     }).join("");
     const usados = Object.keys(NIVELES).filter(n => org.some(o => o.nivel === n));
-    const leyenda = usados.map((n, i) => `<g transform="translate(${16 + i * 150} ${alto + 14})"><rect width="14" height="14" rx="3" fill="${NIVELES[n].color}"/><text x="20" y="12" font-size="12" fill="#3a2e22" font-family="Nunito Sans, Arial, sans-serif">${NIVELES[n].nombre}</text></g>`).join("");
+    const leyenda = usados.map((n, i) => `<g transform="translate(${16 + i * 150} ${alto + 14})"><circle cx="9" cy="7" r="9" fill="${NIVELES[n].color}"/><text x="9" y="10.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="${NIVELES[n].texto}" font-family="Nunito Sans, Arial, sans-serif">${NIVELES[n].sigla}</text><text x="23" y="12" font-size="12" fill="#3a2e22" font-family="Nunito Sans, Arial, sans-serif">${NIVELES[n].nombre}</text></g>`).join("");
     svg.innerHTML = `<defs><marker id="red-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6b5a45"/></marker></defs>
       <rect width="100%" height="100%" fill="#fffaf0"/>
       ${titulo ? `<text x="${W / 2}" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="#1d1712" font-family="Fraunces, Georgia, serif">${esc(titulo)}</text>` : ""}
@@ -127,7 +130,7 @@
     const de = $("#red-de"), a = $("#red-a"), vd = de.value, va = a.value;
     de.innerHTML = opciones; a.innerHTML = opciones;
     if (porId(+vd)) de.value = vd; if (porId(+va)) a.value = va;
-    $('[data-lista="org"]').innerHTML = org.map(o => `<li><i style="background:${NIVELES[o.nivel].color}"></i>${esc(o.nombre)} <span class="small muted">${NIVELES[o.nivel].nombre}</span>
+    $('[data-lista="org"]').innerHTML = org.map(o => `<li><i style="background:${NIVELES[o.nivel].color}" aria-hidden="true"></i>${esc(o.nombre)} <span class="small muted">${NIVELES[o.nivel].sigla} · ${NIVELES[o.nivel].nombre}</span>
       <button type="button" class="red-quitar" data-quitar-org="${o.id}" aria-label="Quitar ${esc(o.nombre)}">×</button></li>`).join("");
     $('[data-lista="rel"]').innerHTML = rel.map((r, i) => `<li>${esc(porId(r.de).nombre)} <span aria-label="es comido por">→</span> ${esc(porId(r.a).nombre)}
       <button type="button" class="red-quitar" data-quitar-rel="${i}" aria-label="Quitar relación">×</button></li>`).join("");

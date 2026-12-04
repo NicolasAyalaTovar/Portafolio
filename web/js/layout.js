@@ -83,7 +83,7 @@
         <li><a href="mailto:nicolas.ayalat@urosario.edu.co">Correo</a></li>
       </ul></div>
       <div class="legal">
-        <span>© ${new Date().getFullYear()} Nicolás Ayala Tovar. Contenido educativo de libre consulta.</span>
+        <span>© ${new Date().getFullYear()} Nicolás Ayala Tovar. Contenido educativo de libre consulta. Las fotografías pertenecen a sus autores (<a href="terminos.html#fotografias">ver términos</a>).</span>
         <nav aria-label="Información legal"><a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="accesibilidad.html">Declaración de accesibilidad</a></nav>
       </div>
     </div>`;

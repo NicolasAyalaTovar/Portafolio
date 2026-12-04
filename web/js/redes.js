@@ -77,7 +77,7 @@
     <figure class="red-figura">
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Red trófica del humedal" data-svg></svg>
       <figcaption class="small muted">
-        <span class="red-leyenda"><i class="nivel-1"></i>Productores <i class="nivel-2"></i>Herbívoros <i class="nivel-3"></i>Carnívoros <i class="nivel-4"></i>Superdepredadores</span>
+        <span class="red-leyenda"><i class="nivel-1">N1</i>Productores <i class="nivel-2">N2</i>Herbívoros <i class="nivel-3">N3</i>Carnívoros <i class="nivel-4">N4</i>Superdepredadores</span>
         Las flechas van de quien es comido a quien se lo come: muestran hacia dónde fluye la energía.</figcaption>
     </figure>
     <p class="red-preg" data-preg></p>
@@ -100,6 +100,7 @@
       return `<g class="red-nodo nivel-${d.nivel}${nuevo ? " nuevo" : ""}${r && r.objetivo === id ? " objetivo" : ""}" data-id="${id}" transform="translate(${p.x} ${p.y})">
         <title>${d.n.join(" ")}: ${d.info}</title>
         <g class="red-escala"><rect x="-58" y="-25" width="116" height="50" rx="14"/>
+        <g class="red-sigla" transform="translate(-56 -23)"><circle r="11"/><text y="4" text-anchor="middle">N${d.nivel}</text></g>
         ${d.n.map((t, i) => `<text y="${(i - (d.n.length - 1) / 2) * 17 + 5}" text-anchor="middle">${t}</text>`).join("")}</g>
         <g class="red-marca" transform="translate(52 -24)"><circle r="13"/><text y="5" text-anchor="middle"></text></g>
       </g>`;

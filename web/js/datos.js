@@ -88,5 +88,12 @@ window.PROYECTOS = [
     foto: "img/lombricultivo1.jpg",
     url: "proyectos.html#lombricultivo",
     etiqueta: "Proyecto 05 · Lombricultura"
+  },
+  {
+    titulo: "Prensa botánica y herbario",
+    resumen: "Construye una prensa casera y arma el herbario del colegio con hojas y flores de podas, caminos y parques.",
+    foto: "img/prensa3.jpg",
+    url: "proyectos.html#prensa-botanica",
+    etiqueta: "Proyecto 06 · Botánica"
   }
 ];
