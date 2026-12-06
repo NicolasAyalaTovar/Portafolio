@@ -12,7 +12,7 @@
     Coleoptera:   "El primer par de alas es duro (élitros) y forma un estuche que protege las alas membranosas, plegadas debajo.",
     Orthoptera:   "Patas traseras grandes y musculosas para saltar, y alas delanteras con textura de cuero (tegminas).",
     Hemiptera:    "Boca en forma de pico chupador (rostro) con el que perforan plantas o presas para succionar jugos.",
-    Thysanoptera: "Diminutos, con alas en forma de pluma: una tira angosta rodeada de flecos de pelos.",
+    Thysanoptera: "Diminutos, con alas en forma de pluma: Una tira angosta rodeada de flecos de pelos.",
     Neuroptera:   "Cuatro alas transparentes con una red densa de venas, que pliegan como un techo sobre el cuerpo.",
     Diptera:      "Un solo par de alas para volar. El segundo par se transformó en halterios, unas pequeñas «pesas» que les dan equilibrio.",
     Odonata:      "Ojos enormes, antenas muy cortas y cuatro alas largas que mueven de forma independiente.",

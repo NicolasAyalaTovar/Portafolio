@@ -1222,3 +1222,34 @@ main:focus { outline: none; }
 .familia h3 a { color: inherit; text-decoration: none; } .familia h3 a:hover { text-decoration: underline; }
 .familia-mas { display: inline-block; margin-top: 10px; font-weight: 800; }
 .apidae-intro > * { min-width: 0; }   /* la vista previa braille no debe ensanchar la página en celular */
+
+/* ---------- Clave: el diccionario se despliega desde su título ---------- */
+.diccionario-desplegable > summary h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.diccionario-desplegable[open] > .muted { margin: 12px 0 16px; }
+
+/* ---------- Juego: las moscas de Mendel ---------- */
+.mendel-padres { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 8px 0; }
+.mendel-x { font-size: 2rem; font-weight: 800; color: var(--miel); }
+.mosca { margin: 0; text-align: center; width: 120px; }
+.mosca svg { width: 90px; height: 78px; display: block; margin: 0 auto; }
+.mosca figcaption { font-size: .8rem; font-weight: 700; }
+.mendel-crias { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.mendel-crias .mosca { width: 70px; } .mendel-crias .mosca svg { width: 60px; height: 52px; }
+.punnett { margin: 10px auto; border-collapse: separate; border-spacing: 6px; }
+.punnett th { font-family: var(--font-title); font-size: 1.2rem; color: var(--miel-osc); padding: 4px 10px; }
+:root[data-theme="dark"] .punnett th { color: var(--polen); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .punnett th { color: var(--polen); } }
+.punnett-celda { width: 74px; height: 58px; font: inherit; font-weight: 800; font-size: 1.25rem; cursor: pointer; border-radius: 10px; border: 2px dashed var(--miel); background: var(--surface); color: var(--text); }
+.punnett-celda.bien { border-style: solid; border-color: var(--hoja); background: color-mix(in srgb, var(--hoja) 18%, var(--surface)); }
+.punnett-celda.mal { border-style: solid; border-color: var(--alerta); }
+.punnett-4 td { padding: 6px 4px; border-radius: 8px; text-align: center; min-width: 64px; }
+.punnett-4 td span { display: block; font-weight: 800; }
+.punnett-4 td small { font-size: .66rem; line-height: 1.1; display: block; }
+.fen-gn { background: #e8dcc6; color: #1d1712; } .fen-gv { background: #c9b898; color: #1d1712; }
+.fen-en { background: #4a4038; color: #fff; } .fen-ev { background: #241d18; color: #fff; }
+@media (max-width: 520px) { .punnett-4 td { min-width: 0; } .punnett-4 td small { display: none; } }
+.mendel-barras div { grid-template-columns: 170px 1fr 40px; }
+.punnett { width: auto; min-width: 0; }
+.punnett th, .punnett td { border: 0; background: none; }
+.punnett-4 td { background: revert-layer; }
+.punnett-4 td.fen-gn { background: #e8dcc6; } .punnett-4 td.fen-gv { background: #c9b898; } .punnett-4 td.fen-en { background: #4a4038; } .punnett-4 td.fen-ev { background: #241d18; }

@@ -25,7 +25,7 @@
     <div class="polen-marcador" aria-live="polite">
       <span>Vuelos: <strong data-vuelos>0</strong></span>
       <span>Polinizadas: <strong data-hechas>0</strong> de ${POR_TIPO * Object.keys(TIPOS).length}</span>
-      <span>Polen que lleva: <strong data-lleva>ninguno</strong></span>
+      <span>Polen que lleva: <strong data-lleva>Ninguno</strong></span>
     </div>
     <div class="polen-jardin" aria-label="Jardín con flores">
       <span class="polen-colmena" style="left:${COLMENA[0]}%;top:${COLMENA[1]}%" aria-hidden="true">🏠</span>
@@ -109,7 +109,7 @@
     const estrellas = vuelos <= MINIMO ? 3 : vuelos <= MINIMO + 4 ? 2 : 1;
     explicacion.innerHTML = `<strong>¡Jardín polinizado en ${vuelos} vuelos! ${"⭐".repeat(estrellas)}</strong>
       ${estrellas === 3 ? "¡Recorrido perfecto! " : `El recorrido perfecto usa ${MINIMO} vuelos. `}
-      Las abejas reales hacen algo parecido: en cada viaje suelen visitar flores de una misma especie. A esto se le llama
+      Las abejas reales hacen algo parecido: En cada viaje suelen visitar flores de una misma especie. A esto se le llama
       <strong>constancia floral</strong>, y es la razón por la que son tan buenas polinizadoras.`;
   }
 

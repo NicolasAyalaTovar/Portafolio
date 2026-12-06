@@ -33,7 +33,7 @@ window.NOTICIAS = [
     etiqueta: "Polinizadores"
   },
   {
-    titulo: "Abejas: una pregunta que llega hasta nuestra mesa",
+    titulo: "Abejas: Una pregunta que llega hasta nuestra mesa",
     resumen: "Más allá de la abeja melífera, especies nativas como <em>Melipona nigrescens</em> o <em>Geotrigona kaba</em> polinizan cultivos. Agrosavia ha estudiado su papel en el aguacate, la fresa, la mora, la naranja y el mango.",
     fuente: "Radio Nacional de Colombia",
     url: "https://www.radionacional.co/actualidad/abejas-nuevas-especies",
@@ -95,5 +95,12 @@ window.PROYECTOS = [
     foto: "img/prensa3.jpg",
     url: "proyectos.html#prensa-botanica",
     etiqueta: "Proyecto 06 · Botánica"
+  },
+  {
+    titulo: "Terrario eterno",
+    resumen: "Arma un ecosistema en miniatura dentro de un frasco cerrado y observa cómo recicla su propia agua y nutrientes.",
+    foto: "img/terrario3.jpg",
+    url: "proyectos.html#terrario",
+    etiqueta: "Proyecto 07 · Ecosistemas"
   }
 ];

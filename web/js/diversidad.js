@@ -50,7 +50,7 @@
   /* Recibe { encabezado, filas } y calcula los números de Hill por columna (sitio). */
   function calcular({ encabezado, filas }) {
     const nCol = Math.max(...filas.map(f => f.length));
-    if (nCol < 2) throw new Error("Se necesitan al menos dos columnas: la especie y uno o más sitios con abundancias.");
+    if (nCol < 2) throw new Error("Se necesitan al menos dos columnas: La especie y uno o más sitios con abundancias.");
     const sitios = [];
     for (let j = 1; j < nCol; j++) sitios.push((encabezado && encabezado[j]) || `Sitio ${j}`);
 
@@ -81,7 +81,7 @@
     id: "hill",
     archivo: "ejemplo_diversidad.csv",
     columnas: [
-      { nombre: "especie", desc: "primera columna: nombre de la especie o morfoespecie (una por fila)." },
+      { nombre: "especie", desc: "primera columna: Nombre de la especie o morfoespecie (una por fila)." },
       { nombre: "Sitio 1, Sitio 2, …", desc: "una columna por sitio, muestra o tratamiento, con el <strong>número de individuos</strong> de cada especie. El nombre de la columna será el nombre del sitio." }
     ],
     notas: "Si una especie no se registró en un sitio, escribe 0 o deja la celda vacía. Es el mismo formato de matriz especies × sitios que usa iNEXT en R.",

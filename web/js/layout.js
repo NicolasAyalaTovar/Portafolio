@@ -72,7 +72,7 @@
     <div class="wrap">
       <div>
         <strong style="font-family:var(--font-title);font-size:1.3rem;color:#fff7e3">La Colmena</strong>
-        <p>Un recurso didáctico para aprender biología a través de los insectos, hecho en Bogotá por Nicolás Ayala Tovar: docente, entomólogo y analista de datos.</p>
+        <p>Un recurso didáctico para aprender biología a través de los insectos, hecho en Bogotá por Nicolás Ayala Tovar: Docente, entomólogo y analista de datos.</p>
       </div>
       <div><strong style="color:#fff7e3">Secciones</strong><ul>${VISIBLES.map(p => `<li><a href="${p.href}">${p.texto}</a></li>`).join("")}</ul></div>
       <div><strong style="color:#fff7e3">En la red</strong><ul>

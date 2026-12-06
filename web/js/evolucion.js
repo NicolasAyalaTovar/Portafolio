@@ -19,15 +19,15 @@
     { tipo: "direccional", titulo: "Reto 1 · El bosque cubierto de hollín",
       contexto: "El humo de las fábricas oscureció la corteza de los árboles. Casi todas las polillas de la población son claras.",
       fondo: () => .82, inicio: () => clamp(.18 + gauss() * .12),
-      por: "El fondo favoreció un extremo: las polillas oscuras sobrevivieron más y el promedio de la población se corrió hacia el color oscuro. Es lo que pasó con la polilla moteada <em>Biston betularia</em> en Inglaterra durante la Revolución Industrial." },
+      por: "El fondo favoreció un extremo: Las polillas oscuras sobrevivieron más y el promedio de la población se corrió hacia el color oscuro. Es lo que pasó con la polilla moteada <em>Biston betularia</em> en Inglaterra durante la Revolución Industrial." },
     { tipo: "estabilizadora", titulo: "Reto 2 · Los troncos grises con líquenes",
       contexto: "Hay polillas de todos los tonos, desde muy claras hasta muy oscuras, posadas sobre troncos de un gris medio.",
       fondo: () => .5, inicio: () => Math.random(),
-      por: "Las polillas de los dos extremos, muy claras y muy oscuras, resaltaban y fueron cazadas. Sobrevivieron las intermedias: el promedio se mantuvo, pero la variación se redujo." },
+      por: "Las polillas de los dos extremos, muy claras y muy oscuras, resaltaban y fueron cazadas. Sobrevivieron las intermedias: El promedio se mantuvo, pero la variación se redujo." },
     { tipo: "disruptiva", titulo: "Reto 3 · El bosque de abedules y robles",
       contexto: "Troncos blancos de abedul crecen junto a troncos oscuros de roble. Cada polilla prefiere posarse en el tronco que más se parece a ella.",
       fondo: x => (Math.floor(x / (W / 6)) % 2 ? .86 : .14), inicio: () => Math.random(), elige: true,
-      por: "Las polillas intermedias se veían en los dos tipos de tronco y fueron cazadas; las claras y las oscuras se escondieron. La población se dividió en dos grupos: así puede empezar la formación de especies nuevas." }
+      por: "Las polillas intermedias se veían en los dos tipos de tronco y fueron cazadas; las claras y las oscuras se escondieron. La población se dividió en dos grupos: Así puede empezar la formación de especies nuevas." }
   ];
 
   const clamp = v => Math.max(0, Math.min(1, v));
@@ -177,7 +177,7 @@
     respondido = false;
     deriva = { corridas: {} };
     $("titulo").textContent = "Reto 4 · Las polillas de la isla";
-    $("contexto").innerHTML = "En una isla viven polillas con y sin <strong>manchas en las alas</strong>. Las manchas no ayudan ni perjudican: los pájaros no las notan. Al empezar, la mitad de las polillas tiene manchas. Cada generación, las crías salen de padres elegidos al azar. Simula cinco islas pequeñas y cinco islas grandes.";
+    $("contexto").innerHTML = "En una isla viven polillas con y sin <strong>manchas en las alas</strong>. Las manchas no ayudan ni perjudican: Los pájaros no las notan. Al empezar, la mitad de las polillas tiene manchas. Cada generación, las crías salen de padres elegidos al azar. Simula cinco islas pequeñas y cinco islas grandes.";
     $("escena").innerHTML = ""; $("opciones").innerHTML = ""; $("explicacion").textContent = ""; $("siguiente").hidden = true;
     $("acciones").innerHTML = `<button type="button" class="btn chico" data-accion="deriva" data-n="10">Islas pequeñas (10 polillas)</button>
       <button type="button" class="btn chico" data-accion="deriva" data-n="200">Islas grandes (200 polillas)</button>`;
@@ -233,7 +233,7 @@
       if (b.dataset.t === correcto) b.classList.add("correcta"); else if (b.dataset.t === t) b.classList.add("incorrecta");
     });
     const por = reto < RETOS.length ? RETOS[reto].por
-      : "Las manchas no daban ninguna ventaja, pero su frecuencia cambió por puro azar: unas polillas tuvieron más crías que otras por suerte. En las islas pequeñas el azar pesa mucho y las manchas pueden desaparecer o quedarse en todas; en las grandes, los cambios casi se cancelan. A diferencia de la selección natural, la deriva no adapta a los organismos a su ambiente.";
+      : "Las manchas no daban ninguna ventaja, pero su frecuencia cambió por puro azar: Unas polillas tuvieron más crías que otras por suerte. En las islas pequeñas el azar pesa mucho y las manchas pueden desaparecer o quedarse en todas; en las grandes, los cambios casi se cancelan. A diferencia de la selección natural, la deriva no adapta a los organismos a su ambiente.";
     $("explicacion").innerHTML = `<strong>${ok ? "¡Correcto!" : "No era ese."}</strong> Fue <strong>${TIPOS.find(x => x.id === correcto).nombre.toLowerCase()}</strong>. ${por}`;
     $("siguiente").hidden = false;
     $("siguiente").textContent = reto < RETOS.length ? "Siguiente reto →" : "Ver resultado";
@@ -249,7 +249,7 @@
         <li><strong>Selección disruptiva:</strong> se favorecen los dos extremos y la población se divide.</li>
         <li><strong>Deriva genética:</strong> la frecuencia de un rasgo cambia por azar, con más fuerza en poblaciones pequeñas.</li>
       </ul>
-      La selección natural necesita tres ingredientes: <strong>variación</strong> entre individuos, que esa variación sea <strong>heredable</strong> y que afecte a la <strong>supervivencia o la reproducción</strong>.`;
+      La selección natural necesita tres ingredientes: <strong>Variación</strong> entre individuos, que esa variación sea <strong>heredable</strong> y que afecte a la <strong>supervivencia o la reproducción</strong>.`;
     $("siguiente").textContent = "Jugar de nuevo";
   }
 

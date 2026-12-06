@@ -83,7 +83,7 @@
     </div>
     <figure class="raref-figura">
       <svg viewBox="0 0 640 380" role="img" aria-labelledby="raref-titulo" data-svg></svg>
-      <figcaption id="raref-titulo" class="small muted">Línea continua: rarefacción (interpolación). Línea punteada: extrapolación hasta el doble de la muestra. Punto: muestra observada.</figcaption>
+      <figcaption id="raref-titulo" class="small muted">Línea continua: Rarefacción (interpolación). Línea punteada: Extrapolación hasta el doble de la muestra. Punto: Muestra observada.</figcaption>
     </figure>
     <div class="raref-leyenda" data-leyenda></div>
     <h3 style="margin-top:22px">Comparación con el mismo esfuerzo</h3>
@@ -149,7 +149,7 @@
       <td class="num">${fmt(s.e.cobertura * 100, 1)} %</td><td class="num">${fmt(D(s.e, q, m), 2)}</td>
       <td class="num">${fmt(s.e.S0, 1)}</td><td class="num">${fmt(s.e.D1, 1)}</td><td class="num">${fmt(s.e.D2, 1)}</td></tr>`).join("");
     $("nota").innerHTML = `Para comparar, todos los sitios se llevan a <strong>m = ${m.toLocaleString("es-CO")} individuos</strong> (el tamaño mayor, sin pasar del doble de la muestra más pequeña). ` +
-      `La <strong>cobertura</strong> estima qué proporción de los individuos de la comunidad pertenece a especies ya registradas: cerca del 100 % indica un muestreo casi completo.`;
+      `La <strong>cobertura</strong> estima qué proporción de los individuos de la comunidad pertenece a especies ya registradas: Cerca del 100 % indica un muestreo casi completo.`;
   }
 
   document.addEventListener("hill:datos", ev => {

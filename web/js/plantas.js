@@ -34,7 +34,7 @@ window.PLANTAS = [
     foto: "img/Thymus vulgaris.jpg" },
   { nombre: "Caléndula", cientifico: "Calendula officinalis", familia: "Asteraceae", origen: "introducida",
     procedencia: "Mediterráneo", luz: "Sol pleno",
-    descripcion: "Flores naranjas o amarillas que se abren con el sol y se cierran al atardecer. Es una aliada de la huerta: atrae sírfidos, cuyas larvas comen pulgones.",
+    descripcion: "Flores naranjas o amarillas que se abren con el sol y se cierran al atardecer. Es una aliada de la huerta: Atrae sírfidos, cuyas larvas comen pulgones.",
     atrae: "Sírfidos como Syrphus y Allograpta, y abejas.",
     foto: "img/Calendula officinalis.jpg" },
   { nombre: "Girasol", cientifico: "Helianthus annuus", familia: "Asteraceae", origen: "introducida",

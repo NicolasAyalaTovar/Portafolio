@@ -24,7 +24,7 @@
       como: "Tiras indicadoras o pH-metro.",
       curva: [[2, 2], [3, 4], [4, 8], [5, 25], [6, 55], [6.5, 75], [7, 88], [7.3, 93], [7.5, 92], [8, 82], [8.5, 67], [9, 47], [10, 20], [11, 8], [12, 3]], fuera: 0 },
     { id: "dbo", nombre: "DBO₅", unidad: "mg/L", w: .11,
-      como: "Mide el oxígeno de una muestra, guárdala 5 días a oscuras a 20 °C y vuelve a medir: la diferencia es la DBO.",
+      como: "Mide el oxígeno de una muestra, guárdala 5 días a oscuras a 20 °C y vuelve a medir: La diferencia es la DBO.",
       curva: [[0, 96], [1, 92], [2, 80], [3, 71], [4, 61], [5, 56], [7, 44], [10, 33], [15, 17], [20, 10], [30, 2]], fuera: 2 },
     { id: "dt", nombre: "Cambio de temperatura", unidad: "°C", w: .10,
       como: "Diferencia entre este punto y un punto aguas arriba (o sin intervención) del mismo cuerpo de agua.",
@@ -160,7 +160,7 @@
     const ica = filas.length >= 3 ? filas.reduce((s, f) => s + f.p.w * f.Q, 0) / sw : NaN;
     const cIca = Number.isFinite(ica) ? CLASES_ICA.find(c => ica >= c.min) : null;
     raiz.querySelector('[data-res="ica"]').innerHTML = cIca
-      ? `<div class="agua-indice" style="--c:${cIca.color}"><span class="agua-valor">${fmt(ica, 0)}</span><div><strong>ICA-NSF: calidad ${cIca.nombre.toLowerCase()}</strong><span class="small">Calculado con ${filas.length} de ${PARAMS.length} parámetros (${fmt(sw * 100, 0)} % del peso total).</span></div></div>
+      ? `<div class="agua-indice" style="--c:${cIca.color}"><span class="agua-valor">${fmt(ica, 0)}</span><div><strong>ICA-NSF: Calidad ${cIca.nombre.toLowerCase()}</strong><span class="small">Calculado con ${filas.length} de ${PARAMS.length} parámetros (${fmt(sw * 100, 0)} % del peso total).</span></div></div>
          <p class="small muted">Rangos: 91–100 excelente · 71–90 buena · 51–70 regular · 26–50 mala · 0–25 muy mala.</p>`
       : `<p class="muted small">${filas.length ? `Llevas ${filas.length} parámetro${filas.length > 1 ? "s" : ""}: se necesitan al menos tres.` : "Aún no hay parámetros."}</p>`;
 
@@ -169,7 +169,7 @@
     const bmwp = marcadas.reduce((s, x) => s + x.p, 0), aspt = marcadas.length ? bmwp / marcadas.length : NaN;
     const cB = marcadas.length ? CLASES_BMWP.find(c => bmwp >= c.min) : null;
     raiz.querySelector('[data-res="bmwp"]').innerHTML = cB
-      ? `<div class="agua-indice" style="--c:${cB.color}"><span class="agua-valor">${bmwp}</span><div><strong>BMWP/Col: clase ${cB.clase}, ${cB.nombre.toLowerCase()}</strong><span class="small">${cB.desc[0].toUpperCase() + cB.desc.slice(1)}. ${marcadas.length} familias · ASPT (promedio por familia): ${fmt(aspt, 2)}</span></div></div>
+      ? `<div class="agua-indice" style="--c:${cB.color}"><span class="agua-valor">${bmwp}</span><div><strong>BMWP/Col: Clase ${cB.clase}, ${cB.nombre.toLowerCase()}</strong><span class="small">${cB.desc[0].toUpperCase() + cB.desc.slice(1)}. ${marcadas.length} familias · ASPT (promedio por familia): ${fmt(aspt, 2)}</span></div></div>
          <p class="small muted">Clases: I &gt;100 buena · II 61–100 aceptable · III 36–60 dudosa · IV 16–35 crítica · V ≤15 muy crítica.</p>`
       : `<p class="muted small">Marca las familias que encontraste.</p>`;
 
@@ -178,7 +178,7 @@
     if (cIca && cB) {
       const d = cB.nivel - cIca.nivel;
       txt = `<p>El agua tiene calidad <strong style="color:${cIca.color}">${cIca.nombre.toLowerCase()}</strong> según la fisicoquímica y <strong style="color:${cB.color}">${cB.nombre.toLowerCase()}</strong> según los bioindicadores.</p><p>` +
-        (Math.abs(d) <= 1 ? "Los dos indicadores coinciden: el diagnóstico es confiable."
+        (Math.abs(d) <= 1 ? "Los dos indicadores coinciden: El diagnóstico es confiable."
           : d > 1 ? "Los organismos muestran un estado peor que la química. Los macroinvertebrados viven semanas en el agua y registran contaminación que pudo pasar antes del día del muestreo, o un hábitat degradado (orillas sin vegetación, fondo cubierto de lodo). Revisa también si muestreaste todos los microhábitats."
           : "La química muestra un estado peor que los organismos. Puede tratarse de una contaminación reciente que aún no ha afectado a la comunidad, de un vertimiento puntual, o de un error de medición. Repite las mediciones en otro día.") +
         "</p><p class=\"small muted\">La fisicoquímica es una fotografía del momento; los bioindicadores son una película de las últimas semanas. Juntos dan un diagnóstico más completo.</p>";

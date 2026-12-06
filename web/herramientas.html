@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Herramientas para datos entomológicos: biomasa, diversidad y más · La Colmena</title>
+  <title>Herramientas para datos entomológicos: Biomasa, diversidad y más · La Colmena</title>
   <meta name="description" content="Calcula en línea biomasa de insectos, números de Hill con rarefacción, calidad del agua con bioindicadores, redes tróficas y árboles filogenéticos.">
   <link rel="canonical" href="https://lacolmena.site/herramientas.html">
   <meta property="og:type" content="website">
@@ -65,9 +65,9 @@
             <h3>¿Cómo funciona?</h3>
             <p>Estima la biomasa de los insectos a partir de su abundancia y su longitud corporal, usando la relación longitud–peso de Rogers et al. (1976), aplicada luego por Stork y Blackburn (1993).</p>
             <div class="formula">b = n × (0.0305 × l<sup>2.62</sup>)</div>
-            <p class="small"><strong>n</strong>: abundancia (número de individuos)<br>
-              <strong>l</strong>: longitud corporal (mm)<br>
-              <strong>b</strong>: biomasa estimada (mg de peso seco)</p>
+            <p class="small"><strong>n</strong>: Abundancia (número de individuos)<br>
+              <strong>l</strong>: Longitud corporal (mm)<br>
+              <strong>b</strong>: Biomasa estimada (mg de peso seco)</p>
 
             <h3 style="margin-top:20px">Cálculo rápido</h3>
             <div class="campos">
@@ -110,9 +110,9 @@
         <div class="titulo-seccion titulo-ancho">
           <div>
             <span class="etiqueta">Herramienta 02</span>
-            <h2>Índices de diversidad: números de Hill</h2>
+            <h2>Índices de diversidad: Números de Hill</h2>
           </div>
-          <p class="muted">Los números de Hill expresan la diversidad como un <strong>número efectivo de especies</strong>: cuántas especies igualmente abundantes harían falta para obtener esa misma diversidad. Así, todos se miden en “especies” y se pueden comparar entre sí.</p>
+          <p class="muted">Los números de Hill expresan la diversidad como un <strong>número efectivo de especies</strong>: Cuántas especies igualmente abundantes harían falta para obtener esa misma diversidad. Así, todos se miden en “especies” y se pueden comparar entre sí.</p>
         </div>
 
         <div class="tarjeta">
@@ -120,8 +120,8 @@
           <p class="small muted" style="text-align:center;margin-top:-8px"><em>p<sub>i</sub></em> = abundancia de la especie <em>i</em> / abundancia total del sitio. El orden <em>q</em> define cuánto peso se da a las especies comunes.</p>
           <div class="hill-q">
             <div><div class="q">q = 0 · Riqueza</div><div class="f">⁰D = S</div><p class="small" style="margin:0">Cuenta todas las especies por igual, sin importar su abundancia. Muy sensible a las especies raras.</p></div>
-            <div><div class="q">q = 1 · Shannon</div><div class="f">¹D = exp(H′),&nbsp; H′ = −Σ p<sub>i</sub> ln p<sub>i</sub></div><p class="small" style="margin:0">Exponencial de la entropía de Shannon. Pondera cada especie según su abundancia: el número de especies “comunes”.</p></div>
-            <div><div class="q">q = 2 · Simpson</div><div class="f">²D = 1 / Σ p<sub>i</sub>²</div><p class="small" style="margin:0">Inverso del índice de Simpson. Da más peso a las especies dominantes: el número de especies “muy abundantes”.</p></div>
+            <div><div class="q">q = 1 · Shannon</div><div class="f">¹D = exp(H′),&nbsp; H′ = −Σ p<sub>i</sub> ln p<sub>i</sub></div><p class="small" style="margin:0">Exponencial de la entropía de Shannon. Pondera cada especie según su abundancia: El número de especies “comunes”.</p></div>
+            <div><div class="q">q = 2 · Simpson</div><div class="f">²D = 1 / Σ p<sub>i</sub>²</div><p class="small" style="margin:0">Inverso del índice de Simpson. Da más peso a las especies dominantes: El número de especies “muy abundantes”.</p></div>
           </div>
           <p class="nota small">🐝 Siempre se cumple ⁰D ≥ ¹D ≥ ²D. Cuanto más rápido cae la diversidad al aumentar <em>q</em>, más desigual (dominada por pocas especies) es la comunidad. Si los tres valores son iguales, todas las especies tienen la misma abundancia.</p>
 
@@ -153,7 +153,7 @@
             <div><div class="q">Extrapolación</div><div class="f">⁰D(n+m*) = S + f̂<sub>0</sub> [1 − (1 − f<sub>1</sub> / (n f̂<sub>0</sub> + f<sub>1</sub>))<sup>m*</sup>]</div><p class="small" style="margin:0">Usa los <em>singletons</em> (f<sub>1</sub>, especies con un individuo) y <em>doubletons</em> (f<sub>2</sub>) para estimar las especies que faltan, f̂<sub>0</sub> = f<sub>1</sub>² / 2f<sub>2</sub> (Chao1).</p></div>
             <div><div class="q">Cobertura</div><div class="f">Ĉ = 1 − (f<sub>1</sub>/n) · (n−1)f<sub>1</sub> / [(n−1)f<sub>1</sub> + 2f<sub>2</sub>]</div><p class="small" style="margin:0">Proporción de la comunidad que pertenece a especies ya registradas. Indica qué tan completo quedó el muestreo.</p></div>
           </div>
-          <p class="small muted">Las curvas se calculan con los mismos datos de la tabla de arriba: si cargas tu archivo, se actualizan solas. Las fórmulas para q = 1 y q = 2 siguen a Chao et al. (2014), con el estimador de Shannon de Chao et al. (2013).</p>
+          <p class="small muted">Las curvas se calculan con los mismos datos de la tabla de arriba: Si cargas tu archivo, se actualizan solas. Las fórmulas para q = 1 y q = 2 siguen a Chao et al. (2014), con el estimador de Shannon de Chao et al. (2013).</p>
           <div id="rarefaccion"></div>
           <p class="nota small">Esta herramienta no calcula intervalos de confianza. Para publicar, usa el paquete iNEXT de R (Hsieh et al., 2016), que los obtiene por <em>bootstrap</em>; con los mismos datos, sus curvas centrales deben coincidir con estas.</p>
         </div>
@@ -165,9 +165,9 @@
         <div class="titulo-seccion titulo-ancho">
           <div>
             <span class="etiqueta">Herramienta 03</span>
-            <h2>Calidad del agua: química y bioindicadores</h2>
+            <h2>Calidad del agua: Química y bioindicadores</h2>
           </div>
-          <p class="muted">Combina dos miradas sobre una quebrada, un humedal o un río: lo que miden los kits del laboratorio escolar y lo que cuentan los insectos y otros macroinvertebrados que viven en el agua.</p>
+          <p class="muted">Combina dos miradas sobre una quebrada, un humedal o un río: Lo que miden los kits del laboratorio escolar y lo que cuentan los insectos y otros macroinvertebrados que viven en el agua.</p>
         </div>
         <div class="hill-q">
           <div><div class="q">ICA-NSF</div><div class="f">ICA = Σ w<sub>i</sub> · Q<sub>i</sub></div><p class="small" style="margin:0">Índice de Calidad del Agua de la National Sanitation Foundation (Brown et al., 1970). Cada parámetro se convierte en un subíndice <em>Q</em> de 0 a 100 y se pondera con su peso <em>w</em>.</p></div>
@@ -186,15 +186,15 @@
             <span class="etiqueta">Herramienta 04</span>
             <h2>Constructor de redes tróficas</h2>
           </div>
-          <p class="muted">En la naturaleza, las cadenas alimenticias no van en una sola línea: se entrelazan en una <strong>red</strong>, porque un organismo puede ser alimento de varios consumidores. Pensar en redes, y no en cadenas sueltas, ayuda a entender cómo un cambio en una especie se propaga por todo el ecosistema (Hernández Serrato y González-Reyes, 2021).</p>
+          <p class="muted">En la naturaleza, las cadenas alimenticias no van en una sola línea: Se entrelazan en una <strong>red</strong>, porque un organismo puede ser alimento de varios consumidores. Pensar en redes, y no en cadenas sueltas, ayuda a entender cómo un cambio en una especie se propaga por todo el ecosistema (Hernández Serrato y González-Reyes, 2021).</p>
         </div>
         <div class="hill-q">
-          <div><div class="q">Cajas por niveles</div><p class="small" style="margin:0">Cada organismo va en una caja ubicada según su nivel trófico: productores abajo, consumidores arriba y descomponedores al final.</p></div>
+          <div><div class="q">Cajas por niveles</div><p class="small" style="margin:0">Cada organismo va en una caja ubicada según su nivel trófico: Productores abajo, consumidores arriba y descomponedores al final.</p></div>
           <div><div class="q">Flechas = energía</div><p class="small" style="margin:0">La flecha sale de quien <strong>es comido</strong> y llega a quien <strong>se lo come</strong>. No indica «quién caza a quién», sino hacia dónde fluye la energía.</p></div>
           <div><div class="q">No olvides a nadie</div><p class="small" style="margin:0">Los productores y los descomponedores suelen quedar por fuera de los dibujos escolares. La herramienta te avisa si faltan.</p></div>
         </div>
         <div id="red-app"></div>
-        <p class="nota small">Idea para clase: después de armar la red, quita una especie y pregunta qué les pasa a las demás. Puedes compararlo con el juego <a href="juegos.html#redes">La red trófica del humedal</a>.</p>
+        <p class="nota small">Idea para clase: Después de armar la red, quita una especie y pregunta qué les pasa a las demás. Puedes compararlo con el juego <a href="juegos.html#redes">La red trófica del humedal</a>.</p>
       </div>
     </section>
 
@@ -205,12 +205,12 @@
             <span class="etiqueta">Herramienta 05</span>
             <h2>Árboles filogenéticos con caracteres morfológicos</h2>
           </div>
-          <p class="muted">Un árbol filogenético es una hipótesis sobre el parentesco entre organismos. Leerlos bien no es fácil, ni siquiera para docentes de biología en formación (Niño-Sarmiento et al., 2024): construirlos uno mismo a partir de caracteres ayuda a entender qué significan los nodos y las ramas.</p>
+          <p class="muted">Un árbol filogenético es una hipótesis sobre el parentesco entre organismos. Leerlos bien no es fácil, ni siquiera para docentes de biología en formación (Niño-Sarmiento et al., 2024): Construirlos uno mismo a partir de caracteres ayuda a entender qué significan los nodos y las ramas.</p>
         </div>
         <div class="hill-q">
           <div><div class="q">Parsimonia</div><p class="small" style="margin:0">Se escoge el árbol que explica los caracteres con el <strong>menor número de cambios</strong> evolutivos (algoritmo de Fitch, con búsqueda exacta de todos los árboles posibles).</p></div>
           <div><div class="q">Sinapomorfías</div><p class="small" style="margin:0">Los grupos se definen por <strong>caracteres derivados compartidos</strong>, no por el parecido general. En el árbol aparecen como marcas sobre las ramas.</p></div>
-          <div><div class="q">Cómo leerlo</div><p class="small" style="margin:0">Lee los <strong>nodos</strong>, no el orden de las puntas: girar las ramas no cambia el parentesco. Ningún grupo actual es el ancestro de otro; comparten un ancestro común en el nodo que los une.</p></div>
+          <div><div class="q">Cómo leerlo</div><p class="small" style="margin:0">Lee los <strong>nodos</strong>, no el orden de las puntas: Girar las ramas no cambia el parentesco. Ningún grupo actual es el ancestro de otro; comparten un ancestro común en el nodo que los une.</p></div>
         </div>
         <div id="filo-app"></div>
         <p class="nota small">Para explorar la <strong>homoplasia</strong>, agrega al ejemplo el carácter «boca chupadora en el adulto» con 1 en Hemiptera, Lepidoptera y Diptera, y observa cómo cambian el árbol y el índice de consistencia.</p>

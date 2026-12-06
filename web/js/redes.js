@@ -11,7 +11,7 @@
   const W = 640, H = 430;
   const Y = { 4: 58, 3: 160, 2: 268, 1: 372 };
   const NODOS = {
-    garza:       { n: ["Garza"], nivel: 4, x: 250, info: "Ave que caza en la orilla: come ninfas de libélula y caracoles." },
+    garza:       { n: ["Garza"], nivel: 4, x: 250, info: "Ave que caza en la orilla: Come ninfas de libélula y caracoles." },
     pez:         { n: ["Pez", "exótico"], nivel: 4, x: 480, oculto: true, info: "Pez introducido por personas. No es parte natural del humedal." },
     mariquita:   { n: ["Mariquitas"], nivel: 3, x: 110, info: "Depredadoras de pulgones, tanto las larvas como los adultos." },
     libelula:    { n: ["Ninfas de", "libélula"], nivel: 3, x: 390, info: "Viven en el agua y cazan larvas de otros insectos." },
@@ -20,7 +20,7 @@
     efimera:     { n: ["Ninfas de", "efímera"], nivel: 2, x: 320, info: "Raspan algas de las piedras y plantas. Necesitan mucho oxígeno." },
     quironomido: { n: ["Larvas de", "quironómido"], nivel: 2, x: 445, info: "Comen algas y restos en el lodo. Toleran muy poco oxígeno." },
     caracol:     { n: ["Caracoles"], nivel: 2, x: 570, info: "Raspan las algas que crecen sobre las plantas." },
-    juncos:      { n: ["Juncos y", "plantas"], nivel: 1, x: 150, info: "Productores: hacen fotosíntesis y dan refugio a muchos animales." },
+    juncos:      { n: ["Juncos y", "plantas"], nivel: 1, x: 150, info: "Productores: Hacen fotosíntesis y dan refugio a muchos animales." },
     algas:       { n: ["Algas"], nivel: 1, x: 445, info: "Productores microscópicos del agua." }
   };
   // [presa, depredador]: la flecha va de quien es comido a quien se lo come (flujo de energía)
@@ -35,14 +35,14 @@
       pregunta: "Unos meses después, ¿qué pasa con las larvas de zancudo?",
       opciones: ["Aumentan", "Disminuyen", "No cambian, porque los peces no las comen"], correcta: 0,
       efectos: [["pez", "up", 0], ["libelula", "down", 1], ["zancudo", "up", 2], ["efimera", "up", 2], ["quironomido", "up", 2], ["garza", "down", 2], ["algas", "down", 3]],
-      por: "Los peces no tocan a los zancudos, pero se comen a su depredador. Con menos ninfas de libélula, las larvas de zancudo se multiplican y comen más algas. Un cambio en la cima se propaga hacia abajo, nivel por nivel: es una <strong>cascada trófica</strong>." },
+      por: "Los peces no tocan a los zancudos, pero se comen a su depredador. Con menos ninfas de libélula, las larvas de zancudo se multiplican y comen más algas. Un cambio en la cima se propaga hacia abajo, nivel por nivel: Es una <strong>cascada trófica</strong>." },
     { titulo: "Reto 2 · Insecticida contra los pulgones", concepto: "Resurgimiento de plagas",
       texto: "Para acabar con los pulgones de los juncos, alguien fumiga con insecticida. Mueren casi todos los pulgones… y también las mariquitas.",
       objetivo: "pulgones",
       pregunta: "Dos meses después, ¿cómo están los pulgones?",
       opciones: ["Hay más que antes de fumigar", "Casi desaparecieron", "Igual que antes de fumigar"], correcta: 0,
       efectos: [["pulgones", "down", 0], ["mariquita", "down", 0], ["pulgones", "up", 1], ["juncos", "down", 2]],
-      por: "Los pulgones se reproducen en pocos días (las hembras tienen crías sin necesidad de machos), mientras que las mariquitas tardan semanas. Sin sus depredadores, los pulgones sobrevivientes regresan en mayor número: es el <strong>resurgimiento de plagas</strong>. Por eso el <strong>control biológico</strong> con mariquitas, crisopas y sírfidos suele funcionar mejor." },
+      por: "Los pulgones se reproducen en pocos días (las hembras tienen crías sin necesidad de machos), mientras que las mariquitas tardan semanas. Sin sus depredadores, los pulgones sobrevivientes regresan en mayor número: Es el <strong>resurgimiento de plagas</strong>. Por eso el <strong>control biológico</strong> con mariquitas, crisopas y sírfidos suele funcionar mejor." },
     { titulo: "Reto 3 · El tubo de aguas negras", concepto: "Eutrofización",
       texto: "Un tubo descarga aguas negras con muchos nutrientes. Las algas crecen sin control y, cuando mueren, su descomposición gasta el oxígeno del agua.",
       objetivo: "efimera",
@@ -51,7 +51,7 @@
       efectos: [["algas", "up", 0], ["efimera", "down", 1], ["quironomido", "up", 1], ["zancudo", "up", 1], ["caracol", "up", 1]],
       por: "Más comida no siempre significa más consumidores. Las efímeras necesitan agua con mucho oxígeno, así que desaparecen aunque sobren algas; en cambio, las larvas rojas de quironómido y los zancudos resisten y se multiplican. Esa es la <strong>eutrofización</strong>, y por eso estos insectos sirven como bioindicadores (¡como en el Detective del humedal!)." },
     { titulo: "Reto 4 · La pirámide de energía", concepto: "Regla del 10 %", energia: true,
-      texto: "Las plantas y algas del humedal captan 10 000 kilocalorías de energía del sol. Cada nivel trófico aprovecha solo cerca del 10 % de la energía del nivel anterior: el resto se gasta en respirar, moverse y crecer, y se pierde como calor.",
+      texto: "Las plantas y algas del humedal captan 10 000 kilocalorías de energía del sol. Cada nivel trófico aprovecha solo cerca del 10 % de la energía del nivel anterior: El resto se gasta en respirar, moverse y crecer, y se pierde como calor.",
       objetivo: "garza",
       pregunta: "¿Cuánta energía le llega a la garza, que está en el cuarto nivel?",
       opciones: ["1 000 kcal", "100 kcal", "10 kcal", "1 kcal"], correcta: 2,
@@ -63,7 +63,7 @@
       pregunta: "¿Qué pasa con las mariquitas?",
       opciones: ["Aumentan", "Disminuyen", "No cambian, porque no comen plantas"], correcta: 1,
       efectos: [["juncos", "down", 0], ["pulgones", "down", 1], ["libelula", "down", 1], ["mariquita", "down", 2], ["garza", "down", 2]],
-      por: "Aunque las mariquitas no comen plantas, dependen de los pulgones, que sí las comen. Cuando faltan los productores, el efecto sube por la red hasta los depredadores: es el <strong>control de abajo hacia arriba</strong>. Las libélulas también sufren, porque ponen sus huevos dentro de las plantas acuáticas. Proteger el hábitat protege toda la red." }
+      por: "Aunque las mariquitas no comen plantas, dependen de los pulgones, que sí las comen. Cuando faltan los productores, el efecto sube por la red hasta los depredadores: Es el <strong>control de abajo hacia arriba</strong>. Las libélulas también sufren, porque ponen sus huevos dentro de las plantas acuáticas. Proteger el hábitat protege toda la red." }
   ];
   const ENERGIA = { 1: "10 000", 2: "1 000", 3: "100", 4: "10" };
 
@@ -78,7 +78,7 @@
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Red trófica del humedal" data-svg></svg>
       <figcaption class="small muted">
         <span class="red-leyenda"><i class="nivel-1">N1</i>Productores <i class="nivel-2">N2</i>Herbívoros <i class="nivel-3">N3</i>Carnívoros <i class="nivel-4">N4</i>Superdepredadores</span>
-        Las flechas van de quien es comido a quien se lo come: muestran hacia dónde fluye la energía.</figcaption>
+        Las flechas van de quien es comido a quien se lo come: Muestran hacia dónde fluye la energía.</figcaption>
     </figure>
     <p class="red-preg" data-preg></p>
     <div class="opciones" data-opciones></div>
@@ -164,7 +164,7 @@
     $("texto").textContent = "";
     dibujarRed(null);
     $("preg").textContent = ""; $("opciones").innerHTML = "";
-    $("explicacion").innerHTML = `En una red trófica todo está conectado: un cambio en una especie afecta a otras que ni siquiera se come ni la comen.
+    $("explicacion").innerHTML = `En una red trófica todo está conectado: Un cambio en una especie afecta a otras que ni siquiera se come ni la comen.
       <ul class="evo-resumen">
         <li><strong>De arriba hacia abajo:</strong> los depredadores regulan a sus presas (cascada trófica).</li>
         <li><strong>De abajo hacia arriba:</strong> los productores sostienen a toda la red.</li>

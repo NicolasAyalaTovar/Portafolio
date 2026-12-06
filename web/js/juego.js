@@ -3,13 +3,13 @@
 (function () {
   const PREGUNTAS = [
     { emoji: "🕷️", nombre: "la araña", insecto: false, por: "Tiene 8 patas y el cuerpo en 2 partes. Es un arácnido, primo de los insectos." },
-    { emoji: "🐝", nombre: "la abeja", insecto: true, por: "Tiene 6 patas, antenas y el cuerpo en 3 partes: cabeza, tórax y abdomen." },
-    { emoji: "🐌", nombre: "el caracol", insecto: false, por: "Es un molusco: no tiene patas articuladas ni exoesqueleto." },
-    { emoji: "🐞", nombre: "la mariquita", insecto: true, por: "Es un escarabajo (orden Coleoptera): sus alas delanteras son duras y protegen a las de vuelo." },
-    { emoji: "🦂", nombre: "el escorpión", insecto: false, por: "Tiene 8 patas: es un arácnido, como las arañas." },
-    { emoji: "🦋", nombre: "la mariposa", insecto: true, por: "Tiene 6 patas y pasa por metamorfosis completa: huevo, oruga, pupa y adulto." },
+    { emoji: "🐝", nombre: "la abeja", insecto: true, por: "Tiene 6 patas, antenas y el cuerpo en 3 partes: Cabeza, tórax y abdomen." },
+    { emoji: "🐌", nombre: "el caracol", insecto: false, por: "Es un molusco: No tiene patas articuladas ni exoesqueleto." },
+    { emoji: "🐞", nombre: "la mariquita", insecto: true, por: "Es un escarabajo (orden Coleoptera): Sus alas delanteras son duras y protegen a las de vuelo." },
+    { emoji: "🦂", nombre: "el escorpión", insecto: false, por: "Tiene 8 patas: Es un arácnido, como las arañas." },
+    { emoji: "🦋", nombre: "la mariposa", insecto: true, por: "Tiene 6 patas y pasa por metamorfosis completa: Huevo, oruga, pupa y adulto." },
     { emoji: "🐜", nombre: "la hormiga", insecto: true, por: "Es un insecto social, pariente cercano de las abejas y avispas (Hymenoptera)." },
-    { emoji: "🪱", nombre: "la lombriz", insecto: false, por: "Es un anélido: su cuerpo está formado por anillos y no tiene patas." }
+    { emoji: "🪱", nombre: "la lombriz", insecto: false, por: "Es un anélido: Su cuerpo está formado por anillos y no tiene patas." }
   ];
 
   const $ = id => document.getElementById(id);
@@ -56,7 +56,7 @@
     window.registrarEvento?.("juego-es-un-insecto-terminado", "Juego terminado: ¿Es un insecto?");
     $("pregunta").textContent = `¡Llenaste ${aciertos} de ${orden.length} celdas del panal!`;
     $("opciones").innerHTML = "";
-    $("explicacion").textContent = "Recuerda: un insecto tiene 6 patas, antenas y el cuerpo dividido en cabeza, tórax y abdomen.";
+    $("explicacion").textContent = "Recuerda: Un insecto tiene 6 patas, antenas y el cuerpo dividido en cabeza, tórax y abdomen.";
     $("siguiente").textContent = "Jugar de nuevo";
   });
 

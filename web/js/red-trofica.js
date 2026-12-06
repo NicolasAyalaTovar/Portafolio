@@ -45,7 +45,7 @@
       </div>
       <div class="tarjeta">
         <h3>2. Agrega relaciones</h3>
-        <p class="small muted">La flecha va de quien <strong>es comido</strong> hacia quien <strong>se lo come</strong>: así muestra hacia dónde fluye la energía.</p>
+        <p class="small muted">La flecha va de quien <strong>es comido</strong> hacia quien <strong>se lo come</strong>: Así muestra hacia dónde fluye la energía.</p>
         <form class="red-form" data-form="rel">
           <div><label for="red-de">Es comido</label><select id="red-de"></select></div>
           <div><label for="red-a">Se lo come</label><select id="red-a"></select></div>
@@ -153,14 +153,14 @@
     };
     bases.forEach(b => recorrer(b.id, [b.id], 0));
     const avisos = [];
-    if (!org.some(o => o.nivel === "productor")) avisos.push("No hay productores: toda red necesita organismos que capten la energía del sol.");
-    if (!org.some(o => o.nivel === "descomponedor")) avisos.push("No hay descomponedores. Hongos, bacterias y lombrices devuelven los nutrientes al suelo: sin ellos la red queda incompleta.");
+    if (!org.some(o => o.nivel === "productor")) avisos.push("No hay productores: Toda red necesita organismos que capten la energía del sol.");
+    if (!org.some(o => o.nivel === "descomponedor")) avisos.push("No hay descomponedores. Hongos, bacterias y lombrices devuelven los nutrientes al suelo: Sin ellos la red queda incompleta.");
     const sueltos = org.filter(o => !rel.some(r => r.de === o.id || r.a === o.id));
     if (sueltos.length) avisos.push(`Sin relaciones: ${sueltos.map(o => esc(o.nombre)).join(", ")}.`);
     const fila = id => NIVELES[porId(id).nivel].fila;
     const raras = rel.filter(r => porId(r.a).nivel !== "descomponedor" && porId(r.de).nivel !== "descomponedor" && fila(r.a) > fila(r.de));
     if (raras.length) avisos.push(`Revisa la dirección de ${raras.length === 1 ? "esta flecha" : "estas flechas"}: ${raras.map(r => `${esc(porId(r.de).nombre)} → ${esc(porId(r.a).nombre)}`).join("; ")}. Debe ir de quien es comido hacia quien come.`);
-    if (org.some(o => o.nivel === "productor" && sinDesc.some(r => r.a === o.id))) avisos.push("Un productor aparece comiéndose a otro organismo: los productores fabrican su propio alimento.");
+    if (org.some(o => o.nivel === "productor" && sinDesc.some(r => r.a === o.id))) avisos.push("Un productor aparece comiéndose a otro organismo: Los productores fabrican su propio alimento.");
     $("[data-analisis]").innerHTML = `
       <p><strong>${org.length}</strong> organismos · <strong>${rel.length}</strong> relaciones · <strong>${cadenas}</strong> cadenas tróficas dentro de la red${larga.length > 1 ? `. La más larga tiene <strong>${larga.length}</strong> eslabones: ${larga.map(id => esc(porId(id).nombre)).join(" → ")}.` : "."}</p>
       ${avisos.length ? `<ul class="small red-avisos">${avisos.map(a => `<li>${a}</li>`).join("")}</ul>` : `<p class="small red-ok">La red tiene productores, consumidores y descomponedores conectados.</p>`}`;
@@ -187,7 +187,7 @@
     if (qo) { const id = +qo.dataset.quitarOrg; org = org.filter(o => o.id !== id); rel = rel.filter(r => r.de !== id && r.a !== id); delete pos[id]; actualizar(); }
     if (qr) { rel.splice(+qr.dataset.quitarRel, 1); actualizar(); }
     const acc = ev.target.closest("[data-accion]")?.dataset.accion;
-    if (acc === "png" || acc === "jpg") { ExportarSVG(svg, nombreArchivo(titulo || "red_trofica"), acc); window.registrarEvento?.("descarga-red-trofica-" + acc, "Descarga: red trófica (" + acc.toUpperCase() + ")"); }
+    if (acc === "png" || acc === "jpg") { ExportarSVG(svg, nombreArchivo(titulo || "red_trofica"), acc); window.registrarEvento?.("descarga-red-trofica-" + acc, "Descarga: Red trófica (" + acc.toUpperCase() + ")"); }
     if (acc === "ordenar") { ordenar(); dibujar(); }
     if (acc === "ejemplo") cargar(EJEMPLO);
     if (acc === "limpiar") { org = []; rel = []; pos = {}; titulo = ""; $("#red-titulo").value = ""; actualizar(); }

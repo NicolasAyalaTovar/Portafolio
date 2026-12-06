@@ -9,7 +9,7 @@ window.PRODUCTOS = [
   { nombre: "Miel", emoji: "🍯", masVendido: true, precio: null,
     descripcion: "Néctar transformado por las enzimas de las obreras y deshidratado con el aleteo de toda la colonia." },
   { nombre: "Polen", emoji: "🌼", masVendido: true, precio: null,
-    descripcion: "Las bolitas que las abejas cargan en sus patas traseras: la proteína de la colmena." },
+    descripcion: "Las bolitas que las abejas cargan en sus patas traseras: La proteína de la colmena." },
   { nombre: "Propóleo", emoji: "🛡️", masVendido: true, precio: null,
     descripcion: "Resinas vegetales que las abejas usan para sellar y proteger su hogar." },
   { nombre: "Velas de cera", emoji: "🕯️", masVendido: false, precio: null,

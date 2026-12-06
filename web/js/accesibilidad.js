@@ -45,7 +45,7 @@
       <label class="acc-vel">Velocidad
         <select data-velocidad><option value="0.8">Lenta</option><option value="1" selected>Normal</option><option value="1.2">Rápida</option></select>
       </label>
-      <p class="acc-ayuda" data-voz-estado>Consejo: selecciona un texto antes de tocar «Escuchar» para oír solo esa parte.</p>
+      <p class="acc-ayuda" data-voz-estado>Consejo: Selecciona un texto antes de tocar «Escuchar» para oír solo esa parte.</p>
     </div>
     <button type="button" class="acc-reset" data-reset>Restablecer todo</button>`;
   btn.closest(".wrap").append(panel);
@@ -68,7 +68,7 @@
 
   panel.addEventListener("click", ev => {
     const l = ev.target.closest(".acc-letra button");   // ojo: <html> también tiene data-letra
-    if (l) { pref.letra = Math.max(0, Math.min(ESCALAS.length - 1, (pref.letra || 0) + +l.dataset.letra)); aplicar(); window.registrarEvento?.("accesibilidad-letra-" + pref.letra, "Accesibilidad: letra " + ESCALAS[pref.letra]); }
+    if (l) { pref.letra = Math.max(0, Math.min(ESCALAS.length - 1, (pref.letra || 0) + +l.dataset.letra)); aplicar(); window.registrarEvento?.("accesibilidad-letra-" + pref.letra, "Accesibilidad: Letra " + ESCALAS[pref.letra]); }
     const o = ev.target.closest("[data-opcion]");
     if (o) { const k = o.dataset.opcion; pref[k] = !pref[k]; aplicar(); if (pref[k]) window.registrarEvento?.("accesibilidad-" + k, "Accesibilidad: " + o.textContent.trim()); }
     if (ev.target.closest("[data-reset]")) { pref = {}; parar(); aplicar(); }
@@ -148,7 +148,7 @@
     if (!cola.length) return;
     activo = true; pausado = false; estadoBotones();
     $("[data-voz-estado]").textContent = "Leyendo… Puedes cerrar este panel y seguir escuchando.";
-    window.registrarEvento?.("accesibilidad-escuchar", "Accesibilidad: escuchar la página");
+    window.registrarEvento?.("accesibilidad-escuchar", "Accesibilidad: Escuchar la página");
     siguiente();
   }
   function pausar() { if (activo) { voz.pause(); pausado = true; estadoBotones(); } }
@@ -156,7 +156,7 @@
     activo = false; pausado = false;
     if (voz) voz.cancel();
     resaltar(null); estadoBotones();
-    $("[data-voz-estado]").textContent = "Consejo: selecciona un texto antes de tocar «Escuchar» para oír solo esa parte.";
+    $("[data-voz-estado]").textContent = "Consejo: Selecciona un texto antes de tocar «Escuchar» para oír solo esa parte.";
   }
   if (voz) { voz.onvoiceschanged = () => {}; addEventListener("pagehide", () => voz.cancel()); }
 

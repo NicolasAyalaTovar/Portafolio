@@ -41,7 +41,7 @@
 
   const CALIDAD = [
     { id: "buena", nombre: "Buena", min: 6.5, por: "dominan las familias sensibles, que solo viven donde hay mucho oxígeno" },
-    { id: "regular", nombre: "Regular", min: 4.5, por: "conviven familias sensibles y tolerantes: el agua tiene algo de contaminación" },
+    { id: "regular", nombre: "Regular", min: 4.5, por: "conviven familias sensibles y tolerantes: El agua tiene algo de contaminación" },
     { id: "mala", nombre: "Mala", min: 0, por: "solo sobreviven organismos tolerantes, capaces de vivir con muy poco oxígeno" }
   ];
   const clase = prom => CALIDAD.find(c => prom >= c.min);

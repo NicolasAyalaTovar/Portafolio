@@ -72,7 +72,7 @@
     archivo: "ejemplo_biomasa.csv",
     columnas: [
       { nombre: "especie", desc: "nombre de la especie o morfoespecie." },
-      { nombre: "n", desc: "abundancia: número de individuos (entero ≥ 0)." },
+      { nombre: "n", desc: "abundancia: Número de individuos (entero ≥ 0)." },
       { nombre: "l", desc: "longitud corporal promedio en <strong>milímetros</strong>." }
     ],
     ejemplo: [
@@ -89,7 +89,7 @@
         const d = { especie: f[0], n: N(f[1]), l: N(f[2]) };
         if (f.length >= 3 && d.especie && d.n >= 0 && d.l >= 0) nuevos.push(d); else malas.push(i + 2);
       });
-      if (!nuevos.length) throw new Error("No encontré filas válidas. Se necesitan tres columnas: especie, n y l.");
+      if (!nuevos.length) throw new Error("No encontré filas válidas. Se necesitan tres columnas: Especie, n y l.");
       datos = nuevos; pintar();
       return `${nuevos.length} especies cargadas` +
         (malas.length

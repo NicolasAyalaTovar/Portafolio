@@ -9,9 +9,9 @@
   const OBSERVACION = "En la cocina del colegio aparece una fila de hormigas de los andenes (<em>Linepithema</em> sp.) que va directo hacia el azucarero, pero nunca hacia el salero.";
 
   const VARIABLES = [
-    { t: "El tipo de cebo: azúcar, sal o agua", v: "I" },
+    { t: "El tipo de cebo: Azúcar, sal o agua", v: "I" },
     { t: "El número de hormigas en cada cebo a los 30 minutos", v: "D" },
-    { t: "La cantidad de cebo: media cucharadita", v: "C" },
+    { t: "La cantidad de cebo: Media cucharadita", v: "C" },
     { t: "La distancia de cada cebo al hormiguero", v: "C" },
     { t: "La hora del día en que se hace el experimento", v: "C" },
     { t: "El tamaño del papel donde se pone el cebo", v: "C" }
@@ -25,17 +25,17 @@
                  "¿Las hormigas de los andenes prefieren el azúcar o la sal?",
                  "¿Las hormigas son felices cuando encuentran comida?"], correcta: 1,
       por: "Una <strong>pregunta investigable</strong> se puede responder observando o midiendo algo. «Molestas» es una opinión y la felicidad de una hormiga no se puede medir; en cambio, sí podemos contar cuántas hormigas llegan a cada alimento." },
-    { paso: "Paso 2 · La hipótesis", texto: "Ya tienes tu pregunta: ¿las hormigas de los andenes prefieren el azúcar o la sal?",
+    { paso: "Paso 2 · La hipótesis", texto: "Ya tienes tu pregunta: ¿Las hormigas de los andenes prefieren el azúcar o la sal?",
       pregunta: "¿Cuál es la mejor hipótesis?",
       opciones: ["Las hormigas son muy inteligentes.",
                  "Si pongo azúcar y sal a la misma distancia del hormiguero, llegarán más hormigas al azúcar, porque es una fuente de energía para la colonia.",
                  "Las hormigas prefieren el azúcar porque yo lo vi en la cocina."], correcta: 1,
-      por: "Una buena <strong>hipótesis</strong> es una respuesta tentativa que se puede poner a prueba: hace una <strong>predicción</strong> («llegarán más hormigas al azúcar») y propone una <strong>explicación</strong> («es fuente de energía»). Una sola observación en la cocina no basta: eso es lo que vamos a comprobar." },
+      por: "Una buena <strong>hipótesis</strong> es una respuesta tentativa que se puede poner a prueba: Hace una <strong>predicción</strong> («llegarán más hormigas al azúcar») y propone una <strong>explicación</strong> («es fuente de energía»). Una sola observación en la cocina no basta: Eso es lo que vamos a comprobar." },
     { paso: "Paso 3 · Las variables", texto: "Vas a poner tres cebos —azúcar, sal y agua— cerca de un hormiguero del patio y contar las hormigas que llegan a cada uno.",
       variables: true,
       pregunta: "Clasifica cada variable de tu experimento.",
-      por: "Solo debe cambiar <strong>una variable a propósito</strong>: el tipo de cebo (independiente). Lo que mides es el número de hormigas (dependiente). Todo lo demás se <strong>controla</strong>: si un cebo estuviera más cerca del hormiguero, no sabrías si llegaron más hormigas por el alimento o por la distancia." },
-    { paso: "Paso 4 · El grupo control", texto: "En tu montaje hay tres papeles: uno con azúcar, uno con sal y uno solo con agua.",
+      por: "Solo debe cambiar <strong>una variable a propósito</strong>: El tipo de cebo (independiente). Lo que mides es el número de hormigas (dependiente). Todo lo demás se <strong>controla</strong>: Si un cebo estuviera más cerca del hormiguero, no sabrías si llegaron más hormigas por el alimento o por la distancia." },
+    { paso: "Paso 4 · El grupo control", texto: "En tu montaje hay tres papeles: Uno con azúcar, uno con sal y uno solo con agua.",
       pregunta: "¿Para qué sirve el papel que solo tiene agua?",
       opciones: ["Para que las hormigas tomen agua después de comer.",
                  "Para saber cuántas hormigas llegan a un papel mojado aunque no tenga alimento, y comparar los demás cebos con esa referencia.",
@@ -43,16 +43,16 @@
       por: "Es el <strong>grupo control</strong>. Algunas hormigas pasarán por cualquier papel por casualidad o atraídas por la humedad. El control dice cuántas llegan «porque sí», y solo la diferencia frente a él se puede atribuir al alimento." },
     { paso: "Paso 5 · Las réplicas", texto: "Tu experimento está listo. Ahora debes decidir cuántas veces hacerlo.",
       pregunta: "¿Qué es mejor?",
-      opciones: ["Hacerlo una sola vez: si el azúcar gana, ya está demostrado.",
+      opciones: ["Hacerlo una sola vez: Si el azúcar gana, ya está demostrado.",
                  "Repetirlo cinco veces, en días distintos o con hormigueros distintos, y comparar los promedios.",
                  "Hacerlo una vez y contar las hormigas durante cinco horas."], correcta: 1,
-      por: "Las <strong>réplicas</strong> separan el patrón real de la casualidad. Un solo día podría salir raro: lluvia, un pájaro cerca o un hormiguero con hambre. Si el resultado se repite, confiamos más en él." },
-    { paso: "Paso 6 · Los resultados", datos: true, texto: "Hiciste cinco réplicas. Estos son tus datos: número de hormigas en cada cebo a los 30 minutos.",
+      por: "Las <strong>réplicas</strong> separan el patrón real de la casualidad. Un solo día podría salir raro: Lluvia, un pájaro cerca o un hormiguero con hambre. Si el resultado se repite, confiamos más en él." },
+    { paso: "Paso 6 · Los resultados", datos: true, texto: "Hiciste cinco réplicas. Estos son tus datos: Número de hormigas en cada cebo a los 30 minutos.",
       pregunta: "¿Qué puedes concluir?",
-      opciones: ["Los datos apoyan la hipótesis: en todas las réplicas llegaron muchas más hormigas al azúcar que a la sal y al agua.",
+      opciones: ["Los datos apoyan la hipótesis: En todas las réplicas llegaron muchas más hormigas al azúcar que a la sal y al agua.",
                  "Los datos demuestran que todas las hormigas del mundo prefieren el azúcar.",
                  "No se puede concluir nada, porque en cada réplica llegó un número distinto de hormigas."], correcta: 0,
-      por: "Los datos <strong>apoyan</strong> la hipótesis, pero no la demuestran para siempre ni para todas las especies: solo probaste hormigas de los andenes, en un lugar y una época. Que los números varíen entre réplicas es normal; por eso se comparan los promedios. Un buen científico también comunica sus resultados y plantea preguntas nuevas: ¿y si comparamos azúcar con atún, que es proteína?" }
+      por: "Los datos <strong>apoyan</strong> la hipótesis, pero no la demuestran para siempre ni para todas las especies: Solo probaste hormigas de los andenes, en un lugar y una época. Que los números varíen entre réplicas es normal; por eso se comparan los promedios. Un buen científico también comunica sus resultados y plantea preguntas nuevas: ¿Y si comparamos azúcar con atún, que es proteína?" }
   ];
 
   let reto, aciertos, respondido, datos;
@@ -154,7 +154,7 @@
     $("explicacion").innerHTML = `<ol class="evo-resumen">
         <li><strong>Observa</strong> y haz una <strong>pregunta investigable</strong>.</li>
         <li>Propón una <strong>hipótesis</strong> con una predicción y una explicación.</li>
-        <li>Diseña un experimento: cambia <strong>una sola variable</strong>, mide otra y controla las demás.</li>
+        <li>Diseña un experimento: Cambia <strong>una sola variable</strong>, mide otra y controla las demás.</li>
         <li>Incluye un <strong>grupo control</strong> y varias <strong>réplicas</strong>.</li>
         <li>Analiza los datos: ¿<strong>apoyan</strong> o <strong>refutan</strong> la hipótesis?</li>
         <li>Comunica tus resultados y plantea nuevas preguntas… y el ciclo vuelve a empezar.</li>

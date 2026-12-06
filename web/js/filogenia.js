@@ -23,7 +23,7 @@
   raiz.innerHTML = `
     <div class="tarjeta">
       <h3>1. Matriz de caracteres</h3>
-      <p class="small muted">Cada fila es un taxón y cada columna un carácter. Escribe <strong>0</strong> para el estado ancestral, <strong>1</strong> (o 2, 3…) para los estados derivados y <strong>?</strong> si no lo sabes. La primera fila es el <strong>grupo externo</strong>: un pariente cercano que no pertenece al grupo estudiado y sirve para saber qué estado es el ancestral.</p>
+      <p class="small muted">Cada fila es un taxón y cada columna un carácter. Escribe <strong>0</strong> para el estado ancestral, <strong>1</strong> (o 2, 3…) para los estados derivados y <strong>?</strong> si no lo sabes. La primera fila es el <strong>grupo externo</strong>: Un pariente cercano que no pertenece al grupo estudiado y sirve para saber qué estado es el ancestral.</p>
       <div class="tabla-wrap"><table class="filo-matriz" data-matriz></table></div>
       <div class="acciones-tabla">
         <button type="button" class="btn chico" data-accion="taxon">+ Taxón</button>
@@ -81,12 +81,12 @@
       pintarMatriz(); return;
     }
     const a = ev.target.closest("[data-accion]")?.dataset.accion;
-    if (a === "taxon") { if (taxones.length >= MAX_T) return avisar(`Máximo ${MAX_T} taxones: la búsqueda exacta del mejor árbol crece muy rápido.`); taxones.push({ nombre: `Taxón ${taxones.length + 1}`, estados: caracteres.map(() => "0") }); pintarMatriz(); }
+    if (a === "taxon") { if (taxones.length >= MAX_T) return avisar(`Máximo ${MAX_T} taxones: La búsqueda exacta del mejor árbol crece muy rápido.`); taxones.push({ nombre: `Taxón ${taxones.length + 1}`, estados: caracteres.map(() => "0") }); pintarMatriz(); }
     if (a === "caracter") { if (caracteres.length >= MAX_C) return avisar(`Máximo ${MAX_C} caracteres.`); caracteres.push(`Carácter ${caracteres.length + 1}`); taxones.forEach(t => t.estados.push("0")); pintarMatriz(); }
     if (a === "ejemplo") cargar(EJEMPLO);
     if (a === "vaciar") { caracteres = ["Carácter 1", "Carácter 2"]; taxones = [1, 2, 3, 4].map(n => ({ nombre: n === 1 ? "Grupo externo" : `Taxón ${n}`, estados: ["0", "0"] })); titulo = ""; $("#filo-titulo").value = ""; pintarMatriz(); svg.innerHTML = ""; $("[data-info]").innerHTML = ""; avisar("", true); }
     if (a === "construir") construir();
-    if (a === "png" || a === "jpg") { if (!svg.innerHTML) construir(); ExportarSVG(svg, nombreArchivo(titulo || "arbol_filogenetico"), a); window.registrarEvento?.("descarga-arbol-filogenetico-" + a, "Descarga: árbol filogenético (" + a.toUpperCase() + ")"); }
+    if (a === "png" || a === "jpg") { if (!svg.innerHTML) construir(); ExportarSVG(svg, nombreArchivo(titulo || "arbol_filogenetico"), a); window.registrarEvento?.("descarga-arbol-filogenetico-" + a, "Descarga: Árbol filogenético (" + a.toUpperCase() + ")"); }
   });
 
   // ---------- Parsimonia ----------
@@ -94,7 +94,7 @@
 
   function construir() {
     const n = taxones.length, m = caracteres.length;
-    if (n < 3) return avisar("Se necesitan al menos tres taxones: el grupo externo y dos más.");
+    if (n < 3) return avisar("Se necesitan al menos tres taxones: El grupo externo y dos más.");
     if (!m) return avisar("Agrega al menos un carácter.");
     const nombres = taxones.map(t => t.nombre.trim() || "Sin nombre");
     if (new Set(nombres.map(x => x.toLowerCase())).size < n) return avisar("Hay taxones con el mismo nombre.");
@@ -130,7 +130,7 @@
       for (const t of insertar(T, k)) if (largo(t) <= mejor) buscar(t, k + 1);
     })([1, 2], 3);
     if (nodos > 3e6) avisar("La búsqueda fue muy larga y se detuvo antes de revisar todos los árboles; el resultado es aproximado.");
-    else avisar(`Listo: se revisaron todos los árboles posibles en ${Math.round(performance.now() - t0)} ms.`, true);
+    else avisar(`Listo: Se revisaron todos los árboles posibles en ${Math.round(performance.now() - t0)} ms.`, true);
 
     // Clados (máscaras de bits) y consenso estricto
     const clados = T => { const s = new Set(); (function r(v) { if (!Array.isArray(v)) return 1 << v; const b = r(v[0]) | r(v[1]); s.add(b); return b; })(T); return s; };
@@ -169,8 +169,8 @@
     caracteres.forEach((_, j) => { const s = new Set(taxones.map(t => t.estados[j]).filter(e => e !== "?" && e !== "")); minimo += Math.max(0, s.size - 1); });
     const ci = mejor ? minimo / mejor : 1;
     $("[data-info]").innerHTML = `<p class="filo-datos"><strong>Longitud:</strong> ${mejor} pasos · <strong>Árboles igual de parsimoniosos:</strong> ${total.toLocaleString("es-CO")} · <strong>Índice de consistencia (IC):</strong> ${ci.toLocaleString("es-CO", { maximumFractionDigits: 2 })}</p>
-      <p class="small muted">${total > 1 ? "Como hay varios árboles con la misma longitud, se muestra su <strong>consenso estricto</strong>: solo los grupos que aparecen en todos. Donde salen más de dos ramas de un mismo nodo (una <strong>politomía</strong>), los caracteres no alcanzan para decidir el parentesco; prueba agregando más." : "Hay un único árbol más parsimonioso."}
-      ${ci < 1 ? ` El IC menor que 1 indica <strong>homoplasia</strong>: algunos estados aparecieron más de una vez de forma independiente (convergencia) o se perdieron${homoplasias.length ? ` (caracteres ${[...new Set(homoplasias)].join(", ")})` : ""}.` : " Con IC = 1 no hay homoplasia: cada estado derivado apareció una sola vez."}</p>`;
+      <p class="small muted">${total > 1 ? "Como hay varios árboles con la misma longitud, se muestra su <strong>consenso estricto</strong>: Solo los grupos que aparecen en todos. Donde salen más de dos ramas de un mismo nodo (una <strong>politomía</strong>), los caracteres no alcanzan para decidir el parentesco; prueba agregando más." : "Hay un único árbol más parsimonioso."}
+      ${ci < 1 ? ` El IC menor que 1 indica <strong>homoplasia</strong>: Algunos estados aparecieron más de una vez de forma independiente (convergencia) o se perdieron${homoplasias.length ? ` (caracteres ${[...new Set(homoplasias)].join(", ")})` : ""}.` : " Con IC = 1 no hay homoplasia: Cada estado derivado apareció una sola vez."}</p>`;
     dibujar(arbol, nombres, marcas);
   }
 

@@ -43,9 +43,9 @@ window.LEYENDA = {
     DD: { color: "#6b6b6b", nombre: "Datos insuficientes", desc: "no hay suficiente información para evaluarla" }
   },
   desarrollo: {
-    holo:  { simbolo: "Ho", nombre: "Holometábolo", desc: "metamorfosis completa: huevo, larva, pupa y adulto" },
-    hemi:  { simbolo: "He", nombre: "Hemimetábolo", desc: "metamorfosis incompleta: huevo, ninfa y adulto" },
-    ameta: { simbolo: "Am", nombre: "Ametábolo", desc: "sin metamorfosis: las crías son adultos en miniatura" }
+    holo:  { simbolo: "Ho", nombre: "Holometábolo", desc: "metamorfosis completa: Huevo, larva, pupa y adulto" },
+    hemi:  { simbolo: "He", nombre: "Hemimetábolo", desc: "metamorfosis incompleta: Huevo, ninfa y adulto" },
+    ameta: { simbolo: "Am", nombre: "Ametábolo", desc: "sin metamorfosis: Las crías son adultos en miniatura" }
   }
 };
 
@@ -75,7 +75,7 @@ window.ESPECIES = [
     descripcion: "Pariente de las abejas y avispas, pero sin aguijón. La hembra usa su ovipositor en forma de sierra para poner los huevos dentro de las hojas del sauce." },
   { nombre: "Hormiga cabezona", cientifico: "Pheidole sp.", familia: "Formicidae", orden: "Hymenoptera",
     foto: "img/Pheidole sp.jpg", habitats: ["parques", "cerros", "viviendas"], dieta: ["omnivoro"], desarrollo: "holo", conservacion: "LC",
-    descripcion: "Hormiga pequeña con dos tipos de obreras: unas menores que buscan comida y unas soldado de cabeza enorme que trituran semillas y defienden el nido. Es de las primeras en llegar a un cebo." },
+    descripcion: "Hormiga pequeña con dos tipos de obreras: Unas menores que buscan comida y unas soldado de cabeza enorme que trituran semillas y defienden el nido. Es de las primeras en llegar a un cebo." },
   { nombre: "Hormiga de los andenes", cientifico: "Linepithema sp.", familia: "Formicidae", orden: "Hymenoptera",
     foto: "img/Linepithema sp.jpg", habitats: ["parques", "viviendas"], dieta: ["omnivoro"], desarrollo: "holo", conservacion: "LC",
     dietaNota: "Le encantan los dulces, incluida la mielecilla que producen pulgones y escamas.",
@@ -132,10 +132,10 @@ window.ESPECIES = [
     descripcion: "Pequeña mariposa de alas azuladas que vuela cerca del suelo en prados y jardines. Sus orugas se alimentan de flores de leguminosas como el trébol." },
   { nombre: "Mariposa bruja negra", cientifico: "Ascalapha odorata", familia: "Erebidae", orden: "Lepidoptera",
     foto: "img/Ascalapha odorata.jpg", habitats: ["viviendas", "parques"], dieta: ["herbivoro"], desarrollo: "holo", conservacion: "LC",
-    descripcion: "Gran polilla nocturna de alas oscuras que a veces entra a las casas. Rodeada de mitos, es inofensiva: sus orugas comen hojas de leguminosas." },
+    descripcion: "Gran polilla nocturna de alas oscuras que a veces entra a las casas. Rodeada de mitos, es inofensiva: Sus orugas comen hojas de leguminosas." },
   { nombre: "Polilla diurna andina", cientifico: "Drymoea veliterna", familia: "Geometridae", orden: "Lepidoptera",
     foto: "img/Drymoea veliterna.jpg", habitats: ["cerros"], dieta: ["herbivoro"], desarrollo: "holo", conservacion: "DD",
-    descripcion: "Polilla de colores vistosos que vuela de día en los bosques y páramos andinos. Sus orugas son “medidoras”: avanzan arqueando el cuerpo como si midieran el camino." },
+    descripcion: "Polilla de colores vistosos que vuela de día en los bosques y páramos andinos. Sus orugas son “medidoras”: Avanzan arqueando el cuerpo como si midieran el camino." },
 
   // ---------- Coleoptera ----------
   { nombre: "Cucarrón de mayo", cientifico: "Ancognatha scarabaeoides", familia: "Scarabaeidae", orden: "Coleoptera",
@@ -152,7 +152,7 @@ window.ESPECIES = [
     descripcion: "Una de las familias de escarabajos más diversas, muchas veces de colores metálicos o brillantes. Adultos y larvas comen hojas, por eso se ven agujeros en las plantas donde viven." },
   { nombre: "Mariquita roja", cientifico: "Cycloneda sanguinea", familia: "Coccinellidae", orden: "Coleoptera",
     foto: "img/Cycloneda sanguinea.jpg", habitats: ["parques", "cultivos"], dieta: ["depredador"], desarrollo: "holo", conservacion: "LC",
-    descripcion: "Mariquita nativa, roja y sin puntos. Larvas y adultos devoran pulgones: es una aliada natural de jardines y huertas." },
+    descripcion: "Mariquita nativa, roja y sin puntos. Larvas y adultos devoran pulgones: Es una aliada natural de jardines y huertas." },
   { nombre: "Mariquita grande andina", cientifico: "Neda norrisi", familia: "Coccinellidae", orden: "Coleoptera",
     foto: "img/Neda norrisi.jpg", habitats: ["parques", "cultivos"], dieta: ["depredador"], desarrollo: "holo", conservacion: "LC",
     descripcion: "Una de las mariquitas más grandes de la sabana de Bogotá. Nativa de los Andes, controla pulgones en jardines, parques y huertas." },
@@ -161,7 +161,7 @@ window.ESPECIES = [
     descripcion: "Mariquita asiática introducida en Colombia, de colores y puntos muy variables. Es una especie invasora que compite con las mariquitas nativas." },
   { nombre: "Mariquita comedora de hojas", cientifico: "Epilachna flavofasciata", familia: "Coccinellidae", orden: "Coleoptera",
     foto: "img/Epilachna flavofasciata.jpg", habitats: ["cultivos", "parques"], dieta: ["herbivoro"], desarrollo: "holo", conservacion: "LC",
-    descripcion: "Una mariquita diferente: en lugar de cazar pulgones, raspa y come hojas. Tiene el cuerpo cubierto de pelitos finos, a diferencia de las mariquitas brillantes que cazan." },
+    descripcion: "Una mariquita diferente: En lugar de cazar pulgones, raspa y come hojas. Tiene el cuerpo cubierto de pelitos finos, a diferencia de las mariquitas brillantes que cazan." },
   { nombre: "Escarabajo de las flores", cientifico: "Astylus aulicus", familia: "Melyridae", orden: "Coleoptera",
     foto: "img/Astylus aulicus.jpg", habitats: ["parques", "cultivos"], dieta: ["herbivoro"], desarrollo: "holo", conservacion: "VU",
     dietaNota: "Los adultos comen polen; las larvas viven en el suelo.",
@@ -243,7 +243,7 @@ window.ESPECIES = [
   // ---------- Odonata ----------
   { nombre: "Libélula de los humedales", cientifico: "Rhionaeschna marchali", familia: "Aeshnidae", orden: "Odonata",
     foto: "img/Rhionaeschna marchali.jpg", habitats: ["humedales"], dieta: ["depredador"], desarrollo: "hemi", conservacion: "LC",
-    descripcion: "Gran libélula cazadora de los humedales bogotanos. Sus ninfas viven bajo el agua y necesitan agua limpia: son bioindicadores de la salud del humedal." },
+    descripcion: "Gran libélula cazadora de los humedales bogotanos. Sus ninfas viven bajo el agua y necesitan agua limpia: Son bioindicadores de la salud del humedal." },
   { nombre: "Caballito del diablo andino", cientifico: "Mesamphiagrion laterale", familia: "Coenagrionidae", orden: "Odonata",
     foto: "img/Mesamphiagrion laterale.jpg", habitats: ["humedales"], dieta: ["depredador"], desarrollo: "hemi", conservacion: "VU",
     descripcion: "Pequeño odonato de cuerpo delgado que pliega las alas sobre el abdomen al posarse. Abunda en la vegetación de las orillas de los humedales de Bogotá." },
@@ -259,7 +259,7 @@ window.ESPECIES = [
     descripcion: "Pequeña mosca peluda con alas en forma de corazón que se ve en baños y cocinas. Es inofensiva e indica que hay humedad o desagües con residuos." },
   { nombre: "Zancudo común", cientifico: "Culex sp.", familia: "Culicidae", orden: "Diptera",
     foto: "img/Culex sp.jpg", habitats: ["humedales", "viviendas"], dieta: ["parasito"], desarrollo: "holo", conservacion: "LC",
-    dietaNota: "Solo las hembras pican: necesitan sangre para producir sus huevos. Los machos toman néctar.",
+    dietaNota: "Solo las hembras pican: Necesitan sangre para producir sus huevos. Los machos toman néctar.",
     descripcion: "El zancudo de las noches bogotanas. Sus larvas viven en aguas quietas, desde charcos hasta canales y humedales." },
   { nombre: "Mosca de las flores", cientifico: "Syrphus sp.", familia: "Syrphidae", orden: "Diptera",
     foto: "img/Syrphus sp.jpg", habitats: ["parques", "cultivos"], dieta: ["depredador", "herbivoro"], desarrollo: "holo", conservacion: "LC",
@@ -272,7 +272,7 @@ window.ESPECIES = [
   { nombre: "Sírfido avispa", cientifico: "Mimocalla giganteus", familia: "Syrphidae", orden: "Diptera",
     foto: "img/Mimocalla giganteus.jpeg", habitats: ["parques", "cerros"], dieta: ["depredador", "herbivoro"], desarrollo: "holo", conservacion: "DD",
     dietaNota: "Las larvas cazan pequeños insectos; los adultos se alimentan de néctar y polen.",
-    descripcion: "Mosca de las flores de abdomen largo y cintura estrecha, con manchas oscuras en las alas: imita a una avispa para que sus depredadores la eviten." },
+    descripcion: "Mosca de las flores de abdomen largo y cintura estrecha, con manchas oscuras en las alas: Imita a una avispa para que sus depredadores la eviten." },
   { nombre: "Sírfido oscuro", cientifico: "Platycheirus sp.", familia: "Syrphidae", orden: "Diptera",
     foto: "img/Platycheirus sp.jpg", habitats: ["parques", "humedales"], dieta: ["depredador", "herbivoro"], desarrollo: "holo", conservacion: "LC",
     dietaNota: "Las larvas cazan pulgones; los adultos se alimentan de néctar y polen.",
@@ -292,7 +292,7 @@ window.ESPECIES = [
   { nombre: "Mosquitas de las agallas", cientifico: "Cecidomyiidae", familia: "Cecidomyiidae", orden: "Diptera",
     foto: "img/Cecidomyiidae.jpg", habitats: ["parques", "cultivos"], dieta: ["herbivoro", "depredador"], desarrollo: "holo", conservacion: "LC",
     dietaNota: "Muchas larvas viven dentro de las plantas; otras, como las de Aphidoletes, comen pulgones.",
-    descripcion: "Mosquitas diminutas y frágiles, de patas y antenas largas. Las larvas de muchas especies hacen que la planta forme agallas: abultamientos donde viven protegidas mientras comen." },
+    descripcion: "Mosquitas diminutas y frágiles, de patas y antenas largas. Las larvas de muchas especies hacen que la planta forme agallas: Abultamientos donde viven protegidas mientras comen." },
   { nombre: "Mosca de patas largas", cientifico: "Dolichopodidae", familia: "Dolichopodidae", orden: "Diptera",
     foto: "img/Dolichopodidae.jpg", habitats: ["parques", "humedales"], dieta: ["depredador"], desarrollo: "holo", conservacion: "LC",
     descripcion: "Moscas pequeñas de color verde metálico y patas largas que cazan insectos diminutos sobre las hojas. Los machos cortejan a las hembras con danzas en las que agitan las patas y las alas." },
@@ -302,7 +302,7 @@ window.ESPECIES = [
   { nombre: "Mosca de la fruta", cientifico: "Drosophilidae", familia: "Drosophilidae", orden: "Diptera",
     foto: "img/Drosophilidae.jpg", habitats: ["viviendas", "parques"], dieta: ["detritivoro"], desarrollo: "holo", conservacion: "LC",
     dietaNota: "Come las levaduras que crecen en la fruta que se fermenta.",
-    descripcion: "Mosquita de ojos rojos que aparece junto a las frutas maduras. Drosophila melanogaster es uno de los organismos más estudiados de la ciencia: con ella se descubrió cómo se heredan los genes." },
+    descripcion: "Mosquita de ojos rojos que aparece junto a las frutas maduras. Drosophila melanogaster es uno de los organismos más estudiados de la ciencia: Con ella se descubrió cómo se heredan los genes." },
   { nombre: "Mosca hormiga", cientifico: "Sepsidae", familia: "Sepsidae", orden: "Diptera",
     foto: "img/Sepsidae.jpg", habitats: ["parques", "cultivos"], dieta: ["detritivoro"], desarrollo: "holo", conservacion: "LC",
     descripcion: "Moscas negras y brillantes con aspecto de hormiga que agitan las alas mientras caminan. Sus larvas se desarrollan en el estiércol y ayudan a descomponerlo." },
@@ -325,7 +325,7 @@ window.ESPECIES = [
   // ---------- Phthiraptera ----------
   { nombre: "Piojo humano", cientifico: "Pediculus humanus", familia: "Pediculidae", orden: "Phthiraptera",
     foto: "img/Pediculus humanus.jpeg", habitats: ["viviendas"], dieta: ["parasito"], desarrollo: "hemi", conservacion: "LC",
-    descripcion: "Insecto sin alas que pasa toda su vida sobre las personas. Pega sus huevos, las liendres, al cabello. No salta ni vuela: se contagia por contacto directo." },
+    descripcion: "Insecto sin alas que pasa toda su vida sobre las personas. Pega sus huevos, las liendres, al cabello. No salta ni vuela: Se contagia por contacto directo." },
 
   // ---------- Dermaptera ----------
   { nombre: "Tijereta", cientifico: "Forficula auricularia", familia: "Forficulidae", orden: "Dermaptera",
@@ -335,6 +335,6 @@ window.ESPECIES = [
   // ---------- Zygentoma ----------
   { nombre: "Pececillo de plata", cientifico: "Lepisma saccharina", familia: "Lepismatidae", orden: "Zygentoma",
     foto: "img/Lepisma saccharina.jpg", habitats: ["viviendas"], dieta: ["detritivoro"], desarrollo: "ameta", conservacion: "LC",
-    dietaNota: "Come almidones: papel, pegantes, harinas y restos orgánicos.",
-    descripcion: "Insecto sin alas, cubierto de escamas plateadas, de un linaje muy antiguo. No tiene metamorfosis: las crías son adultos en miniatura." }
+    dietaNota: "Come almidones: Papel, pegantes, harinas y restos orgánicos.",
+    descripcion: "Insecto sin alas, cubierto de escamas plateadas, de un linaje muy antiguo. No tiene metamorfosis: Las crías son adultos en miniatura." }
 ];
