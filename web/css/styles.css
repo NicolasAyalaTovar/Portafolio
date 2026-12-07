@@ -1253,3 +1253,13 @@ main:focus { outline: none; }
 .punnett th, .punnett td { border: 0; background: none; }
 .punnett-4 td { background: revert-layer; }
 .punnett-4 td.fen-gn { background: #e8dcc6; } .punnett-4 td.fen-gv { background: #c9b898; } .punnett-4 td.fen-en { background: #4a4038; } .punnett-4 td.fen-ev { background: #241d18; }
+
+/* ---------- Preguntas frecuentes (páginas de familia) ---------- */
+.faqs { display: grid; gap: 10px; max-width: 860px; }
+.faq { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 18px; }
+.faq > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.faq > summary::-webkit-details-marker { display: none; }
+.faq > summary h3 { margin: 0; font-size: 1.08rem; }
+.faq > summary::after { content: "▾"; color: var(--miel); font-size: 1.1rem; transition: transform .2s; }
+.faq[open] > summary::after { transform: rotate(180deg); }
+.faq p { margin: 0 0 14px; }

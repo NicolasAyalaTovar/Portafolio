@@ -146,7 +146,7 @@
           </header>
           <h2 class="lamina-nombre" itemprop="alternateName">${e.nombre}</h2>
           <p class="nombre-cientifico" itemprop="name">${e.cientifico}</p>
-          <p class="lamina-taxo small"><span itemprop="parentTaxon">${e.orden}</span> · ${e.familia === "Apidae" ? '<a href="apidae.html">Apidae</a>' : e.familia}</p>
+          <p class="lamina-taxo small"><span itemprop="parentTaxon">${e.orden}</span> · ${e.familia === "Apidae" ? '<a href="apidae.html">Apidae</a>' : e.familia === "Formicidae" ? '<a href="hormigas-de-bogota.html">Formicidae</a>' : e.familia}</p>
           <p class="lamina-desc" itemprop="description">${e.descripcion}</p>
           ${e.dietaNota ? `<p class="small muted lamina-nota">${e.dietaNota}</p>` : ""}
           <figure class="foto-especie">
