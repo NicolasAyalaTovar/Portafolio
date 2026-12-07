@@ -2,7 +2,7 @@
    Para añadir o renombrar una sección, edita solo el arreglo PAGINAS. */
 (function () {
   const PAGINAS = [
-    { href: "index.html", texto: "Inicio" },
+    { href: "/", texto: "Inicio" },   // la raíz del sitio, no index.html (evita una URL duplicada en Google)
     { href: "entomofauna.html", texto: "Entomofauna bogotana" },
     { href: "abejas.html", texto: "Abejas de Colombia" },
     { href: "herramientas.html", texto: "Herramientas" },
@@ -34,14 +34,14 @@
   const logo = `<img src="img/logo-encabezado.png" alt="" width="44" height="44">`;
 
   const enlaces = VISIBLES.map(p =>
-    `<a href="${p.href}"${p.href === actual ? ' aria-current="page"' : ""}>${p.texto}</a>`
+    `<a href="${p.href}"${p.href === actual || (p.href === "/" && actual === "index.html") ? ' aria-current="page"' : ""}>${p.texto}</a>`
   ).join("");
 
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `
     <div class="wrap">
-      <a class="marca" href="index.html">${logo}<div><strong>La Colmena</strong><span>Entomología para todos</span></div></a>
+      <a class="marca" href="/">${logo}<div><strong>La Colmena</strong><span>Entomología para todos</span></div></a>
       <div class="buscador-header" id="buscador"></div>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav-principal">Menú</button>
       <nav class="nav" id="nav-principal" aria-label="Principal">${enlaces}</nav>
