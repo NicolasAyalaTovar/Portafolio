@@ -105,6 +105,8 @@
   <script>
     (function () {
       const L = LEYENDA;
+      const PAGINAS_FAMILIA = { Apidae: "apidae.html", Formicidae: "hormigas-de-bogota.html", Tenthredinidae: "avispas-sierra-de-bogota.html",
+        Vespidae: "avispas-papeleras-de-bogota.html", Pompilidae: "avispas-caza-aranas-de-bogota.html" };
       const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
       const icono = (emoji, texto) => `<span class="ico" title="${texto}" role="img" aria-label="${texto}">${emoji}</span>`;
       const hexCons = c => `<span class="ico ico-hex ico-cons" style="--c:${L.conservacion[c].color}" title="Estado de conservación: ${L.conservacion[c].nombre}" role="img" aria-label="Estado de conservación: ${L.conservacion[c].nombre}">${c}</span>`;
@@ -146,7 +148,7 @@
           </header>
           <h2 class="lamina-nombre" itemprop="alternateName">${e.nombre}</h2>
           <p class="nombre-cientifico" itemprop="name">${e.cientifico}</p>
-          <p class="lamina-taxo small"><span itemprop="parentTaxon">${e.orden}</span> · ${e.familia === "Apidae" ? '<a href="apidae.html">Apidae</a>' : e.familia === "Formicidae" ? '<a href="hormigas-de-bogota.html">Formicidae</a>' : e.familia}</p>
+          <p class="lamina-taxo small"><span itemprop="parentTaxon">${e.orden}</span> · ${PAGINAS_FAMILIA[e.familia] ? `<a href="${PAGINAS_FAMILIA[e.familia]}">${e.familia}</a>` : e.familia}</p>
           <p class="lamina-desc" itemprop="description">${e.descripcion}</p>
           ${e.dietaNota ? `<p class="small muted lamina-nota">${e.dietaNota}</p>` : ""}
           <figure class="foto-especie">

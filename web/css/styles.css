@@ -1263,3 +1263,43 @@ main:focus { outline: none; }
 .faq > summary::after { content: "▾"; color: var(--miel); font-size: 1.1rem; transition: transform .2s; }
 .faq[open] > summary::after { transform: rotate(180deg); }
 .faq p { margin: 0 0 14px; }
+
+/* ---------- Juego 07: Insectos y fluidos ---------- */
+.fluido-objetivo { border-left: 4px solid var(--miel); background: var(--surface-2); border-radius: 8px; padding: 8px 12px; }
+.fluido-objetivo.hecho { border-left-color: var(--hoja); background: color-mix(in srgb, var(--hoja) 14%, var(--surface)); }
+.fluido-sim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 18px; align-items: center; margin: 10px 0 14px; }
+@media (max-width: 760px) { .fluido-sim { grid-template-columns: 1fr; } }
+.fluido-controles { display: grid; gap: 12px; }
+.fluido-controles { text-align: left; }
+.fluido-controles label { display: block; font-weight: 700; font-size: .95rem; }
+.fluido-controles input[type="range"] { display: block; margin-top: 4px; }
+.fluido-controles input[type="range"] { width: 100%; accent-color: var(--miel-osc, #b97c00); }
+.fluido-controles .fluido-check { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.fluido-check input { width: 20px; height: 20px; accent-color: var(--miel-osc, #b97c00); }
+.fluido-vista { min-width: 0; }
+.fluido-svg { width: 100%; max-width: 520px; margin: 0 auto; height: auto; display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.fluido-svg .agua { fill: #56b4e9; opacity: .35; }
+.fluido-svg .cuerpo { fill: #8b6b47; }
+.fluido-svg .patas path { fill: none; stroke: #8b6b47; stroke-width: 2; }
+.fluido-svg .linea-elitros { stroke: #b9a98f; stroke-width: 1.5; }
+.fluido-svg .burbuja { fill: #fff; stroke: #0072b2; stroke-width: 1.2; opacity: .9; }
+.fluido-svg .flecha { fill: none; stroke: #d55e00; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.fluido-svg .zona-viscosa { fill: #0072b2; opacity: .55; } .fluido-svg .zona-media { fill: #009e73; opacity: .45; } .fluido-svg .zona-inercial { fill: #e69f00; opacity: .5; }
+.fluido-svg .eje, .fluido-svg .ref-txt { font: 700 9px var(--font-body, sans-serif); fill: var(--text); text-anchor: middle; }
+.fluido-svg .ref { stroke: var(--text); stroke-width: 1.2; }
+.fluido-svg .marca { stroke: #d55e00; stroke-width: 3; } .fluido-svg .marca-punto { fill: #d55e00; stroke: #fff; stroke-width: 2; }
+.fluido-svg .ejes { fill: none; stroke: var(--muted, #777); stroke-width: 1.2; }
+.fluido-svg .curva { fill: none; stroke: #0072b2; stroke-width: 3; }
+.fluido-lectura { margin: 8px 0 0; text-align: left; }
+.fluido-ok { color: var(--hoja); } .fluido-mal { color: var(--alerta); }
+
+/* ---------- Estándares básicos de competencias (juegos) ---------- */
+.tabla-estandares td:first-child { font-weight: 700; white-space: nowrap; }
+.tabla-estandares ul { margin: 0; padding-left: 18px; }
+@media (max-width: 640px) { .tabla-estandares td:first-child { white-space: normal; } }
+
+/* ---------- Vista previa braille desplegable ---------- */
+.braille-desplegable { margin: 6px 0 10px; }
+.braille-desplegable > summary { cursor: pointer; font-weight: 700; font-size: .95rem; padding: 6px 0; }
+.braille-desplegable[open] > summary { margin-bottom: 4px; }
+.tabla-scroll { overflow-x: auto; }

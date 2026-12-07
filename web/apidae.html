@@ -30,6 +30,9 @@
     "isPartOf": { "@type": "WebPage", "url": "https://lacolmena.site/abejas.html" },
     "accessibilityFeature": ["alternativeText", "braille", "readingOrder", "structuralNavigation"] }
   </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Todas las abejas de la familia Apidae hacen miel?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solo almacenan miel en cantidad las que viven en colonias permanentes: La abeja melífera y las abejas sin aguijón. Los abejorros guardan un poco de néctar en potes de cera para unos pocos días, y la mayoría de las especies de la familia son solitarias y no producen miel."}}, {"@type": "Question", "name": "¿Las abejas sin aguijón pican?", "acceptedAnswer": {"@type": "Answer", "text": "No pueden picar: Su aguijón está reducido y no funciona. Se defienden mordiendo, enredándose en el pelo o, en algunas especies, con secreciones que irritan la piel. Por eso en Colombia se crían en meliponarios, incluso en colegios y en la ciudad."}}, {"@type": "Question", "name": "¿Los abejorros pican?", "acceptedAnswer": {"@type": "Answer", "text": "Solo las hembras, reinas y obreras, tienen aguijón, y lo usan casi siempre para defender el nido. Su aguijón no tiene ganchos como el de la abeja melífera, así que pueden picar más de una vez, pero son abejas tranquilas que no atacan si no se les molesta."}}, {"@type": "Question", "name": "¿La abeja de la miel es nativa de Colombia?", "acceptedAnswer": {"@type": "Answer", "text": "No. La abeja melífera (Apis mellifera) llegó desde Europa con los colonizadores, y la mayoría de las que hoy vuelan en Colombia son africanizadas: Descienden de abejas africanas llevadas a Brasil en 1956, que se extendieron por América y llegaron al país a finales de la década de 1970. Las abejas nativas de Colombia son cientos de especies, entre ellas los abejorros y las abejas sin aguijón."}}, {"@type": "Question", "name": "¿Qué son las abejas de las orquídeas?", "acceptedAnswer": {"@type": "Answer", "text": "Son abejas de la tribu Euglossini, muchas de color verde, azul o dorado metálico. Los machos recogen perfumes de orquídeas y otras plantas, los guardan en sus patas traseras, que son anchas y huecas, y los usan para atraer a las hembras. Al hacerlo polinizan cientos de especies de orquídeas."}}, {"@type": "Question", "name": "¿Cómo puedo ayudar a las abejas de esta familia?", "acceptedAnswer": {"@type": "Answer", "text": "Siembra plantas nativas con flores, evita los plaguicidas y deja troncos secos y tallos huecos, donde anidan las abejas carpinteras y muchas abejas solitarias. También puedes construir un hotel para insectos. Si encuentras un enjambre en Bogotá, no lo mates: Llama a la línea de emergencias 123 para que los Bomberos lo rescaten."}}]}
+  </script>
 </head>
 <body>
   <main>
@@ -66,8 +69,10 @@
             <button type="button" class="btn oscuro" data-braille="#braille-fuente-apidae" data-archivo="apidae-descripcion" data-formato="txt">Descargar braille en texto (.txt)</button>
           </div>
           <p class="small muted" id="braille-info"></p>
-          <p class="small"><strong>Vista previa</strong> <span class="muted">(primeras líneas)</span></p>
-          <pre class="braille-vista" id="braille-vista" aria-hidden="true"></pre>
+          <details class="braille-desplegable">
+            <summary>Ver la vista previa en braille <span class="muted">(primeras líneas)</span></summary>
+            <pre class="braille-vista" id="braille-vista" aria-hidden="true"></pre>
+          </details>
           <p class="small muted">El archivo .brf es el formato estándar de las impresoras braille: Páginas de 40 celdas por 25 líneas. La transcripción es automática; si la usarás con estudiantes, te recomendamos que la revise un transcriptor braille.</p>
         </aside>
       </div>
@@ -119,6 +124,40 @@
             <figcaption><strong>Abeja melífera (<em>Apis mellifera</em>).</strong> La única de la familia que se cría a gran escala para producir miel.</figcaption></figure>
         </div>
         <p class="acciones-tabla" style="margin-top:20px"><a class="btn oscuro" href="abejas.html">← Volver a Abejas de Colombia</a> <a class="btn chico" href="apidae.html">Apidae</a> <a class="btn chico" href="halictidae.html">Halictidae</a> <a class="btn chico" href="megachilidae.html">Megachilidae</a> <a class="btn chico" href="colletidae.html">Colletidae</a> <a class="btn chico" href="andrenidae.html">Andrenidae</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-faq">
+      <div class="wrap">
+        <div class="titulo-seccion titulo-ancho">
+          <div><span class="etiqueta">Preguntas frecuentes</span><h2 id="titulo-faq">Lo que la gente pregunta sobre Apidae</h2></div>
+        </div>
+        <div class="faqs">
+          <details class="faq">
+            <summary><h3>¿Todas las abejas de la familia Apidae hacen miel?</h3></summary>
+            <p>No. Solo almacenan miel en cantidad las que viven en colonias permanentes: La abeja melífera y las abejas sin aguijón. Los abejorros guardan un poco de néctar en potes de cera para unos pocos días, y la mayoría de las especies de la familia son solitarias y no producen miel.</p>
+          </details>
+          <details class="faq">
+            <summary><h3>¿Las abejas sin aguijón pican?</h3></summary>
+            <p>No pueden picar: Su aguijón está reducido y no funciona. Se defienden mordiendo, enredándose en el pelo o, en algunas especies, con secreciones que irritan la piel. Por eso en Colombia se crían en meliponarios, incluso en colegios y en la ciudad.</p>
+          </details>
+          <details class="faq">
+            <summary><h3>¿Los abejorros pican?</h3></summary>
+            <p>Solo las hembras, reinas y obreras, tienen aguijón, y lo usan casi siempre para defender el nido. Su aguijón no tiene ganchos como el de la abeja melífera, así que pueden picar más de una vez, pero son abejas tranquilas que no atacan si no se les molesta.</p>
+          </details>
+          <details class="faq">
+            <summary><h3>¿La abeja de la miel es nativa de Colombia?</h3></summary>
+            <p>No. La abeja melífera (<em>Apis mellifera</em>) llegó desde Europa con los colonizadores, y la mayoría de las que hoy vuelan en Colombia son africanizadas: Descienden de abejas africanas llevadas a Brasil en 1956, que se extendieron por América y llegaron al país a finales de la década de 1970. Las abejas nativas de Colombia son cientos de especies, entre ellas los abejorros y las abejas sin aguijón.</p>
+          </details>
+          <details class="faq">
+            <summary><h3>¿Qué son las abejas de las orquídeas?</h3></summary>
+            <p>Son abejas de la tribu Euglossini, muchas de color verde, azul o dorado metálico. Los machos recogen perfumes de orquídeas y otras plantas, los guardan en sus patas traseras, que son anchas y huecas, y los usan para atraer a las hembras. Al hacerlo polinizan cientos de especies de orquídeas.</p>
+          </details>
+          <details class="faq">
+            <summary><h3>¿Cómo puedo ayudar a las abejas de esta familia?</h3></summary>
+            <p>Siembra plantas nativas con flores, evita los plaguicidas y deja troncos secos y tallos huecos, donde anidan las abejas carpinteras y muchas abejas solitarias. También puedes construir un <a href="proyectos.html">hotel para insectos</a>. Si encuentras un enjambre en Bogotá, no lo mates: Llama a la línea de emergencias 123 para que los Bomberos lo rescaten.</p>
+          </details>
+        </div>
       </div>
     </section>
 

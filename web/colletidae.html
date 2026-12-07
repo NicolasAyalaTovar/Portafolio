@@ -66,8 +66,10 @@
             <button type="button" class="btn oscuro" data-braille="#braille-fuente-colletidae" data-archivo="colletidae-descripcion" data-formato="txt">Descargar braille en texto (.txt)</button>
           </div>
           <p class="small muted" id="braille-info"></p>
-          <p class="small"><strong>Vista previa</strong> <span class="muted">(primeras líneas)</span></p>
-          <pre class="braille-vista" id="braille-vista" aria-hidden="true"></pre>
+          <details class="braille-desplegable">
+            <summary>Ver la vista previa en braille <span class="muted">(primeras líneas)</span></summary>
+            <pre class="braille-vista" id="braille-vista" aria-hidden="true"></pre>
+          </details>
           <p class="small muted">El archivo .brf es el formato estándar de las impresoras braille: Páginas de 40 celdas por 25 líneas. La transcripción es automática; si la usarás con estudiantes, te recomendamos que la revise un transcriptor braille.</p>
         </aside>
       </div>
