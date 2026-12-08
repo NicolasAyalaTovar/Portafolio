@@ -18,6 +18,7 @@ window.LEYENDA = {
     Odonata:      { emoji: "🐛", icono: "img/emojis/Odonata.png", comun: "libélulas y caballitos del diablo" },
     Siphonaptera: { emoji: "🐛", icono: "img/emojis/Siphonaptera.png", comun: "pulgas" },
     Phthiraptera: { emoji: "🐛", icono: "img/emojis/Phthiraptera.png", comun: "piojos" },
+    Blattodea:    { emoji: "🪳", icono: "img/emojis/Blattodea.png", comun: "cucarachas y termitas" },
     Dermaptera:   { emoji: "🐛", icono: "img/emojis/Dermaptera.png", comun: "tijeretas" },
     Zygentoma:    { emoji: "🐛", icono: "img/emojis/Zygentoma.png", comun: "pececillos de plata" }
   },
@@ -326,6 +327,12 @@ window.ESPECIES = [
   { nombre: "Piojo humano", cientifico: "Pediculus humanus", familia: "Pediculidae", orden: "Phthiraptera",
     foto: "img/Pediculus humanus.jpeg", habitats: ["viviendas"], dieta: ["parasito"], desarrollo: "hemi", conservacion: "LC",
     descripcion: "Insecto sin alas que pasa toda su vida sobre las personas. Pega sus huevos, las liendres, al cabello. No salta ni vuela: Se contagia por contacto directo." },
+
+  // ---------- Blattodea ----------
+  { nombre: "Cucaracha americana", cientifico: "Periplaneta americana", familia: "Blattidae", orden: "Blattodea",
+    foto: "img/Periplaneta americana.jpg", habitats: ["viviendas"], dieta: ["omnivoro", "detritivoro"], desarrollo: "hemi", conservacion: "LC",
+    dietaNota: "Come casi de todo: Restos de comida, papel, pegantes y materia en descomposición.",
+    descripcion: "La cucaracha más grande de las casas: Mide unos 4 cm, es café rojiza y tiene un borde claro en el escudo que cubre su cabeza. Es originaria de África y viajó en barcos por todo el mundo; hoy vive en alcantarillas, sótanos y cocinas." },
 
   // ---------- Dermaptera ----------
   { nombre: "Tijereta", cientifico: "Forficula auricularia", familia: "Forficulidae", orden: "Dermaptera",

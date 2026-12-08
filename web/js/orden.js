@@ -18,6 +18,7 @@
     Odonata:      "Ojos enormes, antenas muy cortas y cuatro alas largas que mueven de forma independiente.",
     Siphonaptera: "Sin alas, con el cuerpo aplanado de lado para moverse entre el pelo y patas traseras de gran salto.",
     Phthiraptera: "Sin alas, con el cuerpo aplanado de arriba abajo y patas con garras para sujetarse al pelo.",
+    Blattodea:    "Cuerpo aplanado, cabeza escondida bajo un escudo grande (pronoto), antenas muy largas y alas delanteras como de cuero.",
     Dermaptera:   "Pinzas (cercos) en la punta del abdomen y alas delanteras muy cortas.",
     Zygentoma:    "Sin alas, con el cuerpo cubierto de escamas plateadas y tres filamentos largos al final del abdomen."
   };
