@@ -37,6 +37,15 @@
     `<a href="${p.href}"${p.href === actual || (p.href === "/" && actual === "index.html") ? ' aria-current="page"' : ""}>${p.texto}</a>`
   ).join("");
 
+  // Botón de idioma: Abre la página traducida al inglés con Google Translate (o vuelve al español)
+  function idioma() {
+    const traducida = location.hostname.endsWith(".translate.goog");
+    const ruta = location.pathname + location.hash;
+    if (traducida) return `<a class="idioma-btn" href="https://lacolmena.site${ruta}" lang="es" hreflang="es" title="Ver en español" aria-label="Ver esta página en español">ES</a>`;
+    const url = `https://lacolmena-site.translate.goog${location.pathname}?_x_tr_sl=es&_x_tr_tl=en&_x_tr_hl=en${location.hash}`;
+    return `<a class="idioma-btn" href="${url}" lang="en" hreflang="en" title="Read in English (automatic translation)" aria-label="Read this page in English, automatic translation by Google">EN</a>`;
+  }
+
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `
@@ -46,6 +55,7 @@
       <button class="menu-btn" aria-expanded="false" aria-controls="nav-principal">Menú</button>
       <nav class="nav" id="nav-principal" aria-label="Principal">${enlaces}</nav>
       <button class="acc-btn" title="Accesibilidad" aria-label="Opciones de accesibilidad" aria-expanded="false" aria-controls="panel-accesibilidad"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5c2.7.8 5.3 1.2 8 1.2s5.3-.4 8-1.2M12 9.7v4.3m0 0-3.2 7m3.2-7 3.2 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      ${idioma()}
       <button class="tema-btn" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro u oscuro">◐</button>
     </div>
     <div class="franja"></div>`;

@@ -94,6 +94,7 @@
           <li>Jaramillo, J. (s.f.). <a href="https://es.scribd.com/document/830133663/Guia-de-Artropodos-Noroccidente-Sabana-Bogota" target="_blank" rel="noopener"><em>Guía de artrópodos de la zona nororiental de la Sabana de Bogotá</em></a>.</li>
           <li>Jardín Botánico de Bogotá José Celestino Mutis. <a href="https://jbb.gov.co/nosotros/publicaciones/insectos-del-arbolado-urbano-de-bogota/" target="_blank" rel="noopener"><em>Insectos del arbolado urbano de Bogotá</em></a>.</li>
           <li>Monroy Coy, S., &amp; Gómez Tobar, M. C. (2024). <a href="https://revistaelastrolabio.com/art2_23-1/" target="_blank" rel="noopener">Hormigas (Hymenoptera: Formicidae) del Gimnasio Campestre y sus alrededores (Bogotá, Colombia)</a>. <em>El Astrolabio, 23</em>(1).</li>
+          <li>Sociedad Entomológica Aragonesa. (2015). <a href="https://www.sea-entomologia.org/IDE%40/idea" target="_blank" rel="noopener"><em>Revista IDE@ - SEA: Manuales de los órdenes de insectos</em></a>. Fichas de cada orden en la <a href="clave.html">clave dicotómica</a>.</li>
         </ul>
         </details>
       </div>
@@ -106,7 +107,10 @@
     (function () {
       const L = LEYENDA;
       const PAGINAS_FAMILIA = { Apidae: "apidae.html", Formicidae: "hormigas-de-bogota.html", Tenthredinidae: "avispas-sierra-de-bogota.html",
-        Vespidae: "avispas-papeleras-de-bogota.html", Pompilidae: "avispas-caza-aranas-de-bogota.html", Blattidae: "cucarachas-de-bogota.html" };
+        Vespidae: "avispas-papeleras-de-bogota.html", Pompilidae: "avispas-caza-aranas-de-bogota.html", Blattidae: "cucarachas-de-bogota.html",
+        Pieridae: "mariposas-blancas-y-amarillas-de-bogota.html", Papilionidae: "mariposa-cola-de-golondrina-de-bogota.html", Nymphalidae: "ninfalidos-de-bogota.html",
+        Lycaenidae: "mariposas-azulitas-de-bogota.html", Erebidae: "mariposa-bruja-de-bogota.html", Geometridae: "polillas-medidoras-de-bogota.html",
+        Scarabaeidae: "cucarrones-y-chizas-de-bogota.html", Curculionidae: "gorgojos-de-bogota.html", Chrysomelidae: "escarabajos-de-las-hojas-de-bogota.html", Coccinellidae: "mariquitas-de-bogota.html", Melyridae: "escarabajo-de-las-flores-de-bogota.html", Cerambycidae: "escarabajos-longicornios-de-bogota.html", Carabidae: "escarabajos-de-tierra-de-bogota.html", Staphylinidae: "estafilinidos-de-bogota.html", Histeridae: "escarabajos-payaso-de-bogota.html", Nitidulidae: "escarabajos-de-la-savia-de-bogota.html", Tenebrionidae: "escarabajos-oscuros-de-bogota.html" };
       const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
       const icono = (emoji, texto) => `<span class="ico" title="${texto}" role="img" aria-label="${texto}">${emoji}</span>`;
       const hexCons = c => `<span class="ico ico-hex ico-cons" style="--c:${L.conservacion[c].color}" title="Estado de conservación: ${L.conservacion[c].nombre}" role="img" aria-label="Estado de conservación: ${L.conservacion[c].nombre}">${c}</span>`;

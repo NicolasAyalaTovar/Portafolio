@@ -1303,3 +1303,12 @@ main:focus { outline: none; }
 .braille-desplegable > summary { cursor: pointer; font-weight: 700; font-size: .95rem; padding: 6px 0; }
 .braille-desplegable[open] > summary { margin-bottom: 4px; }
 .tabla-scroll { overflow-x: auto; }
+
+/* ---------- Botón de idioma (traducción automática al inglés) ---------- */
+.idioma-btn {
+  flex: none; width: 40px; height: 40px; display: grid; place-items: center; clip-path: var(--hex);
+  color: var(--polen); font-weight: 800; font-size: .8rem; letter-spacing: .04em; text-decoration: none;
+}
+.idioma-btn:hover { background: var(--abeja-2); color: var(--polen); }
+.idioma-btn:focus-visible { outline: 3px solid var(--polen); outline-offset: -3px; }
+@media (max-width: 640px) { .idioma-btn { width: 34px; height: 38px; font-size: .74rem; } }
