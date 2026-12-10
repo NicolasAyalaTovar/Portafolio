@@ -44,16 +44,17 @@
         const fuerza = 2 * sigma * (v.patas / 1000) * f;   // N
         const peso = v.masa * 1e-6 * G;                    // N
         const ba = peso / fuerza, flota = ba < 1;
-        const yCuerpo = flota ? 44 : 86, hundir = flota ? 6 : 0;
-        const patas = [-1, 1].map(s => [40, 80].map(dx =>
-          flota ? `<path d="M${150 + s * 14} ${yCuerpo + 2} Q${150 + s * dx * .6} ${yCuerpo - 14} ${150 + s * dx} 70 q${s * 8} ${hundir} ${s * 16} 0" />`
-                : `<path d="M${150 + s * 14} ${yCuerpo} L${150 + s * dx} ${yCuerpo + 14}" />`).join("")).join("");
+        // Foto del patinador (130 × 70 unidades): Sus patas tocan la superficie en x ≈ 101 y x ≈ 211
+        const hoyuelos = flota ? [101, 211, 150].map(x => `<path d="M${x - 9} 70 q9 5 18 0" class="hoyuelo"/>`).join("") : "";
+        const insecto = flota
+          ? `<image href="img/juegos/gerridae.png" x="85" y="2" width="130" height="70"/>`
+          : `<image href="img/juegos/gerridae.png" x="85" y="58" width="130" height="70" transform="rotate(10 150 93)"/>`;
         return {
           logrado: flota && v.masa >= 10,
           dibujo: `<svg viewBox="0 0 300 120" class="fluido-svg" role="img" aria-label="${flota ? "El patinador se sostiene sobre la superficie del agua" : "El patinador rompe la superficie y se hunde"}">
-              <rect x="0" y="70" width="300" height="50" class="agua"/>
-              <g class="patas">${patas}</g>
-              <ellipse cx="150" cy="${yCuerpo}" rx="24" ry="6" class="cuerpo"/><circle cx="174" cy="${yCuerpo - 1}" r="5" class="cuerpo"/>
+              <rect x="0" y="0" width="300" height="70" class="cielo"/>
+              ${insecto}
+              <rect x="0" y="70" width="300" height="50" class="agua"/>${hoyuelos}
             </svg>`,
           lectura: `Peso: <strong>${num(peso * 1000, 3)} mN</strong> · Fuerza máxima de la tensión superficial: <strong>${num(fuerza * 1000, 3)} mN</strong><br>
             Número de Baudoin (peso ÷ fuerza): <strong>${num(ba)}</strong> → ${flota ? "<strong class='fluido-ok'>Menor que 1: Se sostiene</strong>" : "<strong class='fluido-mal'>Mayor que 1: Se hunde</strong>"}`

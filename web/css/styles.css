@@ -1224,17 +1224,16 @@ main:focus { outline: none; }
 .apidae-intro > * { min-width: 0; }   /* la vista previa braille no debe ensanchar la página en celular */
 
 /* ---------- Clave: el diccionario se despliega desde su título ---------- */
-.diccionario-desplegable > summary h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
-.diccionario-desplegable[open] > .muted { margin: 12px 0 16px; }
+.referencias .diccionario-desplegable[open] > .muted { margin: 12px 0 16px; }
 
 /* ---------- Juego: las moscas de Mendel ---------- */
 .mendel-padres { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 8px 0; }
 .mendel-x { font-size: 2rem; font-weight: 800; color: var(--miel); }
 .mosca { margin: 0; text-align: center; width: 120px; }
-.mosca svg { width: 90px; height: 78px; display: block; margin: 0 auto; }
+.mosca img { width: 90px; height: 90px; object-fit: contain; display: block; margin: 0 auto 4px; background: #fdf6e3; border-radius: 12px; padding: 4px; }
 .mosca figcaption { font-size: .8rem; font-weight: 700; }
 .mendel-crias { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-.mendel-crias .mosca { width: 70px; } .mendel-crias .mosca svg { width: 60px; height: 52px; }
+.mendel-crias .mosca { width: 70px; } .mendel-crias .mosca img { width: 60px; height: 60px; padding: 2px; }
 .punnett { margin: 10px auto; border-collapse: separate; border-spacing: 6px; }
 .punnett th { font-family: var(--font-title); font-size: 1.2rem; color: var(--miel-osc); padding: 4px 10px; }
 :root[data-theme="dark"] .punnett th { color: var(--polen); }
@@ -1280,7 +1279,8 @@ main:focus { outline: none; }
 .fluido-svg { width: 100%; max-width: 520px; margin: 0 auto; height: auto; display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
 .fluido-svg .agua { fill: #56b4e9; opacity: .35; }
 .fluido-svg .cuerpo { fill: #8b6b47; }
-.fluido-svg .patas path { fill: none; stroke: #8b6b47; stroke-width: 2; }
+.fluido-svg .cielo { fill: #f3efe4; }
+.fluido-svg .hoyuelo { fill: none; stroke: #0072b2; stroke-width: 1.2; opacity: .7; }
 .fluido-svg .linea-elitros { stroke: #b9a98f; stroke-width: 1.5; }
 .fluido-svg .burbuja { fill: #fff; stroke: #0072b2; stroke-width: 1.2; opacity: .9; }
 .fluido-svg .flecha { fill: none; stroke: #d55e00; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }

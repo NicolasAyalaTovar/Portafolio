@@ -12,20 +12,11 @@
   const mezclar = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const ordenar = (a, b) => (a === a.toUpperCase() ? a + b : b + a);   // VV, Vv, vv (el dominante primero)
 
-  // Dibujo de una mosca: color del cuerpo y tipo de alas
+  // Ilustración de una mosca según el color del cuerpo y el tipo de alas
   function mosca(gris, normales, etiqueta) {
-    const cuerpo = gris ? "#b9a98f" : "#2b2622", franjas = gris ? "#7d6c55" : "#111";
-    const alas = normales
-      ? `<ellipse cx="-13" cy="-4" rx="15" ry="6" transform="rotate(-25 -13 -4)" fill="#dfe9f3" stroke="#8aa1b5" stroke-width="1" opacity=".9"/>
-         <ellipse cx="13" cy="-4" rx="15" ry="6" transform="rotate(25 13 -4)" fill="#dfe9f3" stroke="#8aa1b5" stroke-width="1" opacity=".9"/>`
-      : `<path d="M-4 -6 q-6 -3 -8 2 q4 2 8 0z M4 -6 q6 -3 8 2 q-4 2 -8 0z" fill="#dfe9f3" stroke="#8aa1b5" stroke-width="1"/>`;
-    return `<figure class="mosca"><svg viewBox="-30 -24 60 52" role="img" aria-label="${etiqueta}">
-      ${alas}
-      <ellipse cx="0" cy="6" rx="7" ry="12" fill="${cuerpo}"/>
-      <path d="M-6 6h12M-6 10h12M-5 14h10" stroke="${franjas}" stroke-width="1.6"/>
-      <circle cx="0" cy="-9" r="5.5" fill="${cuerpo}"/>
-      <circle cx="-4" cy="-11" r="2.6" fill="#c0261b"/><circle cx="4" cy="-11" r="2.6" fill="#c0261b"/>
-    </svg><figcaption>${etiqueta}</figcaption></figure>`;
+    const archivo = `img/juegos/mosca-${gris ? "gris" : "ebano"}-${normales ? "normal" : "vestigial"}.png`;
+    const alt = `Mosca de cuerpo ${gris ? "gris" : "ébano"} y alas ${normales ? "normales" : "vestigiales"}`;
+    return `<figure class="mosca"><img src="${archivo}" width="240" height="240" alt="${alt}" loading="lazy"><figcaption>${etiqueta}</figcaption></figure>`;
   }
   const fenoAlas = g => g.includes("V") ? "alas normales" : "alas vestigiales";
   const fenoCuerpo = g => g.includes("E") ? "cuerpo gris" : "cuerpo ébano";
