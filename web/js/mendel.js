@@ -18,8 +18,6 @@
     const alt = `Mosca de cuerpo ${gris ? "gris" : "ébano"} y alas ${normales ? "normales" : "vestigiales"}`;
     return `<figure class="mosca"><img src="${archivo}" width="240" height="240" alt="${alt}" loading="lazy"><figcaption>${etiqueta}</figcaption></figure>`;
   }
-  const fenoAlas = g => g.includes("V") ? "alas normales" : "alas vestigiales";
-  const fenoCuerpo = g => g.includes("E") ? "cuerpo gris" : "cuerpo ébano";
 
   function barras(datos) {   // datos: [[etiqueta, n]]
     const max = Math.max(...datos.map(d => d[1]), 1), total = datos.reduce((s, d) => s + d[1], 0);

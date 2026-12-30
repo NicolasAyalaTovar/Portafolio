@@ -11,7 +11,6 @@
   --cera-2: #fdecc0;        /* panal claro: superficies */
   --abeja: #1d1712;         /* negro de abeja: texto y bandas */
   --abeja-2: #3a2e22;       /* marrón tórax */
-  --ala: #e8f1f2;           /* ala translúcida */
   --hoja: #3f7d3a;          /* verde floral (éxito / naturaleza) */
   --alerta: #b3401b;
 
@@ -21,8 +20,6 @@
   --text: var(--abeja);
   --text-muted: #6b5a45;
   --border: #ecd9a8;
-  --accent: var(--miel);
-  --accent-ink: var(--abeja);
   --shadow: 0 6px 24px rgba(60, 40, 0, .10);
 
   --radius: 14px;
@@ -146,7 +143,7 @@ p { margin: 0 0 1em; }
 .btn:focus-visible { outline: none; filter: drop-shadow(0 0 0 var(--abeja)) drop-shadow(0 0 3px var(--miel-osc)); background: var(--polen); }
 .btn.oscuro { --b-bg: var(--abeja); --b-fg: var(--polen); }
 .btn.oscuro:hover { background: var(--abeja-2); }
-.btn.contorno { --b-bg: var(--abeja); --b-fg: var(--cera); position: relative; }
+
 .btn.chico { padding: 8px 22px; min-height: 38px; font-size: .9rem; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
 
@@ -176,21 +173,9 @@ p { margin: 0 0 1em; }
   padding: 4px 16px; clip-path: var(--hex-btn); margin-bottom: 14px;
 }
 
-/* Racimo de hexágonos decorativo */
-.racimo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 360px; margin-left: auto; }
-.racimo div {
-  aspect-ratio: 1 / 1.1547; clip-path: var(--hex-v);
-  background: var(--miel); display: grid; place-items: center; font-size: 2rem;
-}
-.racimo div:nth-child(3n+2) { transform: translateY(50%); }
-.racimo div:nth-child(2) { background: var(--polen); }
-.racimo div:nth-child(4) { background: var(--miel-osc); }
-.racimo div:nth-child(6) { background: var(--cera-2); }
-.racimo div:nth-child(5) { background: var(--abeja-2); }
-
 @media (max-width: 760px) {
   .heroe .wrap { grid-template-columns: 1fr; }
-  .racimo { max-width: 240px; margin: 0 auto 30px; }
+
 }
 
 /* ---------- Secciones ---------- */
@@ -219,12 +204,6 @@ section { padding: 64px 0; }
 :root[data-theme="dark"] .tarjeta .meta { color: var(--polen); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tarjeta .meta { color: var(--polen); } }
 
-/* Tarjetas de sección (home) */
-.secciones-home { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.seccion-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 10px; transition: transform .2s; }
-.seccion-link:hover { transform: translateY(-4px); }
-.seccion-link p { color: var(--text-muted); margin: 0; }
-
 /* ---------- Noticias ---------- */
 .noticia { display: flex; flex-direction: column; gap: 6px; }
 .noticia h3 { font-size: 1.15rem; }
@@ -232,24 +211,7 @@ section { padding: 64px 0; }
 .noticia .fuente { font-size: .88rem; font-weight: 700; }
 
 /* ---------- Fichas de especies ---------- */
-.filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-.filtro {
-  background: var(--surface); color: var(--text); border: 0; font-weight: 700; cursor: pointer;
-  padding: 9px 24px; clip-path: var(--hex-btn); font-family: var(--font-body); font-size: .92rem;
-  box-shadow: inset 0 0 0 2px var(--border);
-}
-.filtro[aria-pressed="true"] { background: var(--miel); color: var(--abeja); }
 
-.ficha { display: flex; flex-direction: column; gap: 8px; }
-.ficha .ficha-top { display: flex; gap: 14px; align-items: center; }
-.ficha .nombre-cientifico { font-style: italic; color: var(--text-muted); margin: 0; }
-.ficha .concepto {
-  margin-top: 6px; background: var(--surface-2); border-radius: 10px; padding: 12px 14px; font-size: .95rem;
-}
-.ficha .concepto strong { color: var(--miel-osc); }
-:root[data-theme="dark"] .ficha .concepto strong { color: var(--polen); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ficha .concepto strong { color: var(--polen); } }
-.chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { font-size: .75rem; font-weight: 800; padding: 3px 12px; background: var(--abeja); color: var(--polen); clip-path: var(--hex-btn); }
 
 /* ---------- Herramientas / calculadora ---------- */
@@ -307,13 +269,11 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 700px) { .perfil { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
 .roles { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
 @media (max-width: 700px) { .roles { justify-content: center; } }
-.proyecto img { border-radius: 10px; background: #fff; aspect-ratio: 16/9; object-fit: contain; margin-bottom: 12px; }
 
 /* ---------- Tienda ---------- */
 .producto { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .producto .hex-icon { width: 96px; height: 96px; font-size: 2.6rem; margin-bottom: 4px; }
 .producto p { color: var(--text-muted); flex: 1; }
-.aviso-tienda { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
 
 /* ---------- Pie ---------- */
 .site-footer { background: var(--abeja); color: #d9c9a6; padding: 40px 0 24px; margin-top: 0; font-size: .85rem; }
@@ -389,7 +349,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   width: 100%; height: 100%; object-fit: cover; clip-path: var(--hex-v);
   transition: transform .4s;
 }
-.ficha:hover .foto-especie img { transform: scale(1.06); }
 
 /* ---------- Migas de pan ---------- */
 .migas { margin-bottom: 12px; color: #d9c9a6; }
@@ -466,6 +425,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   margin: 44px auto 0; padding: 0 0 calc(var(--h) / 2) calc(var(--w) * .25 - var(--g));
 }
 @media (max-width: 560px) { .collage { --n: 4; } }
+@media (max-width: 350px) { .collage { --w: 76px; } }   /* celulares muy angostos: el panal no se sale */
 .collage .celda {
   width: var(--w); height: var(--h); flex: none;
   margin-left: calc(var(--w) * -.25 + var(--g));
@@ -529,8 +489,6 @@ figure.foto-hex { margin: 0; padding: 6px; }
 /* ---------- Para docentes ---------- */
 .docentes h2 { font-size: 1.4rem; margin-bottom: 6px; }
 .docentes h3 { font-size: 1.05rem; margin: 14px 0 6px; }
-.bibliografia { margin: 0; padding-left: 20px; }
-.bibliografia li { margin-bottom: 8px; }
 
 /* ---------- Buscador ---------- */
 .buscador { position: relative; text-align: left; z-index: 5; }
@@ -617,7 +575,6 @@ figure.foto-hex { margin: 0; padding: 6px; }
   .heroe-mini .wrap.perfil { grid-template-columns: 1fr auto; grid-template-areas: "nombre foto" "resto resto"; gap: 0 16px; text-align: left; justify-items: stretch; }
   .perfil .foto-hex { width: clamp(100px, 32vw, 150px); align-self: center; }
   .perfil h1 { font-size: clamp(1.7rem, 7vw, 2.2rem); }
-  .perfil .roles { justify-content: flex-start; }
   .perfil .roles .chip { font-size: .75rem; padding: 3px 12px; }
   .redes .btn { padding: 10px 22px; font-size: .9rem; }
 }
@@ -659,7 +616,6 @@ figure.foto-hex { margin: 0; padding: 6px; }
   background: var(--abeja); color: var(--polen); clip-path: var(--hex-btn);
 }
 .clave-ruta button:hover { background: var(--miel); color: var(--abeja); }
-.diccionario .griego { color: var(--text-muted); font-weight: 400; margin-left: 4px; }
 
 /* ---------- Juego: arma el ciclo de vida ---------- */
 .juego-ciclo { margin-top: 26px; }
@@ -827,19 +783,6 @@ figure.foto-hex { margin: 0; padding: 6px; }
 .planta-atrae { margin: 6px 0 0; }
 .planta-pie { text-align: center; margin-top: 10px; font-weight: 700; color: var(--text-muted); }
 
-/* ---------- Bloque desplegable (diccionario de la clave) ---------- */
-.desplegable { margin-top: 8px; }
-.desplegable > summary {
-  display: inline-flex; align-items: center; gap: 10px; cursor: pointer; list-style: none;
-  font-weight: 800; padding: 10px 26px; background: var(--miel); color: var(--abeja); clip-path: var(--hex-btn);
-}
-.desplegable > summary::-webkit-details-marker { display: none; }
-.desplegable > summary::after { content: "▾"; transition: transform .2s; }
-.desplegable[open] > summary::after { transform: rotate(180deg); }
-.desplegable > summary:hover { background: var(--polen); }
-.desplegable > summary:focus-visible { outline: 3px solid var(--abeja); outline-offset: 2px; }
-.desplegable[open] > .tabla-wrap { margin-top: 16px; }
-
 /* ---------- Íconos propios de los órdenes ---------- */
 .emoji-img { width: 1.5em; height: 1.5em; object-fit: contain; display: block; }
 .lamina-orden .emoji-img { width: 34px; height: 34px; }
@@ -958,7 +901,7 @@ figure.foto-hex { margin: 0; padding: 6px; }
 .texto-legal a { overflow-wrap: anywhere; }
 .texto-legal hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0 18px; }
 
-/* ---------- Descripción de sección a todo el ancho (herramientas, diccionario) ---------- */
+/* ---------- Descripción de sección a todo el ancho (herramientas) ---------- */
 .titulo-ancho p { max-width: none; flex: 1 1 100%; }
 
 /* ---------- Carrusel de proyectos del inicio: imagen de borde a borde y enlazada ---------- */
@@ -1032,9 +975,6 @@ figure.foto-hex { margin: 0; padding: 6px; }
 .filo-titulo { grid-template-columns: 1fr; max-width: 520px; }
 .filo-datos { margin: 14px 0 4px; }
 .filo-lienzo { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border); margin-top: 10px; }
-
-/* ---------- Referencias desplegables ---------- */
-.desplegable-ref[open] > .lista-referencias { margin-top: 18px; }
 
 /* ---------- Página: abejas de Colombia ---------- */
 .cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -1223,9 +1163,6 @@ main:focus { outline: none; }
 .familia-mas { display: inline-block; margin-top: 10px; font-weight: 800; }
 .apidae-intro > * { min-width: 0; }   /* la vista previa braille no debe ensanchar la página en celular */
 
-/* ---------- Clave: el diccionario se despliega desde su título ---------- */
-.referencias .diccionario-desplegable[open] > .muted { margin: 12px 0 16px; }
-
 /* ---------- Juego: las moscas de Mendel ---------- */
 .mendel-padres { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 8px 0; }
 .mendel-x { font-size: 2rem; font-weight: 800; color: var(--miel); }
@@ -1312,3 +1249,11 @@ main:focus { outline: none; }
 .idioma-btn:hover { background: var(--abeja-2); color: var(--polen); }
 .idioma-btn:focus-visible { outline: 3px solid var(--polen); outline-offset: -3px; }
 @media (max-width: 640px) { .idioma-btn { width: 34px; height: 38px; font-size: .74rem; } }
+/* El encabezado cabe en una sola fila en celulares */
+@media (max-width: 420px) {
+  .marca { gap: 8px; }
+  .marca strong { font-size: 1.05rem; }
+  .marca img { width: 36px; height: 36px; }
+  .menu-btn { padding: 10px 9px; }
+}
+@media (max-width: 340px) { .marca strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }   /* solo el logo; el nombre queda para lectores de pantalla */
