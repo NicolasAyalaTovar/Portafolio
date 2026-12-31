@@ -11,6 +11,7 @@ window.Buscador = (function () {
 
   const PAGINAS_BUSCABLES = [
     { titulo: "Entomofauna bogotana", detalle: "Álbum de insectos de Bogotá", url: "entomofauna.html", tipo: "Página", extra: "especies fichas laminas album" },
+    { titulo: "Para docentes", detalle: "Página · herramientas, juegos y proyectos para el aula", url: "docentes.html", tipo: "Página", extra: "docente profesor maestro clase aula colegio recursos ensenar herramientas juegos proyectos" },
     { titulo: "Calculadora de biomasa", detalle: "Herramienta · Rogers et al. (1976)", url: "herramientas.html#biomasa", tipo: "Herramienta", extra: "peso longitud abundancia" },
     { titulo: "Rarefacción y extrapolación", detalle: "Herramienta · curvas de números de Hill (iNEXT)", url: "herramientas.html#rarefaccion-extrapolacion", tipo: "Herramienta", extra: "rarefaccion extrapolacion inext chao1 cobertura esfuerzo de muestreo" },
     { titulo: "Constructor de redes tróficas", detalle: "Herramienta · dibuja y descarga redes tróficas", url: "herramientas.html#redes-troficas", tipo: "Herramienta", extra: "red trofica cadena alimenticia productores consumidores descomponedores diagrama png jpg" },

@@ -104,3 +104,12 @@ window.PROYECTOS = [
     etiqueta: "Proyecto 07 · Ecosistemas"
   }
 ];
+
+
+/* Insecto del mes (inicio): cambia solo el primer día de cada mes.
+   Son 24 nombres científicos de especies.js: el primero es enero de un año impar (2027, 2029…)
+   y el 13.º, enero de un año par. Al terminar los dos años, la lista vuelve a empezar. */
+window.INSECTOS_DEL_MES = [
+  "Rhionaeschna marchali", "Bombus atratus", "Bibionidae", "Cycloneda sanguinea", "Ancognatha scarabaeoides", "Vanessa carye", "Agesander ruficornis", "Chrysoperla sp.", "Hemiargus hanno bogotana", "Ascalapha odorata", "Deretrachys juvencus", "Apis mellifera",
+  "Catasticta semiramis", "Mesamphiagrion laterale", "Syrphus sp.", "Bogotacris sp.", "Clavipalpus ursinus", "Papilio polyxenes americus", "Heranice sp.", "Pompilidae", "Forficula auricularia", "Dione glycera", "Mimocalla giganteus", "Bombus rubicundus"
+];

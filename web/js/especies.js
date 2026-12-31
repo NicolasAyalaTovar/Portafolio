@@ -52,6 +52,16 @@ window.LEYENDA = {
 
 /* Símbolo de un orden: su ícono propio (img/emojis/Orden.png) si existe; si no, el emoji.
    Para añadir un ícono: guarda un PNG cuadrado con fondo transparente y escribe icono: "img/emojis/Orden.png". */
+/* Página de cada familia (la usan el álbum y el insecto del mes) */
+window.PAGINAS_FAMILIA = { Apidae: "apidae.html", Formicidae: "hormigas-de-bogota.html", Tenthredinidae: "avispas-sierra-de-bogota.html",
+  Vespidae: "avispas-papeleras-de-bogota.html", Pompilidae: "avispas-caza-aranas-de-bogota.html", Blattidae: "cucarachas-de-bogota.html",
+  Pieridae: "mariposas-blancas-y-amarillas-de-bogota.html", Papilionidae: "mariposa-cola-de-golondrina-de-bogota.html", Nymphalidae: "ninfalidos-de-bogota.html",
+  Lycaenidae: "mariposas-azulitas-de-bogota.html", Erebidae: "mariposa-bruja-de-bogota.html", Geometridae: "polillas-medidoras-de-bogota.html",
+  Scarabaeidae: "cucarrones-y-chizas-de-bogota.html", Curculionidae: "gorgojos-de-bogota.html", Chrysomelidae: "escarabajos-de-las-hojas-de-bogota.html", Coccinellidae: "mariquitas-de-bogota.html", Melyridae: "escarabajo-de-las-flores-de-bogota.html", Cerambycidae: "escarabajos-longicornios-de-bogota.html", Carabidae: "escarabajos-de-tierra-de-bogota.html", Staphylinidae: "estafilinidos-de-bogota.html", Histeridae: "escarabajos-payaso-de-bogota.html", Nitidulidae: "escarabajos-de-la-savia-de-bogota.html", Tenebrionidae: "escarabajos-oscuros-de-bogota.html",
+  Acrididae: "saltamontes-de-bogota.html", Tettigoniidae: "esperanzas-de-bogota.html", Thripidae: "trips-de-bogota.html", Chrysopidae: "crisopas-de-bogota.html", Aeshnidae: "libelulas-de-bogota.html", Coenagrionidae: "caballitos-del-diablo-de-bogota.html",
+  Aphididae: "pulgones-de-bogota.html", Cicadellidae: "chicharritas-de-bogota.html", Cercopidae: "salivazos-de-bogota.html", Membracidae: "membracidos-de-bogota.html", Coccidae: "escamas-de-bogota.html", Tingidae: "chinches-de-encaje-de-bogota.html", Miridae: "chinches-miridas-de-bogota.html", Coreidae: "chinches-patonas-de-bogota.html", Pulicidae: "pulgas-de-bogota.html", Pediculidae: "piojos-de-bogota.html",
+  Muscidae: "mosca-domestica-de-bogota.html", Psychodidae: "moscas-de-la-humedad-de-bogota.html", Culicidae: "zancudos-de-bogota.html", Syrphidae: "moscas-de-las-flores-de-bogota.html", Bibionidae: "moscas-de-marzo-de-bogota.html", Anisopodidae: "moscas-de-las-ventanas-de-bogota.html", Cecidomyiidae: "mosquitas-de-las-agallas-de-bogota.html", Dolichopodidae: "moscas-de-patas-largas-de-bogota.html", Chloropidae: "moscas-de-los-pastos-de-bogota.html", Drosophilidae: "moscas-de-la-fruta-de-bogota.html", Sepsidae: "moscas-hormiga-de-bogota.html", Calliphoridae: "moscardones-de-bogota.html", Forficulidae: "tijeretas-de-bogota.html", Lepismatidae: "pececillos-de-plata-de-bogota.html" };
+
 window.simboloOrden = function (o) {
   const d = window.LEYENDA.ordenes[o] || {};
   return d.icono ? `<img class="emoji-img" src="${encodeURI(d.icono)}" alt="" decoding="async">` : (d.emoji || "🐛");

@@ -58,7 +58,19 @@
       </div>
     </section>
 
-    <section class="seccion-alt" aria-labelledby="titulo-herramientas">
+    <section class="seccion-alt" id="insecto-del-mes" aria-labelledby="titulo-insecto" hidden></section>
+
+    <section class="banda-docentes panal-bg" aria-labelledby="titulo-docentes">
+      <div class="wrap">
+        <div>
+          <h2 id="titulo-docentes">Para docentes</h2>
+          <p>Herramientas, juegos y proyectos para enseñar biología con insectos.</p>
+        </div>
+        <a class="btn" href="docentes.html">Ver todos los recursos</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-herramientas">
       <div class="wrap">
         <div class="titulo-seccion">
           <div>
@@ -84,7 +96,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="titulo-aprender">
+    <section class="seccion-alt" aria-labelledby="titulo-aprender">
       <div class="wrap">
         <div class="titulo-seccion">
           <div>
@@ -108,7 +120,7 @@
       </div>
     </section>
 
-    <section class="seccion-alt" aria-labelledby="titulo-proyectos">
+    <section aria-labelledby="titulo-proyectos">
       <div class="wrap">
         <div class="titulo-seccion">
           <div>
@@ -147,6 +159,41 @@
         <a class="celda" href="entomofauna.html#${slug(e.cientifico)}" title="${e.nombre} (${e.cientifico})">
           <img src="${encodeURI(e.foto)}" alt="${e.nombre}, ${e.cientifico}" decoding="async">
         </a>`).join("");
+    })();
+
+    // ---------- Insecto del mes (la lista está en datos.js) ----------
+    (function () {
+      const hoy = new Date(), n = INSECTOS_DEL_MES.length;
+      const i = (((hoy.getFullYear() - 2027) * 12 + hoy.getMonth()) % n + n) % n;
+      const e = ESPECIES.find(x => x.cientifico === INSECTOS_DEL_MES[i]);
+      if (!e) return;
+      const L = LEYENDA, pagina = PAGINAS_FAMILIA[e.familia];
+      const slug = e.cientifico.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      const mes = hoy.toLocaleDateString("es-CO", { month: "long", year: "numeric" });
+      const dato = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
+      const nombres = (claves, tabla) => claves.map(k => `${tabla[k].emoji} ${tabla[k].nombre}`).join("<br>");
+      const sec = document.getElementById("insecto-del-mes");
+      sec.innerHTML = `
+        <div class="wrap insecto-mes">
+          <figure class="foto-especie"><img src="${encodeURI(e.foto)}" alt="Fotografía de ${e.nombre} (${e.cientifico})" loading="lazy" decoding="async"></figure>
+          <div>
+            <span class="etiqueta">${mes}</span>
+            <h2 id="titulo-insecto">El insecto del mes es: <span>${e.nombre}</span></h2>
+            <p class="insecto-taxo"><em>${e.cientifico}</em> · ${e.orden} · ${e.familia}</p>
+            <p>${e.descripcion}</p>
+            <dl class="insecto-datos">
+              ${dato("Dónde vive", nombres(e.habitats, L.habitats))}
+              ${dato("Qué come", nombres(e.dieta, L.dietas))}
+              ${dato("Cómo crece", `${L.desarrollo[e.desarrollo].nombre}: ${L.desarrollo[e.desarrollo].desc.replace(/^./, c => c.toUpperCase())}`)}
+              ${dato("Conservación", L.conservacion[e.conservacion].nombre)}
+            </dl>
+            <div class="insecto-enlaces">
+              ${pagina ? `<a class="btn" href="${pagina}">Conocer su familia</a>` : ""}
+              <a class="btn oscuro" href="entomofauna.html#${slug}">Ver su lámina</a>
+            </div>
+          </div>
+        </div>`;
+      sec.hidden = false;
     })();
 
     // ---------- Carruseles (noticias y proyectos) ----------

@@ -125,7 +125,32 @@ p { margin: 0 0 1em; }
   border: 2px solid var(--miel); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow);
 }
 .nav.abierto { display: flex; }
-.nav a { clip-path: none; border-radius: 8px; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.nav li { position: relative; }
+.nav a { display: block; clip-path: none; border-radius: 8px; }
+.nav a.en-ruta { color: var(--miel); }
+.nav-fila { display: flex; gap: 2px; }
+.nav-fila a { flex: 1; min-width: 0; }
+.sub-btn { flex: none; width: 44px; border: 0; border-radius: 8px; background: transparent; color: var(--polen); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.sub-btn:hover, .con-sub.abierto > .nav-fila > a:not([aria-current]) { background: var(--abeja-2); }
+.sub-btn span { display: inline-block; transition: transform .2s; }
+.nav .submenu { display: none; }
+.nav .con-sub.abierto > .submenu { display: flex; }
+.nav a:focus-visible, .sub-btn:focus-visible { outline: 3px solid var(--polen); outline-offset: -3px; }
+/* Celulares y pantallas táctiles: el submenú se abre debajo y el menú se puede desplazar */
+.nav { max-height: calc(100vh - 100%); overflow-y: auto; }
+.nav .submenu { margin: 2px 0 4px 16px; padding-left: 6px; border-left: 2px solid var(--miel); }
+.con-sub.abierto > .nav-fila .sub-btn span { transform: rotate(90deg); }
+/* Computador: el submenú sale a la izquierda al pasar el cursor */
+@media (min-width: 900px) and (hover: hover) {
+  .nav { max-height: none; overflow: visible; }
+  .nav .submenu {
+    position: absolute; top: -8px; right: calc(100% + 12px); width: 250px; margin: 0; padding: 8px;
+    background: var(--abeja); border: 2px solid var(--miel); border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .nav .submenu .submenu { right: calc(100% + 8px); }
+  .sub-btn span, .con-sub.abierto > .nav-fila .sub-btn span { transform: rotate(180deg); }
+}
 
 /* ---------- Botones hexagonales ---------- */
 .btn {
@@ -467,6 +492,34 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .formula-chica { font-size: 1.1rem; padding: 10px 18px; margin: 4px 0; align-self: stretch; }
 .precio { font-family: var(--font-title); font-size: 1.3rem; font-weight: 800; margin: 0; }
 
+/* ---------- Inicio: insecto del mes y banda para docentes ---------- */
+.insecto-mes { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 28px 48px; align-items: center; }
+.insecto-mes .foto-especie { width: 100%; margin: 0; }
+.insecto-mes h2 { margin-bottom: 6px; }
+.insecto-mes h2 span { display: block; color: var(--miel-osc); }
+:root[data-theme="dark"] .insecto-mes h2 span { color: var(--polen); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .insecto-mes h2 span { color: var(--polen); } }
+.insecto-taxo { color: var(--text-muted); }
+.insecto-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 20px; margin: 0 0 22px; padding-top: 14px; border-top: 1px solid var(--border); }
+.insecto-datos dt { font-weight: 800; }
+.insecto-datos dd { margin: 0; font-size: .95rem; }
+.insecto-enlaces { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 760px) {
+  .insecto-mes { grid-template-columns: 1fr; }
+  .insecto-mes .foto-especie { width: min(100%, 240px); margin: 0 auto; }
+}
+.banda-docentes { padding: 36px 0; }
+.banda-docentes .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
+.banda-docentes h2 { margin-bottom: 4px; }
+.banda-docentes p { margin: 0; color: #f3e4c2; }
+
+/* ---------- Página Para docentes ---------- */
+.recursos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.recursos.con-fotos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.recurso { text-decoration: none; color: var(--text) !important; }
+.recursos-nivel { margin: 28px 0 12px; }
+.titulo-seccion + .recursos-nivel { margin-top: 0; }
+
 /* ---------- Portafolio: foto y publicaciones ---------- */
 figure.foto-hex { margin: 0; padding: 6px; }
 .foto-hex img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; clip-path: var(--hex-v); }
@@ -570,13 +623,15 @@ figure.foto-hex { margin: 0; padding: 6px; }
 .perfil-resto { grid-area: resto; align-self: start; }
 .perfil .roles { justify-content: flex-start; }
 .perfil .roles .chip { font-size: .9rem; padding: 5px 18px; }
-.redes { flex-wrap: wrap; }
+.redes { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; }
+.perfil .redes a { color: #d9c9a6; text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; }
+.perfil .redes a:hover, .perfil .redes a:focus-visible { color: var(--polen); border-bottom-color: currentColor; }
+.perfil .perfil-resto .lead { font-size: 1.08rem; max-width: 68ch; }
 @media (max-width: 700px) {
   .heroe-mini .wrap.perfil { grid-template-columns: 1fr auto; grid-template-areas: "nombre foto" "resto resto"; gap: 0 16px; text-align: left; justify-items: stretch; }
   .perfil .foto-hex { width: clamp(100px, 32vw, 150px); align-self: center; }
   .perfil h1 { font-size: clamp(1.7rem, 7vw, 2.2rem); }
   .perfil .roles .chip { font-size: .75rem; padding: 3px 12px; }
-  .redes .btn { padding: 10px 22px; font-size: .9rem; }
 }
 
 /* ---------- Referencias (mismo estilo en todas las páginas) ---------- */
@@ -740,6 +795,7 @@ figure.foto-hex { margin: 0; padding: 6px; }
 }
 .selector-pista::-webkit-scrollbar { display: none; }
 .selector-flecha { flex: none; }
+.selector-panel, .panel-nivel, #herramientas, #juegos, #proyectos { scroll-margin-top: 80px; }   /* que el encabezado fijo no tape el título */
 .selector-item {
   flex: 0 0 min(270px, 80%); scroll-snap-align: start; display: flex; gap: 12px; align-items: center;
   text-align: left; font: inherit; color: var(--text); cursor: pointer;

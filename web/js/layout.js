@@ -1,14 +1,40 @@
 /* Encabezado y pie compartidos por todas las páginas.
-   Para añadir o renombrar una sección, edita solo el arreglo PAGINAS. */
+   Para añadir o renombrar una sección, edita solo el arreglo PAGINAS.
+   "sub" son las páginas que se despliegan al pasar el cursor (o con el botón ▸). */
 (function () {
   const PAGINAS = [
     { href: "/", texto: "Inicio" },   // la raíz del sitio, no index.html (evita una URL duplicada en Google)
     { href: "entomofauna.html", texto: "Entomofauna bogotana" },
-    { href: "abejas.html", texto: "Abejas de Colombia" },
-    { href: "herramientas.html", texto: "Herramientas" },
+    { href: "abejas.html", texto: "Abejas de Colombia", sub: [
+      { href: "apidae.html", texto: "Apidae" },
+      { href: "halictidae.html", texto: "Halictidae" },
+      { href: "megachilidae.html", texto: "Megachilidae" },
+      { href: "colletidae.html", texto: "Colletidae" },
+      { href: "andrenidae.html", texto: "Andrenidae" }
+    ] },
     { href: "clave.html", texto: "Clave dicotómica" },
-    { href: "juegos.html", texto: "Juegos" },
-    { href: "proyectos.html", texto: "Proyectos" },
+    { href: "docentes.html", texto: "Para docentes", sub: [
+        { href: "herramientas.html", texto: "Herramientas", sub: [
+          { href: "herramientas.html#biomasa", texto: "Calculadora de biomasa" },
+          { href: "herramientas.html#diversidad", texto: "Índices de diversidad" },
+          { href: "herramientas.html#agua", texto: "Calidad del agua" },
+          { href: "herramientas.html#redes-troficas", texto: "Redes tróficas" },
+          { href: "herramientas.html#filogenia", texto: "Árboles filogenéticos" }
+        ] },
+        { href: "juegos.html", texto: "Juegos", sub: [
+          { href: "juegos.html#primaria", texto: "Primaria" },
+          { href: "juegos.html#bachillerato", texto: "Bachillerato" }
+        ] },
+        { href: "proyectos.html", texto: "Proyectos", sub: [
+          { href: "proyectos.html#hotel-insectos", texto: "Hotel para abejas e insectos" },
+          { href: "proyectos.html#jardin-abejas", texto: "Un jardín para abejas" },
+          { href: "proyectos.html#jardin-vertical", texto: "Jardín vertical reciclado" },
+          { href: "proyectos.html#compostera", texto: "Una compostera" },
+          { href: "proyectos.html#lombricultivo", texto: "Lombricultivo" },
+          { href: "proyectos.html#prensa-botanica", texto: "Prensa botánica y herbario" },
+          { href: "proyectos.html#terrario", texto: "Terrario eterno" }
+        ] }
+    ] },
     { href: "portafolio.html", texto: "Portafolio" },
     { href: "tienda.html", texto: "Tienda", oculta: true }   // oculta por ahora: quita "oculta" para mostrarla
   ];
@@ -33,9 +59,18 @@
 
   const logo = `<img src="img/logo-encabezado.png" alt="" width="44" height="44">`;
 
-  const enlaces = VISIBLES.map(p =>
-    `<a href="${p.href}"${p.href === actual || (p.href === "/" && actual === "index.html") ? ' aria-current="page"' : ""}>${p.texto}</a>`
-  ).join("");
+  const esActual = p => p.href === actual || (p.href === "/" && actual === "index.html");
+  const contieneActual = p => (p.sub || []).some(h => esActual(h) || contieneActual(h));
+  let nSub = 0;
+  const lista = (paginas, atributos = "") => `<ul${atributos}>${paginas.map(p => {
+    const a = `<a href="${p.href}"${esActual(p) ? ' aria-current="page"' : ""}${contieneActual(p) ? ' class="en-ruta"' : ""}>${p.texto}</a>`;
+    if (!p.sub) return `<li>${a}</li>`;
+    const id = "submenu-" + ++nSub;
+    return `<li class="con-sub"><div class="nav-fila">${a}<button type="button" class="sub-btn" aria-expanded="false" aria-controls="${id}" aria-label="Mostrar páginas de ${p.texto}"><span aria-hidden="true">▸</span></button></div>${lista(p.sub, ` id="${id}" class="submenu"`)}</li>`;
+  }).join("")}</ul>`;
+  const enlaces = lista(VISIBLES);
+  // En el pie van las páginas; las secciones internas (con #) y las familias quedan solo en el menú
+  const DEL_PIE = VISIBLES.flatMap(p => [p, ...(p.sub || []).filter(h => h.sub)]);
 
   // Botón de idioma: Abre la página traducida al inglés con Google Translate (o vuelve al español)
   function idioma() {
@@ -84,7 +119,7 @@
         <strong style="font-family:var(--font-title);font-size:1.3rem;color:#fff7e3">La Colmena</strong>
         <p>Un recurso didáctico para aprender biología a través de los insectos, hecho en Bogotá por Nicolás Ayala Tovar: Docente, entomólogo y analista de datos.</p>
       </div>
-      <div><strong style="color:#fff7e3">Secciones</strong><ul>${VISIBLES.map(p => `<li><a href="${p.href}">${p.texto}</a></li>`).join("")}</ul></div>
+      <div><strong style="color:#fff7e3">Secciones</strong><ul>${DEL_PIE.map(p => `<li><a href="${p.href}">${p.texto}</a></li>`).join("")}</ul></div>
       <div><strong style="color:#fff7e3">En la red</strong><ul>
         <li><a href="https://github.com/NicolasAyalaTovar" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/nicolas-ayala-tovar-%F0%9F%90%9D-5289b5133/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -129,18 +164,56 @@
     } catch (e) {}
   };
 
-  // Menú desplegable
+  // Menú desplegable. En pantallas anchas los submenús salen a la izquierda al pasar el cursor;
+  // en celulares se despliegan debajo con el botón ▸.
   const btn = header.querySelector(".menu-btn");
   const nav = header.querySelector(".nav");
-  btn.addEventListener("click", () => {
-    const abierto = nav.classList.toggle("abierto");
-    btn.setAttribute("aria-expanded", abierto);
-  });
-  document.addEventListener("click", ev => {
-    if (nav.classList.contains("abierto") && !nav.contains(ev.target) && ev.target !== btn) {
-      nav.classList.remove("abierto"); btn.setAttribute("aria-expanded", false);
+  const lateral = matchMedia("(min-width: 900px) and (hover: hover)");
+  function submenu(li, abrir) {
+    li.classList.toggle("abierto", abrir);
+    li.querySelector(".sub-btn").setAttribute("aria-expanded", abrir);
+    const ul = li.querySelector(".submenu");
+    ul.style.top = "";
+    if (!abrir) li.querySelectorAll(".con-sub.abierto").forEach(h => submenu(h, false));
+    else {
+      [...li.parentElement.children].forEach(h => { if (h !== li && h.classList.contains("abierto")) submenu(h, false); });
+      if (lateral.matches) {   // si no cabe hacia abajo, sube lo necesario
+        const sobra = ul.getBoundingClientRect().bottom - innerHeight + 10;
+        if (sobra > 0) ul.style.top = ul.offsetTop - sobra + "px";
+      }
     }
+  }
+  function menu(abrir) {
+    nav.classList.toggle("abierto", abrir);
+    btn.setAttribute("aria-expanded", abrir);
+    if (!abrir) nav.querySelectorAll(".con-sub.abierto").forEach(li => submenu(li, false));
+  }
+  btn.addEventListener("click", () => menu(!nav.classList.contains("abierto")));
+  nav.querySelectorAll(".con-sub").forEach(li => {
+    let t;
+    li.addEventListener("mouseenter", () => { clearTimeout(t); if (lateral.matches) submenu(li, true); });
+    li.addEventListener("mouseleave", () => { if (lateral.matches) t = setTimeout(() => submenu(li, false), 250); });
+    li.querySelector(".sub-btn").addEventListener("click", ev => {
+      // Con el mouse, el cursor ya lo abrió: el clic no debe cerrarlo
+      submenu(li, (lateral.matches && ev.detail > 0) || !li.classList.contains("abierto"));
+    });
   });
+  nav.addEventListener("click", ev => { if (ev.target.closest("a")) menu(false); });
+  document.addEventListener("click", ev => {
+    if (nav.classList.contains("abierto") && !nav.contains(ev.target) && ev.target !== btn) menu(false);
+  });
+  header.addEventListener("keydown", ev => {
+    if (ev.key !== "Escape" || !nav.classList.contains("abierto")) return;
+    const li = ev.target.closest(".con-sub.abierto");
+    if (li) { submenu(li, false); li.querySelector(".sub-btn").focus(); }
+    else { menu(false); btn.focus(); }
+  });
+
+  // Si el enlace lleva a una sección que estaba oculta (un juego, una herramienta…), espera a que se muestre
+  addEventListener("hashchange", () => setTimeout(() => {
+    const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (destino) destino.scrollIntoView();
+  }, 60));
 
   // Tema claro / oscuro (se recuerda en este navegador)
   const raiz = document.documentElement;

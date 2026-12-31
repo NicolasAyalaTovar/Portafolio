@@ -7,9 +7,10 @@ Sitio web didáctico de Nicolás Ayala Tovar. HTML, CSS y JavaScript puros: sin 
 ## Páginas
 | Archivo | Contenido |
 |---|---|
-| `index.html` | Inicio + noticias de entomología en Colombia |
+| `index.html` | Inicio: noticias, insecto del mes (lista `INSECTOS_DEL_MES` en `js/datos.js`) y recursos para docentes |
 | `entomofauna.html` | Fichas de insectos de Bogotá con fotografía (fotos en `img/`, ruta en `js/datos.js`) |
 | `apidae.html` y sus tribus | `abejas-de-las-orquideas.html`, `abejas-recolectoras-de-aceite.html`, `abejas-sin-aguijon.html`, `abejorros.html`, `abeja-melifera.html` y `abejas-carpinteras.html` (fotos en `img/tribus/`) |
+| `docentes.html` | Página para docentes: reúne herramientas, juegos y proyectos |
 | `herramientas.html` | Calculadora de biomasa (versión web de `R/Biomass calculator`) y números de Hill (q0, q1, q2) |
 | `clave.html` | Clave dicotómica interactiva de órdenes (`js/clave.js`: `PASOS` y `ORDENES`) |
 | `proyectos.html` | Proyectos (hotel para abejas e insectos, con tres fotos `img/Hotel para insectos*.jpg`) |
