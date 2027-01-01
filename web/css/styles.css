@@ -247,7 +247,7 @@ section { padding: 64px 0; }
   background: var(--abeja); color: var(--polen); border-radius: var(--radius); margin: 12px 0 18px;
 }
 label { font-weight: 700; display: block; margin-bottom: 4px; }
-input[type="number"], input[type="text"], textarea, select {
+input[type="number"], input[type="text"], .glosario-buscar input, textarea, select {
   width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px;
   border: 2px solid var(--border); background: var(--surface); color: var(--text);
 }
@@ -1313,3 +1313,92 @@ main:focus { outline: none; }
   .menu-btn { padding: 10px 9px; }
 }
 @media (max-width: 340px) { .marca strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }   /* solo el logo; el nombre queda para lectores de pantalla */
+
+/* ---------- Biomasa: ecuaciones, avisos y comparación ---------- */
+@media (min-width: 861px) { .calc-biomasa { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); } }
+.tabla-biomasa td, .tabla-biomasa th { padding-left: 7px; padding-right: 7px; }
+.tabla-biomasa td select { min-width: 128px; padding-left: 10px; }
+.tabla-biomasa td input[data-k="especie"] { min-width: 150px; }
+.tabla-biomasa td input[type="number"] { width: 76px; padding-left: 10px; padding-right: 6px; }
+.tabla-biomasa .barra, .calc-biomasa tr .num .barra { margin: 5px 0 0 auto; height: 8px; }
+.ic { display: block; font-weight: 400; color: var(--text-muted); white-space: nowrap; }
+.avisos { margin-top: 14px; }
+.avisos p { margin: 0 0 6px; }
+.avisos ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+tr.actual td { background: var(--surface-2); font-weight: 700; }
+.lista-limites { padding-left: 20px; margin: 0 0 14px; font-size: .97rem; columns: 2 380px; column-gap: 44px; }
+.lista-limites li { break-inside: avoid; margin-bottom: 8px; }
+
+/* ---------- Diversidad: réplicas, partición y rango-abundancia ---------- */
+.opcion-replicas { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; margin: 10px 0; cursor: pointer; }
+.opcion-replicas[hidden] { display: none; }
+.opcion-replicas input { width: 20px; height: 20px; flex: none; accent-color: var(--miel); }
+.tabla-particion tbody th { position: static; background: none; color: inherit; text-align: left; vertical-align: top; }
+.tabla-particion tbody th small { display: block; font-weight: 400; color: var(--text-muted); }
+.tabla-particion .inicio-grupo > * { border-top: 2px solid var(--border); }
+.raref-rotulo { margin: 12px 0 -6px; font-weight: 800; }
+.rango-controles { display: flex; flex-wrap: wrap; gap: 4px 26px; align-items: flex-start; }
+.rango-controles select { margin-top: 14px; }
+
+/* ---------- Exportación reproducible ---------- */
+.repro-cita { background: var(--surface-2); border-radius: var(--radius); padding: 14px 16px; overflow-wrap: anywhere; }
+.repro-codigo { background: #1d1712; color: #fbefd4; border-radius: var(--radius); padding: 14px 16px; margin: 0 0 10px; max-height: 340px; overflow: auto; font: .84rem/1.55 ui-monospace, Consolas, monospace; white-space: pre; }
+.repro-codigo:focus-visible { outline: 3px solid var(--miel); outline-offset: 2px; }
+
+/* ---------- Registros en GBIF ---------- */
+.lamina-gbif { margin: 6px 0 0; text-align: center; }
+.gbif-familia { margin: 18px 0 0; }
+.gbif-ficha { margin: 6px 0 0; }
+
+/* ---------- Clave: glosario y raíces ---------- */
+.tabla-texto td { white-space: normal; min-width: 90px; }
+.tabla-texto td:nth-child(3) { min-width: 200px; }
+.diccionario .griego { color: var(--text-muted); font-weight: 400; margin-left: 4px; }
+.palabras { scroll-margin-top: 90px; }
+.glosario-buscar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 6px 0 18px; }
+.glosario-buscar input { max-width: 420px; }
+.glosario-buscar p { margin: 0; }
+.glosario { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.glosario[hidden] { display: none; }
+@media (max-width: 899px) { .glosario { grid-template-columns: minmax(0, 1fr); } }
+.glosario-esquema { margin: 0; }
+.glosario-esquema svg { width: 100%; height: auto; display: block; }
+.glosario-esquema .cuerpo { fill: var(--miel); stroke: var(--abeja); stroke-width: 2; }
+.glosario-esquema .cuerpo.fuerte { fill: var(--miel-osc); }
+.glosario-esquema .lineas { stroke: var(--abeja); stroke-width: 2; fill: none; }
+.glosario-esquema .ojo { fill: var(--abeja); }
+.glosario-esquema .ala path { fill: var(--surface-2); stroke: var(--text-muted); stroke-width: 2; }
+.glosario-esquema .venas { fill: none; stroke: var(--text-muted); stroke-width: 1.2; }
+.glosario-esquema .antena, .glosario-esquema .patas { fill: none; stroke: var(--text-muted); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.glosario-esquema .antena, .glosario-esquema .fina { stroke-width: 4; }
+.parte { cursor: pointer; }
+.parte path { stroke: var(--text); stroke-width: 1; fill: none; }
+.parte circle { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.parte text { font: 700 15px var(--font-body); fill: var(--text); text-decoration: underline; text-decoration-color: var(--miel); text-underline-offset: 3px; }
+.parte:hover circle, .parte:focus-visible circle { fill: var(--miel); }
+.parte:focus-visible { outline: 3px solid var(--miel); outline-offset: 2px; }
+.glosario-filtros { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.glosario-filtros button, .palabra { font: 700 .88rem var(--font-body); color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.glosario-filtros button:hover, .palabra:hover { border-color: var(--miel); }
+.glosario-filtros button[aria-pressed="true"], .palabra[aria-pressed="true"] { background: var(--miel); border-color: var(--miel); color: var(--abeja); }
+.glosario-lista { margin: 0; max-height: 430px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+.glosario-lista > div { padding: 11px 16px; border-bottom: 1px solid var(--border); }
+.glosario-lista > div:last-child { border-bottom: 0; }
+.glosario-lista > div.resaltado { background: var(--surface-2); box-shadow: inset 5px 0 0 var(--miel); }
+.glosario-lista dt { font-weight: 800; }
+.glosario-lista dt span { font-weight: 400; color: var(--text-muted); margin-left: 6px; }
+.glosario-lista dd { margin: 2px 0 0; display: flex; gap: 14px; align-items: center; }
+.dibujo-antena { width: 104px; height: 35px; flex: none; fill: var(--miel); stroke: var(--text); stroke-width: 1; overflow: visible; }
+.dibujo-antena .t { fill: none; stroke: var(--text); stroke-width: 1.3; stroke-linecap: round; }
+.dibujo-antena .g { stroke-width: 2.4; }
+.dibujo-antena .gg { stroke: var(--miel-osc); stroke-width: 6; }
+.termino { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-decoration-color: var(--miel-osc); text-decoration-thickness: 2px; text-underline-offset: 3px; text-align: left; }
+.termino:hover { color: var(--miel-osc); }
+.termino:focus-visible, .palabra:focus-visible, .glosario-filtros button:focus-visible { outline: 3px solid var(--miel); outline-offset: 2px; }
+.clave-palabras { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.glosa { margin: 12px 0 14px; padding: 12px 16px; border: 2px solid var(--miel); border-radius: var(--radius); }
+.glosa[hidden] { display: none; }
+.glosa p { margin: 0 0 4px; }
+#glosario, #titulo-diccionario { scroll-margin-top: 330px; }
+@media (max-width: 600px) { .parte text { font-size: 20px; } .parte circle { r: 6px; } }
+#particion, #rarefaccion-extrapolacion, #rango-abundancia { scroll-margin-top: 90px; }

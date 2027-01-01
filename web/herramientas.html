@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Herramientas para datos entomológicos: Biomasa, diversidad y más · La Colmena</title>
-  <meta name="description" content="Calcula en línea biomasa de insectos, números de Hill con rarefacción, calidad del agua con bioindicadores, redes tróficas y árboles filogenéticos.">
+  <meta name="description" content="Calcula en línea biomasa de insectos, números de Hill, rarefacción y rango-abundancia, con código en R y Python. También calidad del agua, redes tróficas y árboles filogenéticos.">
   <link rel="canonical" href="https://lacolmena.site/herramientas.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="La Colmena">
   <meta property="og:locale" content="es_CO">
   <meta property="og:title" content="Herramientas para datos entomológicos · La Colmena">
-  <meta property="og:description" content="Biomasa, números de Hill con rarefacción, calidad del agua, redes tróficas y árboles filogenéticos, en línea y sin instalar nada.">
+  <meta property="og:description" content="Biomasa, números de Hill, rarefacción y rango-abundancia con código en R y Python, calidad del agua, redes tróficas y árboles filogenéticos, en línea y sin instalar nada.">
   <meta property="og:url" content="https://lacolmena.site/herramientas.html">
   <meta property="og:image" content="https://lacolmena.site/img/compartir/herramientas.jpg">
   <meta property="og:image:width" content="1200">
@@ -50,22 +50,29 @@
       <div class="wrap"><div class="selector-barra"></div></div>
     </section>
 
-    <section id="biomasa" class="selector-panel" data-sel-titulo="Calculadora de biomasa" data-sel-resumen="Estima la biomasa a partir de la abundancia y la longitud corporal.">
+    <section id="biomasa" class="selector-panel" data-sel-titulo="Calculadora de biomasa" data-sel-resumen="Estima la biomasa por longitud, compara ecuaciones y descarga el código.">
       <div class="wrap">
         <div class="titulo-seccion">
           <div>
             <span class="etiqueta">Herramienta 01</span>
             <h2>Calculadora de biomasa</h2>
           </div>
-          <a class="btn oscuro chico" href="https://github.com/NicolasAyalaTovar/R-BiomassCalculator" target="_blank" rel="noopener">Versión en R (GitHub)</a>
+          <a class="btn oscuro chico" href="https://github.com/NicolasAyalaTovar/Portafolio/tree/main/web/reproducible" target="_blank" rel="noopener">Plantillas en R y Python</a>
         </div>
 
-        <div class="calc">
+        <div class="calc calc-biomasa">
           <div class="calc-col">
           <div class="tarjeta">
             <h3>¿Cómo funciona?</h3>
-            <p>Estima la biomasa de los insectos a partir de su abundancia y su longitud corporal, usando la relación longitud–peso de Rogers et al. (1976), aplicada luego por Stork y Blackburn (1993).</p>
-            <div class="formula">b = n × (0.0305 × l<sup>2.62</sup>)</div>
+            <p>Estima la biomasa a partir de la abundancia y la longitud corporal. La relación general de Rogers et al. (1976) es la más usada, y la aplicaron luego Stork y Blackburn (1993). También puedes elegir ecuaciones por orden.</p>
+            <label for="ecuacion">Ecuación</label>
+            <select id="ecuacion"></select>
+            <div class="campos" id="propia" hidden style="margin-top:12px">
+              <div><label for="coef-a">Coeficiente a</label><input id="coef-a" type="number" min="0" step="any" value="0.0305"></div>
+              <div><label for="coef-b">Exponente b</label><input id="coef-b" type="number" step="any" value="2.62"></div>
+            </div>
+            <div class="formula" id="formula-biomasa">b = n × (0.0305 × l<sup>2.62</sup>)</div>
+            <p class="small muted" id="formula-nota" style="text-align:center;margin-top:-8px"></p>
             <p class="small"><strong>n</strong>: Abundancia (número de individuos)<br>
               <strong>l</strong>: Longitud corporal (mm)<br>
               <strong>b</strong>: Biomasa estimada (mg de peso seco)</p>
@@ -74,25 +81,37 @@
             <div class="campos">
               <div><label for="n1">Abundancia (n)</label><input id="n1" type="number" min="0" step="1" value="5"></div>
               <div><label for="l1">Longitud (mm)</label><input id="l1" type="number" min="0" step="0.1" value="6.5"></div>
+              <div style="grid-column:1/-1"><label for="o1">Orden (para las ecuaciones por orden)</label><select id="o1"></select></div>
             </div>
             <div class="resultado" aria-live="polite">
               <div class="hex-icon">⚖️</div>
-              <div><div class="small muted">Biomasa estimada</div><div class="valor" id="r1">—</div></div>
+              <div><div class="small muted">Biomasa estimada</div><div class="valor" id="r1">—</div><div class="small muted" id="r1-ic"></div></div>
             </div>
           </div>
           <div class="tarjeta" id="guia-biomasa"></div>
+          <div class="tarjeta">
+            <h3>¿Cuánto cambia con otra ecuación?</h3>
+            <p class="small muted">El total de tu tabla, calculado con cada fuente. Si las diferencias son grandes, informa qué ecuación usaste y el rango completo.</p>
+            <div class="tabla-wrap"><table>
+              <thead><tr><th>Ecuación</th><th class="num">Total (mg)</th><th class="num"><abbr title="Veces frente a la ecuación elegida">Razón</abbr></th></tr></thead>
+              <tbody id="comparar-ecuaciones"></tbody>
+            </table></div>
+            <p class="small" id="comparar-nota" style="margin-top:10px"></p>
+          </div>
           </div>
 
           <div class="tarjeta">
             <h3>Varias especies</h3>
             <p class="small muted">Edita la tabla directamente, o carga tus propios datos más abajo pegándolos o subiendo un archivo .csv.</p>
             <div class="tabla-wrap">
-              <table>
-                <thead><tr><th>Especie</th><th class="num">n</th><th class="num">l (mm)</th><th class="num">Biomasa (mg)</th><th>Proporción</th><th><span class="sr-only">Quitar</span></th></tr></thead>
+              <table class="tabla-biomasa">
+                <thead><tr><th>Especie</th><th class="num">n</th><th class="num">l (mm)</th><th>Orden</th><th class="num">Biomasa (mg)</th><th><span class="sr-only">Quitar</span></th></tr></thead>
                 <tbody id="filas"></tbody>
-                <tfoot><tr><th>Total</th><th class="num" id="totN"></th><th></th><th class="num" id="totB"></th><th colspan="2"></th></tr></tfoot>
+                <tfoot><tr><th>Total</th><th class="num" id="totN"></th><th></th><th></th><th class="num" id="totB"></th><th></th></tr></tfoot>
               </table>
             </div>
+            <p class="small muted" id="nota-ic" hidden>Debajo de cada valor está su intervalo de predicción del 95 %. El del total suma los límites de cada especie, así que es conservador.</p>
+            <div class="nota small avisos" id="avisos-biomasa" role="status" hidden></div>
             <div class="acciones-tabla">
               <button class="btn chico" id="agregar">+ Agregar especie</button>
               <button class="btn chico oscuro" id="descargar">Descargar resultados</button>
@@ -103,10 +122,41 @@
           </div>
         </div>
 
+        <div class="tarjeta" style="margin-top:24px">
+            <h3>Supuestos y límites</h3>
+            <ul class="lista-limites">
+              <li><strong>La forma del cuerpo importa.</strong> La ecuación general promedia insectos muy distintos. Puede fallar con los de cuerpo muy duro, muy blando o muy alargado, y por eso también sesga las comparaciones entre gremios tróficos.</li>
+              <li><strong>Vienen de otros lugares.</strong> Ninguna de estas ecuaciones se hizo con insectos de Colombia. Si tienes ejemplares secos y pesados, ajusta la tuya y elige «Mi propia ecuación».</li>
+              <li><strong>Casi todas son para adultos.</strong> Las únicas para larvas son las de Lepidoptera. Una larva y un adulto de la misma longitud no pesan lo mismo.</li>
+              <li><strong>Dan peso seco, en miligramos.</strong> No los compares con pesos frescos.</li>
+              <li><strong>Usa la longitud promedio de la especie.</strong> Como la relación es una curva, el promedio subestima la biomasa si los tamaños varían mucho: Separa los individuos por clases de tamaño.</li>
+            </ul>
+            <p class="small muted">Solo Gruner (2003) publicó los errores necesarios para calcular intervalos. Los coeficientes de Sample et al. (1993) se tomaron de la recopilación de <a href="https://caterpillarscount.unc.edu/lengthWeightRegressions/" target="_blank" rel="noopener">Caterpillars Count!</a>, no del artículo original.</p>
+            <details class="guia">
+              <summary>¿No mediste cada individuo? Usa clases de tamaño</summary>
+              <p class="small">Asigna cada insecto a una clase y usa como <em>l</em> su media geométrica. Son las clases de Stork y Blackburn (1993), recogidas por Amat García (2007).</p>
+              <div class="tabla-wrap"><table class="small">
+                <thead><tr><th>Clase (mm)</th><th class="num">l (mm)</th><th>Clase (mm)</th><th class="num">l (mm)</th></tr></thead>
+                <tbody>
+                  <tr><td>0–0,5</td><td class="num">0,42</td><td>5,4–7,5</td><td class="num">6,43</td></tr>
+                  <tr><td>0,5–0,64</td><td class="num">0,57</td><td>7,5–10</td><td class="num">8,7</td></tr>
+                  <tr><td>0,64–0,9</td><td class="num">0,77</td><td>10–13,5</td><td class="num">11,75</td></tr>
+                  <tr><td>0,9–1,2</td><td class="num">1,04</td><td>13,5–18</td><td class="num">16</td></tr>
+                  <tr><td>1,2–1,7</td><td class="num">1,43</td><td>18–25</td><td class="num">21,5</td></tr>
+                  <tr><td>1,7–2,1</td><td class="num">1,92</td><td>25–33</td><td class="num">29</td></tr>
+                  <tr><td>2,1–3,0</td><td class="num">2,6</td><td>33–46</td><td class="num">39,5</td></tr>
+                  <tr><td>3,0–4,1</td><td class="num">3,51</td><td>46–60</td><td class="num">53,5</td></tr>
+                  <tr><td>4,1–5,4</td><td class="num">4,75</td><td>60–83</td><td class="num">72</td></tr>
+                </tbody>
+              </table></div>
+            </details>
+        </div>
+        <div class="tarjeta" id="exportar-biomasa" style="margin-top:24px"></div>
+
       </div>
     </section>
 
-    <section id="diversidad" class="selector-panel" data-sel-titulo="Índices de diversidad" data-sel-resumen="Números de Hill por sitio, con curvas de rarefacción y extrapolación.">
+    <section id="diversidad" class="selector-panel" data-sel-titulo="Índices de diversidad" data-sel-resumen="Números de Hill, réplicas, alfa, beta y gamma, rarefacción y rango-abundancia.">
       <div class="wrap">
         <div class="titulo-seccion titulo-ancho">
           <div>
@@ -138,12 +188,54 @@
             </table>
           </div>
           <p class="small muted" id="hill-resumen" style="margin-top:8px"></p>
+          <label class="opcion-replicas small" id="hill-opcion" hidden><input type="checkbox" id="hill-agrupar"> Las columnas con el mismo nombre y un número al final son réplicas del mismo sitio</label>
+          <div class="nota small avisos" id="hill-avisos" role="status" hidden></div>
+          <div id="hill-replicas" hidden>
+            <h3 style="margin-top:22px">Variación entre réplicas</h3>
+            <p class="small muted">Media ± desviación estándar de las réplicas. Los valores son menores que los del sitio completo porque cada réplica tiene menos individuos.</p>
+            <div class="tabla-wrap"><table>
+              <thead><tr><th>Sitio</th><th class="num">Réplicas</th><th class="num">Individuos</th><th class="num">⁰D</th><th class="num">¹D</th><th class="num">²D</th></tr></thead>
+              <tbody id="hill-replicas-filas"></tbody>
+            </table></div>
+          </div>
           <div class="acciones-tabla">
             <button class="btn chico oscuro" id="hill-descargar">Descargar resultados</button>
           </div>
 
           <h3 style="margin-top:18px">Cargar mis datos</h3>
           <div id="importar-hill"></div>
+
+          <details class="guia" id="diseno-muestreo">
+            <summary>¿Qué diseño de muestreo acepta?</summary>
+            <div class="tabla-wrap"><table class="small tabla-texto">
+              <thead><tr><th>Diseño</th><th>¿Se puede?</th><th>Cómo</th></tr></thead>
+              <tbody>
+                <tr><td>Un conteo por sitio</td><td>Sí</td><td>Una columna por sitio.</td></tr>
+                <tr><td>Réplicas por sitio</td><td>Sí</td><td>Una columna por réplica: <code>Humedal_1</code>, <code>Humedal_2</code>. Se suman para las curvas y se comparan en la tabla de variación.</td></tr>
+                <tr><td>Número desigual de réplicas o de individuos</td><td>Sí, con cuidado</td><td>Compara los sitios con las curvas de rarefacción, por individuos o por cobertura.</td></tr>
+                <tr><td>Presencia y ausencia</td><td>No</td><td>Aquí se necesitan conteos. La plantilla de R lo resuelve con iNEXT, que acepta incidencia por réplica.</td></tr>
+                <tr><td>Medidas repetidas en el tiempo</td><td>No</td><td>Las visitas al mismo punto no son réplicas independientes. Súmalas o analízalas con un modelo estadístico.</td></tr>
+              </tbody>
+            </table></div>
+            <p class="small"><strong>Define primero la unidad muestral.</strong> Es la unidad que se repite y que se analiza de forma independiente. Por ejemplo, un vaso enterrado para los insectos del suelo, o una serie de 50 pases dobles de red para los de la vegetación (Amat García, 2007). Cada unidad va en una columna.</p>
+            <p class="small">Las curvas suponen que los individuos se tomaron al azar e independientemente. Los insectos sociales y los agregados no lo cumplen del todo: Una sola trampa cerca de un hormiguero puede llenar la muestra.</p>
+          </details>
+        </div>
+
+        <div class="tarjeta" id="particion" style="margin-top:24px">
+          <h3>Diversidad alfa, beta y gamma</h3>
+          <p>La diversidad de una región depende de cuántas especies hay en cada sitio y de cuánto cambian de un sitio a otro. Con números de Hill, las dos partes se multiplican: <strong>gamma = alfa × beta</strong> (Jost, 2007).</p>
+          <div class="hill-q">
+            <div><div class="q">Alfa (α)</div><p class="small" style="margin:0">Número efectivo de especies de un sitio promedio.</p></div>
+            <div><div class="q">Beta (β)</div><p class="small" style="margin:0">Número efectivo de comunidades distintas. Va de 1, si todos los sitios son iguales, hasta el número de sitios, si no comparten especies.</p></div>
+            <div><div class="q">Gamma (γ)</div><p class="small" style="margin:0">Número efectivo de especies de todo el conjunto.</p></div>
+          </div>
+          <div class="tabla-wrap"><table class="tabla-particion">
+            <thead><tr><th>Nivel</th><th>Orden</th><th class="num">Alfa</th><th class="num">Beta</th><th class="num">Gamma</th><th class="num">Recambio</th></tr></thead>
+            <tbody id="particion-filas"></tbody>
+          </table></div>
+          <p class="nota small" id="particion-lectura" style="margin-top:14px"></p>
+          <p class="small muted">El recambio lleva la beta a una escala de 0 % (sitios idénticos) a 100 % (sin especies en común), para comparar conjuntos con distinto número de sitios. Todos los sitios pesan lo mismo, aunque tengan más o menos individuos. Son valores observados: Un muestreo incompleto aumenta la beta, sobre todo con q = 0.</p>
         </div>
 
         <div class="tarjeta" id="rarefaccion-extrapolacion" style="margin-top:24px">
@@ -152,12 +244,27 @@
           <div class="hill-q">
             <div><div class="q">Rarefacción</div><div class="f">⁰D(m) = Σ [1 − C(n−X<sub>i</sub>, m) / C(n, m)]</div><p class="small" style="margin:0">Número esperado de especies en una submuestra de <em>m</em> individuos tomada al azar de los <em>n</em> observados. <em>X<sub>i</sub></em> es la abundancia de la especie <em>i</em>.</p></div>
             <div><div class="q">Extrapolación</div><div class="f">⁰D(n+m*) = S + f̂<sub>0</sub> [1 − (1 − f<sub>1</sub> / (n f̂<sub>0</sub> + f<sub>1</sub>))<sup>m*</sup>]</div><p class="small" style="margin:0">Usa los <em>singletons</em> (f<sub>1</sub>, especies con un individuo) y <em>doubletons</em> (f<sub>2</sub>) para estimar las especies que faltan, f̂<sub>0</sub> = f<sub>1</sub>² / 2f<sub>2</sub> (Chao1).</p></div>
-            <div><div class="q">Cobertura</div><div class="f">Ĉ = 1 − (f<sub>1</sub>/n) · (n−1)f<sub>1</sub> / [(n−1)f<sub>1</sub> + 2f<sub>2</sub>]</div><p class="small" style="margin:0">Proporción de la comunidad que pertenece a especies ya registradas. Indica qué tan completo quedó el muestreo.</p></div>
+            <div><div class="q">Cobertura</div><div class="f">Ĉ = 1 − (f<sub>1</sub>/n) · (n−1)f<sub>1</sub> / [(n−1)f<sub>1</sub> + 2f<sub>2</sub>]</div><p class="small" style="margin:0">Proporción de la comunidad que pertenece a especies ya registradas (Chao y Jost, 2012). Dice qué tan completo quedó el muestreo y sirve para comparar sitios.</p></div>
           </div>
           <p class="small muted">Las curvas se calculan con los mismos datos de la tabla de arriba: Si cargas tu archivo, se actualizan solas. Las fórmulas para q = 1 y q = 2 siguen a Chao et al. (2014), con el estimador de Shannon de Chao et al. (2013).</p>
           <div id="rarefaccion"></div>
           <p class="nota small">Esta herramienta no calcula intervalos de confianza. Para publicar, usa el paquete iNEXT de R (Hsieh et al., 2016), que los obtiene por <em>bootstrap</em>; con los mismos datos, sus curvas centrales deben coincidir con estas.</p>
         </div>
+
+        <div class="tarjeta" id="rango-abundancia" style="margin-top:24px">
+          <h3>Curvas de rango-abundancia</h3>
+          <p>Ordenan las especies de la más abundante a la más rara (Whittaker, 1965). Muestran a la vez la riqueza (qué tan larga es la curva) y la equidad (qué tan plana es). Los números de Hill resumen esa misma forma en tres valores: Si la curva cae rápido, ¹D y ²D quedan muy por debajo de ⁰D.</p>
+          <p>En las comunidades de insectos lo habitual es encontrar pocas especies abundantes y bastantes raras. Para describir ese patrón se han propuesto varios modelos (Amat García, 2007). Aquí se ajustan tres:</p>
+          <div class="hill-q">
+            <div><div class="q">Serie geométrica</div><p class="small" style="margin:0">Cada especie toma una fracción fija de lo que dejó la anterior. Da una recta empinada en escala logarítmica: Pocas especies dominan.</p></div>
+            <div><div class="q">Lognormal</div><p class="small" style="margin:0">Muchas especies con abundancia intermedia, y pocas muy abundantes o muy raras. Da una curva en forma de S.</p></div>
+            <div><div class="q">Barra fraccionada</div><p class="small" style="margin:0">Las especies se reparten los recursos al azar, como una barra partida en trozos. Da la curva más plana, con abundancias parecidas.</p></div>
+          </div>
+          <p class="small muted">El α de Fisher resume la diversidad según el cuarto modelo clásico, la serie logarítmica (Fisher et al., 1943). Depende poco del tamaño de la muestra.</p>
+          <div id="rango"></div>
+        </div>
+
+        <div class="tarjeta" id="exportar-diversidad" style="margin-top:24px"></div>
       </div>
     </section>
 
@@ -225,18 +332,26 @@
         <details class="ref-desplegable">
           <summary><h2 id="titulo-referencias">Referencias</h2></summary>
           <ul class="lista-referencias">
+          <li>Amat García, G. (2007). <em>Fundamentos y métodos para el estudio de los insectos</em>. Universidad Nacional de Colombia, Facultad de Ciencias, Instituto de Ciencias Naturales.</li>
           <li>Brown, R. M., McClelland, N. I., Deininger, R. A., &amp; Tozer, R. G. (1970). A water quality index: Do we dare? <em>Water and Sewage Works, 117</em>(10), 339–343.</li>
+          <li>Chao, A., &amp; Jost, L. (2012). Coverage-based rarefaction and extrapolation: Standardizing samples by completeness rather than size. <em>Ecology, 93</em>(12), 2533–2547.</li>
           <li>Chao, A., Gotelli, N. J., Hsieh, T. C., Sander, E. L., Ma, K. H., Colwell, R. K., &amp; Ellison, A. M. (2014). Rarefaction and extrapolation with Hill numbers: A framework for sampling and estimation in species diversity studies. <em>Ecological Monographs, 84</em>(1), 45–67.</li>
           <li>Chao, A., Wang, Y. T., &amp; Jost, L. (2013). Entropy and the species accumulation curve: A novel entropy estimator via discovery rates of new species. <em>Methods in Ecology and Evolution, 4</em>(11), 1091–1100.</li>
+          <li>Fisher, R. A., Corbet, A. S., &amp; Williams, C. B. (1943). The relation between the number of species and the number of individuals in a random sample of an animal population. <em>Journal of Animal Ecology, 12</em>(1), 42–58.</li>
           <li>Fitch, W. M. (1971). Toward defining the course of evolution: Minimum change for a specific tree topology. <em>Systematic Zoology, 20</em>(4), 406–416.</li>
+          <li>Gruner, D. S. (2003). Regressions of length and width to predict arthropod biomass in the Hawaiian Islands. <em>Pacific Science, 57</em>(3), 325–336.</li>
           <li>Hernández Serrato, C., &amp; González-Reyes, R. A. (2021). Aprendizaje del concepto de red trófica. Un análisis desde el pensamiento lineal y sistémico. <em>Revista Boletín Redipe, 10</em>(1). <a href="https://doi.org/10.36260/rbr.v10i1.1179" target="_blank" rel="noopener">https://doi.org/10.36260/rbr.v10i1.1179</a></li>
           <li>Hill, M. O. (1973). Diversity and evenness: A unifying notation and its consequences. <em>Ecology, 54</em>(2), 427–432.</li>
           <li>Hsieh, T. C., Ma, K. H., &amp; Chao, A. (2016). iNEXT: An R package for rarefaction and extrapolation of species diversity (Hill numbers). <em>Methods in Ecology and Evolution, 7</em>(12), 1451–1456.</li>
           <li>Jost, L. (2006). Entropy and diversity. <em>Oikos, 113</em>(2), 363–375.</li>
+          <li>Jost, L. (2007). Partitioning diversity into independent alpha and beta components. <em>Ecology, 88</em>(10), 2427–2439.</li>
           <li>Niño-Sarmiento, L. C., Guerrero-Pérez, D. A., Gómez-Cuadrado, H. T., &amp; Garcia-Reinel, L. A. (2024). Identificación de habilidades de lectura e interpretación de árboles filogenéticos con docentes de Biología en formación de la Universidad Distrital Francisco José de Caldas. <em>Bio-grafía, 17</em>(33), 129–143. <a href="https://doi.org/10.17227/bio-grafia.vol.17.num33-21789" target="_blank" rel="noopener">https://doi.org/10.17227/bio-grafia.vol.17.num33-21789</a></li>
           <li>Rogers, L. E., Hinds, W. T., &amp; Buschbom, R. L. (1976). A general weight vs. length relationship for insects. <em>Annals of the Entomological Society of America, 69</em>(2), 387–389.</li>
           <li>Roldán Pérez, G. (2003). <em>Bioindicación de la calidad del agua en Colombia: Propuesta para el uso del método BMWP/Col</em>. Editorial Universidad de Antioquia.</li>
+          <li>Sabo, J. L., Bastow, J. L., &amp; Power, M. E. (2002). Length–mass relationships for adult aquatic and terrestrial invertebrates in a California watershed. <em>Journal of the North American Benthological Society, 21</em>(2), 336–343.</li>
+          <li>Sample, B. E., Cooper, R. J., Greer, R. D., &amp; Whitmore, R. C. (1993). Estimation of insect biomass by length and width. <em>American Midland Naturalist, 129</em>(2), 234–240.</li>
           <li>Stork, N. E., &amp; Blackburn, T. M. (1993). Abundance, body size and biomass of arthropods in tropical forest. <em>Oikos, 67</em>(3), 483–489.</li>
+          <li>Whittaker, R. H. (1965). Dominance and diversity in land plant communities. <em>Science, 147</em>(3655), 250–260.</li>
         </ul>
         </details>
       </div>
@@ -245,8 +360,12 @@
 
   <script src="js/layout.js"></script>
   <script src="js/importar.js"></script>
+  <script src="js/reproducible.js"></script>
   <script src="js/biomasa.js"></script>
+  <script src="js/hill.js"></script>
+  <script src="js/grafica.js"></script>
   <script src="js/rarefaccion.js"></script>
+  <script src="js/rango.js"></script>
   <script src="js/diversidad.js"></script>
   <script src="js/agua.js"></script>
   <script src="js/exportar-svg.js"></script>

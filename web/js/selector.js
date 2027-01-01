@@ -58,9 +58,13 @@
       if (d) { ev.preventDefault(); elegir(actual + d, { enfocar: true, recordar: true }); }
     });
 
-    const desdeHash = () => paneles.findIndex(p => "#" + p.id === location.hash);
+    // La dirección puede apuntar a un panel o a algo que está dentro de él (p. ej. #rango-abundancia)
+    const destino = () => { try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return null; } };
+    const desdeHash = () => { const d = destino(); return d ? paneles.findIndex(p => p.contains(d)) : -1; };
+    const bajar = () => { const d = destino(); if (d && !paneles.includes(d)) requestAnimationFrame(() => d.scrollIntoView()); };
     elegir(Math.max(0, desdeHash()));
-    addEventListener("hashchange", () => { const i = desdeHash(); if (i >= 0) elegir(i); });
+    if (desdeHash() >= 0) document.readyState === "complete" ? bajar() : addEventListener("load", bajar);
+    addEventListener("hashchange", () => { const i = desdeHash(); if (i >= 0) { elegir(i); bajar(); } });
   }
 
   document.querySelectorAll(".selector").forEach(crear);

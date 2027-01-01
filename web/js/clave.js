@@ -69,7 +69,7 @@
     Phthiraptera: { idea: [["https://revistaidea.sea-entomologia.org/revista_51.pdf", ""]], comun: "Piojos", raiz: "phtheir (piojo) + a (sin) + pteron (ala)", sig: "piojo sin alas",
       ejemplo: "Pediculus humanus",
       nota: "Insectos sin alas y aplanados de arriba abajo, con ojos muy reducidos o ausentes. Cada pata termina en una sola uña grande que se cierra contra una prolongación de la tibia, como una pinza para agarrar pelos o plumas. Pasan toda su vida sobre el hospedero y pegan sus huevos (liendres) a los pelos. Los piojos chupadores, como el humano, tienen piezas bucales en forma de estilete. Metamorfosis incompleta." },
-    Blattodea:    { idea: [["https://revistaidea.sea-entomologia.org/revista_48.pdf", ""]], comun: "Cucarachas y termitas", raiz: "blatta (cucaracha, en latín)", sig: "cucarachas",
+    Blattodea:    { idea: [["https://revistaidea.sea-entomologia.org/revista_48.pdf", ""]], comun: "Cucarachas y termitas", lengua: "latín", raiz: "blatta", sig: "cucaracha",
       ejemplo: "Periplaneta americana",
       nota: "Cuerpo aplanado de arriba abajo y un pronoto grande, como un escudo, que cubre casi toda la cabeza. Antenas largas y delgadas, patas largas con espinas, hechas para correr, y un par de cercos al final del abdomen. Las alas delanteras son tegminas, como de cuero, que se superponen sobre el dorso; en algunas especies las hembras no tienen alas. Las hembras guardan los huevos en una cápsula llamada ooteca. Hoy el orden incluye a las termitas o comejenes, que son cucarachas sociales. Boca masticadora y metamorfosis incompleta." },
     Dermaptera:   { idea: [["https://revistaidea.sea-entomologia.org/revista_42.pdf", ""]], comun: "Tijeretas", raiz: "derma (piel) + pteron (ala)", sig: "alas de piel o cuero",
@@ -91,6 +91,11 @@
     $("clave-atras").disabled = !ruta.length;
   }
 
+  /* Términos del paso: al tocarlos se ve su definición sin salir de la clave */
+  const palabras = lista => lista.length ? `<div class="clave-palabras"><span class="small">Palabras de este paso:</span>
+    ${lista.map(t => `<button type="button" class="palabra" data-termino="${t}" aria-pressed="false">${t}</button>`).join("")}</div>${GLOSA}` : "";
+  const GLOSA = `<div class="glosa" data-glosa hidden></div>`;
+
   function mostrarPaso(n) {
     const p = PASOS[n];
     $("clave-cuerpo").innerHTML = `
@@ -103,7 +108,8 @@
             <span>${p[k].t}</span>
             <span class="clave-destino small">${p[k].orden ? "→ Resultado" : "→ Paso " + p[k].ir}</span>
           </button>`).join("")}
-      </div>`;
+      </div>
+      ${palabras(terminosEn(p.a.t + " " + p.b.t).map(g => g.t))}`;
     pintarRuta();
   }
 
@@ -118,16 +124,18 @@
         <div>
           <p class="clave-num">Tu insecto pertenece al orden</p>
           <h3>${o}</h3>
-          <p><strong>${d.comun}.</strong> Su nombre viene del griego <em>${d.raiz}</em>: “${d.sig}”.</p>
+          <p><strong>${d.comun}.</strong> Su nombre viene del ${d.lengua || "griego"} <em>${d.raiz}</em>: “${d.sig}”.</p>
         </div>
       </div>
       ${foto ? `<figure class="clave-foto">
         <div class="foto-especie"><img src="${encodeURI(foto.foto)}" alt="${foto.nombre} (${foto.cientifico}), ejemplo del orden ${o}"></div>
         <figcaption class="small muted">Ejemplo: ${foto.nombre} (<em>${foto.cientifico}</em>)</figcaption>
       </figure>` : ""}
-      <div class="nota clave-nota"><strong>Nota.</strong> ${d.nota}</div>
+      <div class="nota clave-nota"><strong>Nota.</strong> ${enlazarTerminos(d.nota)}</div>
+      ${GLOSA}
       ${d.idea ? `<p class="small"><strong>Para saber más:</strong> ${d.idea.map(([url, parte]) =>
         `<a href="${url}" target="_blank" rel="noopener">Ficha del orden ${o}${parte ? ", " + parte : ""}, en la revista IDE@ de la Sociedad Entomológica Aragonesa (PDF)</a>`).join("; ")}.</p>` : ""}
+      ${window.enlaceGBIF ? `<p class="small"><strong>Dónde se ha visto:</strong> ${enlaceGBIF(o, "Registros del orden en Colombia, en GBIF")}${GBIF_NOTAS[o] ? ` (${GBIF_NOTAS[o]})` : ""}.</p>` : ""}
       ${ej.length ? `<p class="small"><strong>En el álbum de Bogotá:</strong> ${ej.map(e =>
         `<a href="entomofauna.html#${slug(e.cientifico)}">${e.nombre}</a>`).join(", ")}.</p>` : ""}
       <button type="button" class="btn" id="clave-otra">Identificar otro insecto</button>`;
@@ -142,6 +150,15 @@
   }
 
   $("clave-cuerpo").addEventListener("click", ev => {
+    const t = ev.target.closest("[data-termino]"), mas = ev.target.closest("[data-mas]");
+    if (mas) return verTermino(mas.dataset.mas);
+    if (t) {
+      const g = $("clave-cuerpo").querySelector("[data-glosa]"), cerrar = g.dataset.t === t.dataset.termino && !g.hidden;
+      $("clave-cuerpo").querySelectorAll(".palabra").forEach(b => b.setAttribute("aria-pressed", b === t && !cerrar));
+      g.hidden = cerrar; g.dataset.t = t.dataset.termino;
+      g.innerHTML = definicion(t.dataset.termino) + `<button type="button" class="termino small" data-mas="${t.dataset.termino}">Ver en el glosario</button>`;
+      return;
+    }
     const b = ev.target.closest(".clave-opcion"); if (!b) return;
     ruta.push({ paso: +b.dataset.paso, eleccion: b.dataset.k });
     ir(PASOS[b.dataset.paso][b.dataset.k]);

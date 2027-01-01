@@ -108,7 +108,7 @@
         <div class="grid grid-2">
           <article class="tarjeta herramienta">
             <h3>Clave dicotómica</h3>
-            <p class="muted">Responde preguntas sencillas sobre las alas, las patas y la boca, y llega paso a paso al orden de tu insecto.</p>
+            <p class="muted">Responde preguntas sencillas sobre las alas, las patas y la boca, y llega paso a paso al orden de tu insecto. Incluye un glosario ilustrado y un diccionario de raíces griegas y latinas.</p>
             <a class="btn" href="clave.html">Usar la clave</a>
           </article>
           <article class="tarjeta herramienta">
@@ -181,6 +181,7 @@
             <h2 id="titulo-insecto">El insecto del mes es: <span>${e.nombre}</span></h2>
             <p class="insecto-taxo"><em>${e.cientifico}</em> · ${e.orden} · ${e.familia}</p>
             <p>${e.descripcion}</p>
+            <p class="small">${enlaceGBIF(e.cientifico, "Mira sus registros en Colombia, en GBIF")}</p>
             <dl class="insecto-datos">
               ${dato("Dónde vive", nombres(e.habitats, L.habitats))}
               ${dato("Qué come", nombres(e.dieta, L.dietas))}

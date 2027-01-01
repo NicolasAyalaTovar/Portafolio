@@ -1,0 +1,30 @@
+fuente,grupo,a,b,n,see,ee_lna,ee_b,l_min,l_max
+rogers,Insecta,0.0305,2.62,,,,,,
+gruner,Insecta,0.0291,2.355,439,0.618,0.081,0.057,0.90,17.60
+gruner,Coleoptera,0.0339,2.384,123,0.636,0.158,0.108,1.45,17.60
+gruner,Diptera,0.0153,2.573,19,0.560,0.396,0.262,1.75,8.60
+gruner,Heteroptera,0.0411,1.934,55,0.405,0.178,0.123,2.10,9.55
+gruner,Homoptera,0.0155,2.835,64,0.397,0.163,0.117,1.60,8.80
+gruner,Hymenoptera,0.0139,2.383,22,0.389,0.226,0.160,1.20,7.50
+gruner,Lepidoptera,0.0179,2.318,9,0.274,0.446,0.254,3.35,8.85
+gruner,Lepidoptera (larva),0.0271,1.769,14,0.595,0.846,0.348,4.25,16.65
+gruner,Orthoptera,0.0180,2.720,20,0.395,0.370,0.191,2.65,10.35
+gruner,Blattodea,0.0313,2.358,18,0.255,0.212,0.128,2.55,11.20
+gruner,Neuroptera,0.0070,2.739,8,0.259,0.677,0.349,5.10,6.95
+sabo,Insecta,0.032,2.63,363,,,,,
+sabo,Coleoptera,0.04,2.64,119,,,,,
+sabo,Diptera,0.04,2.26,91,,,,,
+sabo,Homoptera,0.005,3.33,23,,,,,
+sabo,Hymenoptera,0.56,1.56,54,,,,,
+sabo,Orthoptera,0.03,2.55,42,,,,,
+sabo,Odonata,0.14,2.27,45,,,,,
+sabo,Ephemeroptera,0.014,2.49,45,,,,,
+sabo,Plecoptera,0.26,1.69,45,,,,,
+sabo,Trichoptera,0.01,2.90,19,,,,,
+sample,Insecta,0.027,2.494,,,,,,
+sample,Coleoptera,0.039,2.492,,,,,,
+sample,Diptera,0.041,2.213,,,,,,
+sample,Heteroptera,0.008,3.075,,,,,,
+sample,Hymenoptera,0.014,2.696,,,,,,
+sample,Lepidoptera,0.006,3.122,,,,,,
+sample,Lepidoptera (larva),0.003,2.959,,,,,,
