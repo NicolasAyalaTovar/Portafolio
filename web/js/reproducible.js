@@ -58,35 +58,37 @@ window.Reproducible = (function () {
   }
 
   function crear(raiz, c) {
-    const P = [["cita", "Cómo citar"], ["r", "Código en R"], ["python", "Código en Python"]];
+    const P = [["r", "Código en R"], ["python", "Código en Python"], ["cita", "Cómo citar"]];
     raiz.innerHTML = `
-      <h3>Exportación reproducible</h3>
+      <details class="ref-desplegable">
+      <summary><h3>Exportación reproducible</h3></summary>
       <p class="muted">Llévate los resultados con su cita y con el código que los vuelve a calcular. El código ya incluye los datos que tienes cargados.</p>
-      <div class="acciones-tabla">
-        <button type="button" class="btn chico" data-bajar="csv">Resultados .csv</button>
-        <button type="button" class="btn chico" data-bajar="json">Todo en .json</button>
-      </div>
-      <div class="pestanas" role="tablist" aria-label="Cita y código">
-        ${P.map(([k, t], i) => `<button type="button" class="pestana" role="tab" id="${c.id}-rt-${k}" aria-controls="${c.id}-rp-${k}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-p="${k}">${t}</button>`).join("")}
+      <div class="exportar-enlaces">
+        <button type="button" class="enlace-discreto" data-bajar="csv">Resultados .csv</button>
+        <button type="button" class="enlace-discreto" data-bajar="json">Todo en .json</button>
+        <div class="exportar-pestanas" role="tablist" aria-label="Cita y código">
+        ${P.map(([k, t]) => `<button type="button" class="enlace-discreto" role="tab" id="${c.id}-rt-${k}" aria-controls="${c.id}-rp-${k}" aria-selected="${k === "cita"}" tabindex="${k === "cita" ? 0 : -1}" data-p="${k}">${t}</button>`).join("")}
+        </div>
       </div>
       <div class="panel" role="tabpanel" id="${c.id}-rp-cita" aria-labelledby="${c.id}-rt-cita">
         <p class="repro-cita" data-apa></p>
         <pre class="repro-codigo" data-bib tabindex="0" aria-label="Cita en formato BibTeX"></pre>
-        <div class="acciones-tabla">
-          <button type="button" class="btn chico oscuro" data-copiar="apa">Copiar cita APA</button>
-          <button type="button" class="btn chico oscuro" data-copiar="bib">Copiar BibTeX</button>
+        <div class="exportar-enlaces">
+          <button type="button" class="enlace-discreto" data-copiar="apa">Copiar cita APA</button>
+          <button type="button" class="enlace-discreto" data-copiar="bib">Copiar BibTeX</button>
         </div>
         <p class="small muted">Cita también el artículo del método que usaste. Están en las <a href="#titulo-referencias">referencias</a>.</p>
       </div>
       ${["r", "python"].map(k => `<div class="panel" role="tabpanel" id="${c.id}-rp-${k}" aria-labelledby="${c.id}-rt-${k}" hidden>
         <pre class="repro-codigo" data-cod="${k}" tabindex="0" aria-label="Código en ${LENG[k].nombre}"></pre>
-        <div class="acciones-tabla">
-          <button type="button" class="btn chico" data-bajar="${k}">Descargar .${LENG[k].ext}</button>
-          <button type="button" class="btn chico oscuro" data-copiar="${k}">Copiar código</button>
+        <div class="exportar-enlaces">
+          <button type="button" class="enlace-discreto" data-bajar="${k}">Descargar .${LENG[k].ext}</button>
+          <button type="button" class="enlace-discreto" data-copiar="${k}">Copiar código</button>
         </div>
       </div>`).join("")}
       <p class="estado small" role="status" data-estado></p>
-      <p class="small muted">Las plantillas, los datos de ejemplo y los cuadernos de R y Python están en <a href="${CARPETA}" target="_blank" rel="noopener">el GitHub de La Colmena</a>. También puedes abrir <a href="${COLAB}${c.id}.ipynb" target="_blank" rel="noopener">el cuaderno de Python en Google Colab</a> y ejecutarlo sin instalar nada, o descargar <a href="reproducible/cuadernos/${c.id}.Rmd" download>el cuaderno de R Markdown</a>.</p>`;
+      <p class="small muted">Las plantillas, los datos de ejemplo y los cuadernos de R y Python están en <a href="${CARPETA}" target="_blank" rel="noopener">el GitHub de La Colmena</a>. También puedes abrir <a href="${COLAB}${c.id}.ipynb" target="_blank" rel="noopener">el cuaderno de Python en Google Colab</a> y ejecutarlo sin instalar nada, o descargar <a href="reproducible/cuadernos/${c.id}.Rmd" download>el cuaderno de R Markdown</a>.</p>
+      </details>`;
     const $ = s => raiz.querySelector(s), estado = $("[data-estado]");
     const avisar = (t, ok = true) => { estado.textContent = t; estado.className = "estado small " + (ok ? "ok" : "error"); };
     $("[data-apa]").innerHTML = citaHTML(c);

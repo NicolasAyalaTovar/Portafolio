@@ -1065,13 +1065,13 @@ figure.foto-hex { margin: 0; padding: 6px; }
 /* ---------- Referencias: el título despliega la lista ---------- */
 .ref-desplegable > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; border-radius: 8px; }
 .ref-desplegable > summary::-webkit-details-marker { display: none; }
-.ref-desplegable > summary h2 { margin: 0; }
+.ref-desplegable > summary :is(h2, h3) { margin: 0; }
 .ref-desplegable > summary::after {
   content: "▾"; font-size: 1.1rem; color: var(--abeja); background: var(--miel);
   width: 32px; height: 36px; display: grid; place-items: center; clip-path: var(--hex-v); transition: transform .2s;
 }
 .ref-desplegable[open] > summary::after { transform: rotate(180deg); }
-.ref-desplegable > summary:hover h2 { color: var(--miel-osc); }
+.ref-desplegable > summary:hover :is(h2, h3) { color: var(--miel-osc); }
 .ref-desplegable > summary:focus-visible { outline: 3px solid var(--miel); outline-offset: 4px; }
 .ref-desplegable[open] > .lista-referencias { margin-top: 16px; }
 
@@ -1341,12 +1341,22 @@ tr.actual td { background: var(--surface-2); font-weight: 700; }
 .rango-controles select { margin-top: 14px; }
 
 /* ---------- Exportación reproducible ---------- */
+.exportar { margin-top: 32px; padding: 26px 0 8px; border-top: 1px solid var(--border); }
+.exportar summary h3 { font-size: 1.5rem; }
+@media (max-width: 600px) { .exportar summary h3 { font-size: 1.3rem; } }
+.exportar [open] > summary { margin-bottom: 14px; }
+.exportar-enlaces { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 14px; font-size: .95rem; }
+.exportar-pestanas { display: contents; }
+.enlace-discreto { font: inherit; color: var(--text-muted); background: none; border: 0; border-bottom: 1px solid transparent; padding: 5px 0; cursor: pointer; }
+.enlace-discreto:hover, .enlace-discreto[aria-selected="true"] { color: var(--text); border-bottom-color: var(--miel); }
+.enlace-discreto[aria-selected="true"] { font-weight: 700; }
+.enlace-discreto:focus-visible { outline: 3px solid var(--miel); outline-offset: 3px; border-radius: 4px; }
 .repro-cita { background: var(--surface-2); border-radius: var(--radius); padding: 14px 16px; overflow-wrap: anywhere; }
 .repro-codigo { background: #1d1712; color: #fbefd4; border-radius: var(--radius); padding: 14px 16px; margin: 0 0 10px; max-height: 340px; overflow: auto; font: .84rem/1.55 ui-monospace, Consolas, monospace; white-space: pre; }
 .repro-codigo:focus-visible { outline: 3px solid var(--miel); outline-offset: 2px; }
 
 /* ---------- Registros en GBIF ---------- */
-.lamina-gbif { margin: 6px 0 0; text-align: center; }
+.lamina-gbif { margin: 8px 0 0; text-align: center; }
 .gbif-familia { margin: 18px 0 0; }
 .gbif-ficha { margin: 6px 0 0; }
 
